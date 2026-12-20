@@ -76,7 +76,7 @@ Kotoba Go 由大學日本語教育教授設計，把單字、文法、漢字、�
 ・錯題庫：答錯的題目自動收錄，三個不同日子都答對才算學會
 ・正確的日語朗讀，語速依程度調整
 ・原創古箏、琵琶、三味線背景音樂
-・介面支援 15 種語言，iPhone 與 iPad 都能用
+・介面支援 15 種語言，iPhone、iPad 與 Mac 都能用
 
 【安心使用】
 ・不需要註冊帳號，沒有廣告，沒有追蹤
@@ -132,7 +132,7 @@ THOUGHTFUL STUDY TOOLS
 - Mistake bank: master each item by getting it right on three different days
 - Accurate Japanese audio with speed adapted to your level
 - Original koto, pipa and shamisen background music
-- 15 interface languages, on iPhone and iPad
+- 15 interface languages, on iPhone, iPad and Mac
 
 PRIVATE BY DESIGN
 - No account, no ads, no tracking
