@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["Y5HH2Y7TLA.com.kotobago.app"],
+        "components": [
+          { "/": "/d/*", "comment": "Kotoba Go 卡牌對決連結" },
+          { "/": "/d", "comment": "Kotoba Go 卡牌對決連結" }
+        ]
+      }
+    ]
+  }
+}

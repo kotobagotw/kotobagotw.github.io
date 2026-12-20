@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotoba Go 卡牌對決</title>
+<meta name="description" content="好友傳來的 Kotoba Go 卡牌對決，點一下就開打。">
+<meta property="og:title" content="⚔️ Kotoba Go 卡牌對決">
+<meta property="og:description" content="好友向你發起漢字對決！點開就能接受挑戰。">
+<meta property="og:image" content="https://kotobagotw.github.io/assets/icon.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+  :root { --bg:#FFF7ED; --card:#FFFFFF; --text:#1C1917; --sub:#57534E; --accent:#F97316; --accent2:#DC2626; --ok:#16A34A; --line:#E7E5E4; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1C1917; --card:#292524; --text:#FAFAF9; --sub:#D6D3D1; --line:#44403C; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif; line-height:1.6; }
+  main { max-width:480px; margin:0 auto; padding:28px 16px 40px; }
+  .hero { text-align:center; }
+  .hero img { width:88px; height:88px; border-radius:22px; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+  h1 { font-size:26px; margin:14px 0 4px; }
+  .sub { color:var(--sub); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin:14px 0; }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; font-weight:800; font-size:18px; color:#fff; border:0; border-radius:999px; padding:15px 18px; margin:10px 0; cursor:pointer;
+         background:linear-gradient(90deg,var(--accent),var(--accent2)); box-shadow:0 6px 16px rgba(220,38,38,.3); }
+  .btn.alt { background:var(--card); color:var(--text); border:2px solid var(--line); box-shadow:none; font-size:16px; }
+  .code { font-family:ui-monospace,Menlo,monospace; font-size:12px; word-break:break-all; color:var(--sub); background:var(--bg); border-radius:10px; padding:8px 10px; }
+  ol { padding-left:22px; margin:6px 0; } li { margin:4px 0; }
+  .tip { border-left:4px solid var(--accent); padding-left:12px; }
+  .ok { color:var(--ok); font-weight:700; min-height:1.4em; text-align:center; }
+  .hidden { display:none; }
+  .lang { text-align:right; } .lang button { background:none; border:0; color:var(--sub); font-size:14px; cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button id="lang" type="button">English</button></div>
+  <div class="hero">
+    <img src="../assets/icon.png" alt="">
+    <h1 data-zh="⚔️ 好友向你發起對決！" data-en="⚔️ A friend challenged you!">⚔️ 好友向你發起對決！</h1>
+    <p class="sub" data-zh="Kotoba Go 卡牌對決・漢字讀音／寫法" data-en="Kotoba Go Card Duel · kanji readings / writing">Kotoba Go 卡牌對決・漢字讀音／寫法</p>
+  </div>
+
+  <div id="bad" class="card hidden">
+    <p data-zh="這個連結少了對決碼。請回到 LINE，點好友傳來的完整連結，或長按整則訊息「複製」，到 App 的「卡牌對決」按「貼上」。" data-en="This link is missing the duel code. Go back to LINE and tap the full link, or long-press the whole message, Copy, then Paste in the app's Card Duel.">這個連結少了對決碼。</p>
+  </div>
+
+  <div id="good">
+    <div class="card">
+      <a id="open" class="btn" href="#" data-zh="用 Kotoba Go 打開，開始對決" data-en="Open in Kotoba Go">用 Kotoba Go 打開，開始對決</a>
+      <button id="copy" class="btn alt" type="button" data-zh="複製對決碼" data-en="Copy duel code">複製對決碼</button>
+      <p id="copied" class="ok" aria-live="polite"></p>
+    </div>
+
+    <div id="lineTip" class="card tip hidden">
+      <p data-zh="在 LINE 裡打開的話：按右上角「⋯」→「用 Safari 開啟」，iPhone 就會直接打開 Kotoba Go；或按上面的橘色按鈕。" data-en="Opened inside LINE? Tap ⋯ at the top right → Open in Safari and your iPhone will open Kotoba Go, or tap the orange button above.">在 LINE 裡打開的話：按右上角「⋯」→「用 Safari 開啟」。</p>
+    </div>
+
+    <div class="card">
+      <strong data-zh="打不開 App 嗎？" data-en="App didn't open?">打不開 App 嗎？</strong>
+      <ol>
+        <li data-zh="還沒安裝：到 App Store 搜尋「Kotoba Go」下載（免費，不用註冊）。" data-en="Not installed: search “Kotoba Go” on the App Store (free, no sign-up).">還沒安裝：到 App Store 搜尋「Kotoba Go」下載。</li>
+        <li data-zh="按上面的「複製對決碼」。" data-en="Tap “Copy duel code” above.">按上面的「複製對決碼」。</li>
+        <li data-zh="打開 Kotoba Go →「遊戲」→「卡牌對決」→ 按「貼上好友的訊息」。" data-en="Open Kotoba Go → Games → Card Duel → tap “Paste friend's message”.">打開 Kotoba Go →「遊戲」→「卡牌對決」→ 按「貼上好友的訊息」。</li>
+      </ol>
+      <p class="code" id="code"></p>
+    </div>
+  </div>
+
+  <p class="sub" style="text-align:center;font-size:13px" data-zh="對決碼只放在網址 # 後面，不會傳到伺服器。" data-en="The duel code stays after the # in the link and is never sent to a server.">對決碼只放在網址 # 後面，不會傳到伺服器。</p>
+  <p style="text-align:center"><a href="../" data-zh="Kotoba Go 官方網站" data-en="Kotoba Go website">Kotoba Go 官方網站</a></p>
+</main>
+<script>
+(function () {
+  var raw = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+  var ok = /^(KGO1\.|KINPO2\.|KINPO1\.)/i.test(raw);
+  var $ = function (id) { return document.getElementById(id); };
+  $("bad").classList.toggle("hidden", ok);
+  $("good").classList.toggle("hidden", !ok);
+  if (ok) {
+    $("open").href = "kotobago://duel?c=" + encodeURIComponent(raw);
+    $("code").textContent = raw;
+  }
+  if (/\bLine\//i.test(navigator.userAgent)) $("lineTip").classList.remove("hidden");
+
+  var lang = (navigator.language || "zh").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  function apply() {
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    var els = document.querySelectorAll("[data-zh]");
+    for (var i = 0; i < els.length; i++) els[i].textContent = els[i].getAttribute("data-" + lang);
+    $("lang").textContent = lang === "zh" ? "English" : "中文";
+  }
+  $("lang").onclick = function () { lang = lang === "zh" ? "en" : "zh"; apply(); };
+  apply();
+
+  $("copy").onclick = function () {
+    var done = function () { $("copied").textContent = lang === "zh" ? "已複製！到 App 的「卡牌對決」按「貼上」" : "Copied! Paste it in the app's Card Duel"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(raw).then(done, function () { fallback(); done(); });
+    } else { fallback(); done(); }
+  };
+  function fallback() {
+    var t = document.createElement("textarea"); t.value = raw; document.body.appendChild(t);
+    t.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(t);
+  }
+})();
+</script>
+</body>
+</html>
