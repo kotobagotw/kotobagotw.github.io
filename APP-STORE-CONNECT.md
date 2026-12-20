@@ -40,7 +40,7 @@
 
 **宣傳文字**（170 字內，可隨時修改不必重新送審）
 ```
-14,063 個單字、1,474 個文法句型、2,136 個常用漢字，全部藏在遊戲裡。收服漢字字靈、挑戰大魔王、和同學對決，從五十音一路玩到 N1。不用註冊，資料只存在你的裝置上。
+14,000 個以上的單字、1,400 個以上的文法句型、2,136 個常用漢字，全部藏在遊戲裡。收服漢字字靈、挑戰大魔王、和同學對決，從五十音一路玩到 N1。不用註冊，資料只存在你的裝置上。
 ```
 
 **關鍵字**（100 字內，用半形逗號分隔，不要加空格，不必重複名稱裡的字）
@@ -55,8 +55,8 @@
 Kotoba Go 由大學日本語教育教授設計，把單字、文法、漢字、閱讀、聽力和模擬考全部藏在遊戲裡。答對題目才能攻擊，答錯的字會變成怪獸等你回來討伐，每一場遊戲都是複習。從五十音一路玩到 N1，不用換教材，也不用換 App。
 
 【紮實的學習內容】
-・翻頁單字書：14,063 個單字，N5～N1 每個字都有生活例句、讀音與東京式重音標示，像紙本書一樣翻頁
-・老師板書講文法：1,474 個文法點，每個都有核心意思、接續、用法、注意事項與易混淆句型
+・翻頁單字書：14,000 個以上的單字，N5～N1 每個字都有生活例句、讀音與東京式重音標示，像紙本書一樣翻頁
+・老師板書講文法：1,400 個以上的文法點，每個都有核心意思、接續、用法、注意事項與易混淆句型
 ・漢字字典：2,136 個常用漢字，音讀、訓讀、部首、畫數、筆順動畫與相關單字
 ・模擬試題闖關：N5～N1 每級 20 回，依正式考試題型編寫並依合格標準判定，合格可以拿到證書
 ・每道考題都有考點、逐選項說明與解題技巧
@@ -96,7 +96,7 @@ Play to Learn Japanese & JLPT
 
 **Promotional text** (170 characters max)
 ```
-14,063 words, 1,474 grammar patterns and 2,136 kanji, all inside games. Collect kanji spirits, raid bosses and duel friends from kana to N1. No account needed.
+Over 14,000 words, over 1,400 grammar patterns and 2,136 kanji, all inside games. Collect kanji spirits, raid bosses and duel friends from kana to N1. No account needed.
 ```
 
 **Keywords** (100 characters max)
@@ -111,8 +111,8 @@ Play games. Pass the JLPT.
 Kotoba Go was designed by a university professor of Japanese language education. Vocabulary, grammar, kanji, reading, listening and practice exams are all built into games. You only hit when you answer right, and every word you miss turns into a monster waiting for a rematch, so every game is a review session. Go from kana all the way to N1 without switching textbooks or apps.
 
 SOLID LEARNING CONTENT
-- Page-turning word books: 14,063 words. Every N5 to N1 word has an everyday example, its reading and a Tokyo pitch accent mark
-- Grammar on the blackboard: all 1,474 grammar points explained with core meaning, connection, usage, pitfalls and look-alike patterns
+- Page-turning word books: over 14,000 words. Every N5 to N1 word has an everyday example, its reading and a Tokyo pitch accent mark
+- Grammar on the blackboard: over 1,400 grammar points explained with core meaning, connection, usage, pitfalls and look-alike patterns
 - Kanji dictionary: 2,136 jōyō kanji with readings, radical, stroke count, stroke order animation and related words
 - Practice test journey: 20 rounds per level from N5 to N1, written to the official exam format and scored against JLPT pass rules, with certificates when you pass
 - Every exam question explains the tested point, each option and how to solve it
