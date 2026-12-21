@@ -354,5 +354,15 @@
  "guide.video.note": "先看 30 秒视频，再往下慢慢逛。",
  "guide.video.aria": "Kotoba Go 30 秒介绍视频",
  "guide.video.play": "播放视频",
- "guide.video.cap": "30 秒看完 Kotoba Go"
+ "guide.video.cap": "30 秒看完 Kotoba Go",
+ "foot.partner": "合作洽谈",
+ "pt.kicker": "学校・补习班・企业",
+ "pt.h": "合作洽谈",
+ "pt.d": "想在课堂、补习班或公司里使用 Kotoba Go？我们提供以下合作方式，并依照您的需求规划专属方案。",
+ "pt.i1": "团体授权",
+ "pt.i2": "课程合作",
+ "pt.i3": "搭配教材使用",
+ "pt.i4": "协助课程开发",
+ "pt.cta": "来信洽谈",
+ "pt.note": "请寄到 kotobago.tw@gmail.com，主旨注明「合作洽谈」，并简单说明单位名称、使用人数与合作需求。"
 }

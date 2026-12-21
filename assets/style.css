@@ -126,6 +126,9 @@ h2 + .sub { color: var(--ink-soft); margin: 0 0 24px; }
 .doc ul { padding-left: 1.3em; }
 .doc li { margin: 6px 0; }
 .callout { background: var(--accent-bg); border-left: 4px solid var(--navy); padding: 14px 18px; border-radius: 10px; margin: 16px 0; }
+.callout.partner { background: #fbf3e2; border-left-color: #b8862f; scroll-margin-top: 90px; }
+.callout.partner ul { margin: 6px 0 8px; padding-inline-start: 1.3em; }
+.callout.partner li { margin: 2px 0; }
 .toc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 20px; }
 .toc ol { margin: 6px 0; }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }

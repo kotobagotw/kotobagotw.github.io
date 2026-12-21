@@ -354,5 +354,15 @@
  "guide.video.note": "Mira primero el vídeo de 30 segundos y luego baja con calma.",
  "guide.video.aria": "Vídeo de presentación de Kotoba Go de 30 segundos",
  "guide.video.play": "Reproducir vídeo",
- "guide.video.cap": "Kotoba Go en 30 segundos"
+ "guide.video.cap": "Kotoba Go en 30 segundos",
+ "foot.partner": "Colaboraciones",
+ "pt.kicker": "Escuelas · Academias · Empresas",
+ "pt.h": "Colaboraciones",
+ "pt.d": "¿Quieres usar Kotoba Go en clase, en tu academia o en tu empresa? Ofrecemos las siguientes opciones y preparamos un plan a tu medida.",
+ "pt.i1": "Licencias para grupos",
+ "pt.i2": "Colaboración en cursos",
+ "pt.i3": "Uso junto con materiales didácticos",
+ "pt.i4": "Apoyo en el diseño de cursos",
+ "pt.cta": "Escríbenos",
+ "pt.note": "Escribe a kotobago.tw@gmail.com con «合作洽談 (Colaboración)» en el asunto e indica brevemente tu institución, el número de usuarios y lo que necesitas."
 }

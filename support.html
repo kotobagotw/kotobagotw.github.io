@@ -40,6 +40,17 @@
     有任何問題、建議，或發現單字、讀音、題目有錯誤，請來信 <a href="mailto:kotobago.tw@gmail.com?subject=Kotoba%20GO%20%E6%94%AF%E6%8F%B4">kotobago.tw@gmail.com</a>。<br>
     來信時請附上 iPhone／iPad 機型、iOS 版本、App 版本（iPhone「設定 › 一般 › iPhone 儲存空間 › Kotoba Go」可以看到），以及發生問題的畫面截圖，我們會盡快回覆。
   </div>
+  <div class="callout partner" id="partner">
+    <strong>合作洽談</strong><br>
+    歡迎學校、補習班與企業和我們合作，項目包括：
+    <ul>
+      <li>團體授權</li>
+      <li>課程合作</li>
+      <li>搭配教材使用</li>
+      <li>協助課程開發</li>
+    </ul>
+    請來信 <a href="mailto:kotobago.tw@gmail.com?subject=%E5%90%88%E4%BD%9C%E6%B4%BD%E8%AB%87">kotobago.tw@gmail.com</a>，主旨註明「合作洽談」，並簡單說明單位名稱、使用人數與合作需求。我們會依照您的需求提供專屬方案。
+  </div>
 
   <h2>開始使用</h2>
   <details><summary>需要什麼裝置？</summary><p>iPhone 或 iPad，iOS 17 以上。iPad 橫放時，單字書會像紙本書一樣左右兩頁攤開；也支援 Apple Pencil 手寫。</p></details>
@@ -84,6 +95,17 @@
     <strong>Contact us</strong><br>
     For questions, suggestions, or errors in words, readings or questions, email <a href="mailto:kotobago.tw@gmail.com?subject=Kotoba%20GO%20Support">kotobago.tw@gmail.com</a>.<br>
     Please include your iPhone or iPad model, iOS version, the App version (shown in iPhone Settings › General › iPhone Storage › Kotoba Go) and a screenshot of the problem. We will reply as soon as we can.
+  </div>
+  <div class="callout partner" id="partner-en">
+    <strong>Partnerships</strong><br>
+    Schools, language centers and companies are welcome to work with us on:
+    <ul>
+      <li>Group licenses</li>
+      <li>Course partnerships</li>
+      <li>Use alongside teaching materials</li>
+      <li>Help with course development</li>
+    </ul>
+    Email <a href="mailto:kotobago.tw@gmail.com?subject=%E5%90%88%E4%BD%9C%E6%B4%BD%E8%AB%87%20Partnership">kotobago.tw@gmail.com</a> with “合作洽談 Partnership” in the subject line, and briefly tell us your organization, the number of users and what you have in mind. We will prepare a plan tailored to your needs.
   </div>
 
   <h2>Getting started</h2>
@@ -132,5 +154,13 @@
     <p>© <span id="year">2026</span> 黃金堂 Huang Chin Tang</p>
   </div>
 </footer>
+<script>
+// 從其他頁的「合作洽談」連結過來時，捲到目前語言那一份
+addEventListener("load", function () {
+  if (location.hash !== "#partner") return;
+  var el = [document.getElementById("partner"), document.getElementById("partner-en")].filter(function (e) { return e && e.offsetParent; })[0];
+  if (el) el.scrollIntoView();
+});
+</script>
 </body>
 </html>
