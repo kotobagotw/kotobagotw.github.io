@@ -36,11 +36,29 @@
 
 <main>
   <div class="tour-hero">
-    <div class="wrap">
-      <div class="logo-card"><img src="assets/logo.png" alt="Kotoba Go — JAPANESE・N5–N1" width="1290" height="270"></div>
-      <p class="eyebrow" data-i="guide.eyebrow">功能導覽・實機截圖</p>
-      <h1 data-ih="guide.h1">打開 Kotoba Go，<br>你會看到這些。</h1>
-      <p class="lead" data-i="guide.lead">以下全部是 iPhone 實機畫面。從每天的學習、單字文法、日檢模擬考，到字靈收服、神仙對戰和各種小遊戲，一頁看完。</p>
+    <div class="wrap tour-hero-grid">
+      <div class="tour-hero-copy">
+        <div class="logo-card"><img src="assets/logo.png" alt="Kotoba Go — JAPANESE・N5–N1" width="1290" height="270"></div>
+        <p class="eyebrow" data-i="guide.eyebrow">功能導覽・實機截圖</p>
+        <h1 data-ih="guide.h1">打開 Kotoba Go，<br>你會看到這些。</h1>
+        <p class="lead" data-i="guide.lead">以下全部是 iPhone 實機畫面。從每天的學習、單字文法、日檢模擬考，到字靈收服、神仙對戰和各種小遊戲，一頁看完。</p>
+        <p class="tv-note"><span class="tv-dot" aria-hidden="true"></span><span data-i="guide.video.note">先看 30 秒影片，再往下慢慢逛。</span></p>
+      </div>
+      <figure class="tour-video">
+        <div class="video-phone">
+          <video id="tour-video" src="assets/media/tour30.mp4" poster="assets/media/tour30-poster.webp" muted loop playsinline preload="metadata" data-i-attr="aria-label:guide.video.aria" aria-label="Kotoba Go 30 秒介紹影片"></video>
+          <button class="tv-play" id="tv-play" type="button" data-i-attr="aria-label:guide.video.play" aria-label="播放影片" hidden>
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <button class="sound-btn" id="tv-sound" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+            <span id="tv-sound-label" data-i="video.sound">開聲音</span>
+          </button>
+          <div class="tv-bar" aria-hidden="true"><i id="tv-bar"></i></div>
+        </div>
+        <figcaption data-i="guide.video.cap">30 秒看完 Kotoba Go</figcaption>
+        <p class="hidden-i18n" hidden><span data-i="video.mute">靜音</span></p>
+      </figure>
     </div>
   </div>
 
@@ -434,6 +452,30 @@
   </div>
 </footer>
 
+<script>
+// 30 秒介紹影片：看到才播、離開就停；聲音開關、暫停／播放、進度條
+(function () {
+  var v = document.getElementById("tour-video"); if (!v) return;
+  var sb = document.getElementById("tv-sound"), sl = document.getElementById("tv-sound-label");
+  var pb = document.getElementById("tv-play"), bar = document.getElementById("tv-bar");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, userPaused = reduce;
+  function T(k) { return window.KG ? window.KG.t(k) : ""; }
+  function label() { sl.textContent = v.muted ? T("video.sound") : T("video.mute"); sb.setAttribute("aria-pressed", v.muted ? "false" : "true"); }
+  function play() { v.play().catch(function () { pb.hidden = false; }); }
+  sb.addEventListener("click", function (e) { e.stopPropagation(); v.muted = !v.muted; userPaused = false; play(); label(); });
+  v.addEventListener("click", function () { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
+  pb.addEventListener("click", function () { userPaused = false; play(); });
+  v.addEventListener("play", function () { pb.hidden = true; });
+  v.addEventListener("pause", function () { pb.hidden = false; });
+  v.addEventListener("timeupdate", function () { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%"; });
+  if (window.KG) window.KG.onChange(label);
+  if (reduce) pb.hidden = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { if (!userPaused) play(); } else if (!v.paused) { v.pause(); pb.hidden = true; } });
+  }, { threshold: .35 }).observe(v);
+  else if (!reduce) play();
+})();
+</script>
 <script>
 // 點截圖放大（可用左右鍵或按鈕切換）；章節標籤跟著捲動位置亮起
 (function () {
