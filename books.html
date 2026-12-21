@@ -245,6 +245,54 @@
     </div>
   </section>
 
+  <!-- 書內搜尋 -->
+  <section class="section bk-search" id="search">
+    <div class="wrap bk-search-grid">
+      <div>
+        <p class="kicker reveal" data-i="bk.sr.kicker">書內搜尋</p>
+        <h2 class="reveal" data-i="bk.sr.h">想找哪個字，一搜就翻到那一頁。</h2>
+        <p class="sub reveal" data-i="bk.sr.sub">點一下頂端的放大鏡，輸入想找的單字、句型或漢字。不會打日文也沒關係，羅馬拼音、假名或中文意思都找得到。點一下結果，書就直接翻過去。</p>
+        <ul class="checks reveal">
+          <li data-i="bk.sr.c1">漢字、平假名、片假名、羅馬拼音、中文意思，用哪種方式都能搜尋</li>
+          <li data-i="bk.sr.c2">連例句、文法說明和漢字熟語也一起找，還會標出是在哪裡找到的</li>
+          <li data-i="bk.sr.c3">可以只找這本書，也可以一次找完全部單字書、文法書或漢字書</li>
+          <li data-i="bk.sr.c4">自動記住最近搜尋過的字；在 Mac 上按 ⌘F 就能開始找</li>
+        </ul>
+      </div>
+      <div class="sr-demo reveal" id="sr-demo">
+        <div class="sr-sheet">
+          <div class="sr-bar"><span class="sr-grab" aria-hidden="true"></span><b data-i="bk.sr.title">搜尋</b></div>
+          <div class="sr-field" role="search">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+            <span class="sr-q" id="sr-q" aria-live="polite"></span><span class="sr-caret" aria-hidden="true"></span>
+          </div>
+          <div class="sr-scope" id="sr-scope"><span class="on" data-i="bk.sr.scope.book">這本書</span><span data-i="bk.sr.scope.all">全部單字書</span></div>
+          <p class="sr-count" id="sr-count"></p>
+          <ol class="sr-list" id="sr-list" aria-live="polite"></ol>
+        </div>
+        <div class="sr-chips" role="group" data-i-attr="aria-label=bk.sr.try">
+          <span class="sr-try" data-i="bk.sr.try">試試看：</span>
+          <button type="button" data-q="taberu" data-tag="bk.sr.t.romaji">taberu</button>
+          <button type="button" data-q="たべ" data-tag="bk.sr.t.kana">たべ</button>
+          <button type="button" data-q="@meaning" data-tag="bk.sr.t.meaning" data-i="bk.sr.m.eat">吃</button>
+          <button type="button" data-q="〜てから" data-tag="bk.sr.t.grammar">〜てから</button>
+          <button type="button" data-q="kou" data-tag="bk.sr.t.kanji">kou</button>
+        </div>
+        <p class="sr-tag" id="sr-tag"></p>
+      </div>
+    </div>
+    <div hidden aria-hidden="true">
+      <span data-i="bk.sr.t.romaji">用羅馬拼音找</span><span data-i="bk.sr.t.kana">用假名找</span><span data-i="bk.sr.t.meaning">用中文意思找</span>
+      <span data-i="bk.sr.t.grammar">找文法句型</span><span data-i="bk.sr.t.kanji">在漢字書用讀音找</span>
+      <span data-i="bk.sr.found">找到 {0} 筆</span><span data-i="bk.sr.page">第 {0} 頁</span>
+      <span data-i="bk.sr.ex">例句</span><span data-i="bk.sr.cmp">熟語</span>
+      <span data-i="bk.sr.scope.grammar">全部文法書</span><span data-i="bk.sr.scope.kanji">全部漢字書</span>
+      <span data-i="bk.sr.m.food">食物</span><span data-i="bk.sr.m.eatout">在外面吃飯</span><span data-i="bk.sr.m.after">做完…之後，再…</span>
+      <span data-i="bk.sr.m.since">自從…以來</span><span data-i="bk.sr.m.school">學校</span><span data-i="bk.sr.m.high">高</span><span data-i="bk.sr.m.think">想、思考</span>
+      <span data-i="bk.sr.m.light">光、照耀</span><span data-i="bk.sr.m.bread">麵包</span><span data-i="bk.sr.ex1">毎朝パンを食べる。</span>
+    </div>
+  </section>
+
   <!-- 小金老師 -->
   <section class="section bk-tutor">
     <div class="wrap bk-tutor-grid">

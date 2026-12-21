@@ -363,3 +363,87 @@
     });
   });
 })();
+
+// ---------- 書內搜尋示範：打字 → 結果一筆一筆出來 ----------
+(function () {
+  var demo = document.getElementById("sr-demo"); if (!demo) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T = function (k) { return window.KG ? window.KG.t(k) : ""; };
+  var qEl = document.getElementById("sr-q"), list = document.getElementById("sr-list"), countEl = document.getElementById("sr-count"),
+      tagEl = document.getElementById("sr-tag"), scope = document.getElementById("sr-scope").children, chips = demo.querySelectorAll(".sr-chips button");
+  // h 寫法、r 讀音、m 意思（翻譯 key）、p 頁碼、v 卷（跨書時的標籤）、hl 哪裡命中、ex 例句
+  var DATA = {
+    "taberu":   { all: null, rows: [ { h: "食べる", r: "たべる", m: "bk.sr.m.eat", p: 412, hl: "r", hlt: "たべる" },
+                                     { h: "パン", r: "パン", m: "bk.sr.m.bread", p: 520, hl: "x", ex: "bk.sr.ex1", hlt: "食べる" } ] },
+    "たべ":     { all: null, rows: [ { h: "食べる", r: "たべる", m: "bk.sr.m.eat", p: 412, hl: "r", hlt: "たべ" },
+                                     { h: "食べ物", r: "たべもの", m: "bk.sr.m.food", p: 413, hl: "r", hlt: "たべ" },
+                                     { h: "パン", r: "パン", m: "bk.sr.m.bread", p: 520, hl: "x", ex: "bk.sr.ex1", hlt: "食べ" } ] },
+    "@meaning": { all: null, rows: [ { h: "食べる", r: "たべる", m: "bk.sr.m.eat", p: 412, hl: "m" },
+                                     { h: "外食", r: "がいしょく", m: "bk.sr.m.eatout", p: 96, hl: "m" } ] },
+    "〜てから": { all: "bk.sr.scope.grammar", rows: [ { h: "〜てから", r: "", m: "bk.sr.m.after", p: 58, v: "N5", hl: "h", hlt: "てから" },
+                                     { h: "〜てからというもの", r: "", m: "bk.sr.m.since", p: 214, v: "N2", hl: "h", hlt: "てから" } ] },
+    "kou":      { all: "bk.sr.scope.kanji", rows: [ { h: "校", r: "コウ", m: "bk.sr.m.school", p: 62, v: 1, hl: "r", hlt: "コウ" },
+                                     { h: "高", r: "コウ・たか(い)", m: "bk.sr.m.high", p: 75, v: 2, hl: "r", hlt: "コウ" },
+                                     { h: "考", r: "コウ・かんが(える)", m: "bk.sr.m.think", p: 51, v: 2, hl: "r", hlt: "コウ" },
+                                     { h: "光", r: "コウ・ひかり", m: "bk.sr.m.light", p: 46, v: 2, hl: "r", hlt: "コウ" } ] }
+  };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  function mark(text, needle) {
+    if (!needle) return esc(text);
+    var i = text.toLowerCase().indexOf(needle.toLowerCase());
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + needle.length)) + "</mark>" + esc(text.slice(i + needle.length));
+  }
+  var cur = null, timers = [], auto = true, autoIdx = 0, visible = false;
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function queryText(key) { return key === "@meaning" ? T("bk.sr.m.eat") : key; }
+  function render(key, animate) {
+    var d = DATA[key], q = queryText(key), meaningQ = T("bk.sr.m.eat");
+    scope[0].classList.toggle("on", !d.all); scope[1].classList.toggle("on", !!d.all);
+    scope[1].textContent = T(d.all || "bk.sr.scope.all");
+    countEl.textContent = T("bk.sr.found").replace("{0}", d.rows.length);
+    list.innerHTML = d.rows.map(function (r, i) {
+      var m = T(r.m), badge = r.v ? (typeof r.v === "number" ? T("bk.ph.vol").replace("{0}", /^(zh|ja)/.test((window.KG && window.KG.lang && window.KG.lang()) || document.documentElement.lang || "zh") ? "一二三四五六七八九十".charAt(r.v - 1) : r.v) : r.v) : "";
+      var ex = r.ex ? '<span class="sr-ex"><em>' + esc(T("bk.sr.ex")) + "</em>" + mark(T(r.ex), r.hlt) + "</span>" : "";
+      return '<li style="--d:' + (animate ? i * 110 : 0) + 'ms"><div class="sr-main"><span class="sr-h">' + (r.hl === "h" ? mark(r.h, r.hlt) : esc(r.h)) + "</span>" +
+        (r.r ? '<span class="sr-r">' + (r.hl === "r" ? mark(r.r, r.hlt) : esc(r.r)) + "</span>" : "") +
+        '<span class="sr-m">' + (r.hl === "m" ? mark(m, meaningQ) : esc(m)) + "</span>" + ex + "</div>" +
+        '<div class="sr-side">' + (badge ? '<span class="sr-badge">' + esc(badge) + "</span>" : "") +
+        '<span class="sr-p">' + esc(T("bk.sr.page").replace("{0}", r.p)) + "</span></div></li>";
+    }).join("");
+    demo.classList.toggle("sr-anim", !!animate);
+    qEl.textContent = q;
+  }
+  function run(btn, animate) {
+    clear();
+    var key = btn.getAttribute("data-q"); cur = btn;
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c === btn ? "true" : "false"); });
+    tagEl.textContent = T(btn.getAttribute("data-tag"));
+    if (!animate || reduce) { render(key, false); return; }
+    var q = queryText(key), chars = Array.from(q);
+    list.innerHTML = ""; countEl.textContent = ""; qEl.textContent = "";
+    chars.forEach(function (c, i) { later(function () { qEl.textContent = chars.slice(0, i + 1).join(""); }, 120 * i); });
+    later(function () { render(key, true); }, 120 * chars.length + 260);
+  }
+  function loop() {
+    if (!auto || !visible) return;
+    run(chips[autoIdx % chips.length], true);
+    autoIdx++;
+    later(loop, 4200);
+  }
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () { auto = false; run(c, true); });
+  });
+  if ("IntersectionObserver" in window && !reduce) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var was = visible; visible = e.isIntersecting;
+        if (visible && !was && auto) loop();
+        if (!visible && auto) clear();
+      });
+    }, { threshold: 0.35 }).observe(demo);
+  }
+  run(chips[0], false);
+  if (window.KG) window.KG.onChange(function () { if (cur) run(cur, false); });
+})();
