@@ -132,6 +132,62 @@ details { background: var(--card); border: 1px solid var(--line); border-radius:
 summary { cursor: pointer; font-weight: 700; }
 details p { margin: 8px 0 0; color: var(--ink-soft); }
 
+
+/* 品牌標誌（米白底卡片，深色模式也看得清楚） */
+.logo-card { background: #fcfaf5; border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; box-shadow: var(--shadow); max-width: 520px; margin: 0 0 22px; }
+.logo-card img { width: 100%; height: auto; }
+
+/* 首頁主視覺手機 */
+.hero-phone { justify-self: center; width: min(280px, 70vw); }
+
+/* 手機外框 */
+.phone {
+  position: relative; margin: 0; background: #0d1020; border-radius: 34px; padding: 9px;
+  box-shadow: 0 2px 4px rgba(27,35,64,.10), 0 18px 40px rgba(27,35,64,.16);
+}
+.phone img { width: 100%; height: auto; aspect-ratio: 540 / 1108; border-radius: 26px; background: #e9e6dd; object-fit: cover; }
+.phone button { all: unset; display: block; cursor: zoom-in; border-radius: 26px; }
+.phone button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* 導覽頁 */
+.tour-hero { padding: 48px 0 8px; }
+.tour-hero h1 { font-size: clamp(30px, 5vw, 46px); }
+.chips { position: sticky; top: 60px; z-index: 5; background: color-mix(in srgb, var(--page) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.chips .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+.chips .wrap::-webkit-scrollbar { display: none; }
+.chips a { flex: none; text-decoration: none; font-size: 14px; font-weight: 700; color: var(--ink-soft);
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.chips a:hover, .chips a.on { background: var(--navy); border-color: var(--navy); color: var(--page); }
+.tour { padding: 40px 0 8px; scroll-margin-top: 120px; }
+.tour .kicker { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--gold); margin-bottom: 4px; }
+.tour h2 + .sub { max-width: 44em; }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 22px; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding: 6px 4px 18px; margin: 0 -4px; overscroll-behavior-x: contain; }
+.shots figure { margin: 0; scroll-snap-align: start; }
+.shots figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+.shots figcaption b { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 2px; }
+.scroll-hint { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
+@media (min-width: 1000px) { .scroll-hint { display: none; } }
+
+/* 首頁截圖預覽 */
+.peek { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 8px; }
+.peek a { text-decoration: none; color: var(--ink-soft); font-size: 14px; font-weight: 700; text-align: center; }
+.peek a span { display: block; margin-top: 10px; }
+.peek .phone { border-radius: 28px; padding: 7px; }
+.peek .phone img { border-radius: 22px; }
+
+/* 放大檢視 */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+.lightbox::backdrop { background: rgba(8, 10, 22, .82); }
+.lightbox img { max-height: 88vh; width: auto; max-width: 92vw; border-radius: 22px; }
+.lightbox p { color: #f2f2f6; text-align: center; margin: 10px auto 0; max-width: 32em; font-size: 15px; }
+.lightbox .close { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(255,255,255,.16); color: #fff; font-size: 24px; cursor: pointer; }
+.lightbox .nav-prev, .lightbox .nav-next { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px;
+  border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 26px; cursor: pointer; }
+.lightbox .nav-prev { left: 12px; } .lightbox .nav-next { right: 12px; }
+
 /* 頁尾 */
 .foot { border-top: 1px solid var(--line); margin-top: 48px; padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
 .foot nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -141,6 +197,9 @@ details p { margin: 8px 0 0; color: var(--ink-soft); }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-icon { width: 140px; height: 140px; border-radius: 32px; justify-self: start; order: -1; }
+  .hero-phone { width: min(240px, 62vw); }
+  .peek { grid-template-columns: repeat(5, 160px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .peek a { scroll-snap-align: start; }
   .grid { grid-template-columns: 1fr 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
   .two { grid-template-columns: 1fr; }
@@ -152,6 +211,8 @@ details p { margin: 8px 0 0; color: var(--ink-soft); }
   .top .wrap { flex-wrap: wrap; }
   .lang-btn { margin-left: auto; }
   .hero { padding-top: 32px; }
+  .shots { grid-auto-columns: 72vw; }
+  .chips { position: static; }
 }
 @media print {
   .top, .foot nav, .lang-btn { display: none; }

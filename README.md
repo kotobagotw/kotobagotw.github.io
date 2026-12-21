@@ -5,6 +5,7 @@
 | 檔案 | 用途 | App Store Connect 欄位 |
 |---|---|---|
 | `index.html` | 介紹頁、App 特色 | 行銷網址（選填） |
+| `guide.html` | 功能導覽（60 張 iPhone 實機截圖，圖檔在 `assets/shots/`） | 行銷網址也可以填這頁 |
 | `privacy.html` | 隱私權政策 | 隱私權政策網址（必填） |
 | `support.html` | 支援與常見問題 | 支援網址（必填） |
 | `terms.html` | 使用條款 | 不必填，商店使用 Apple 標準 EULA |
