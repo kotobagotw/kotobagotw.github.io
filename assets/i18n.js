@@ -93,7 +93,7 @@
   function load(code) {
     if (code === "zh-Hant") return Promise.resolve({});
     if (cache[code]) return Promise.resolve(cache[code]);
-    return fetch("assets/i18n/" + code + ".json", { cache: "force-cache" })
+    return fetch("assets/i18n/" + code + ".json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { cache[code] = j; return j; });
   }
