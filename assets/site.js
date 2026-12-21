@@ -2,7 +2,10 @@
 (function () {
   var root = document.documentElement;
   var saved = null;
-  try { saved = localStorage.getItem("kg.lang"); } catch (e) {}
+  try {
+    var l15 = localStorage.getItem("kg.lang15");
+    saved = l15 ? (l15.indexOf("zh") === 0 ? "zh" : "en") : localStorage.getItem("kg.lang");
+  } catch (e) {}
   var param = new URLSearchParams(location.search).get("lang");
   var guess = (navigator.language || "zh").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
   var lang = param === "en" || param === "zh" ? param : (saved || guess);
@@ -25,7 +28,7 @@
     var btn = document.getElementById("lang-btn");
     if (btn) btn.addEventListener("click", function () {
       lang = lang === "zh" ? "en" : "zh";
-      try { localStorage.setItem("kg.lang", lang); } catch (e) {}
+      try { localStorage.setItem("kg.lang", lang); localStorage.setItem("kg.lang15", lang === "zh" ? "zh-Hant" : "en"); } catch (e) {}
       apply(lang);
     });
     var y = document.getElementById("year");

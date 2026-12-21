@@ -1,279 +1,295 @@
 <!doctype html>
-<html lang="zh-Hant" data-ui="zh">
+<html lang="zh-Hant" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kotoba Go｜玩遊戲學日語，從五十音到 N1</title>
-<meta name="title-zh" content="Kotoba Go｜玩遊戲學日語，從五十音到 N1">
-<meta name="title-en" content="Kotoba Go | Learn Japanese by playing, from kana to JLPT N1">
-<meta name="description" content="Kotoba Go：14,000 個以上的單字、1,400 個以上的文法句型、2,136 個常用漢字，結合字靈收服、對戰與模擬試題，從五十音一路玩到 N1。支援 iPhone、iPad 與 Mac。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i="meta.title">Kotoba Go｜玩著玩著，日檢就過了</title>
+<meta name="description" data-i-content="meta.desc" content="14,000 個以上的單字、1,400 個以上的文法句型、2,136 個常用漢字、100 回模擬試題，全部變成收服字靈、挑戰神仙和好友對戰。N5 到 N1，一個 App 玩到合格。">
 <meta name="theme-color" content="#1e2a5a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kotoba Go｜玩遊戲學日語，從五十音到 N1">
-<meta property="og:description" content="單字、文法、漢字、模擬試題全部藏在遊戲裡，從五十音一路玩到 N1。">
+<meta property="og:title" content="Kotoba Go｜玩著玩著，日檢就過了">
+<meta property="og:description" content="單字、文法、漢字、閱讀、聽力、模擬考，全部變成闖關、收服和對戰。N5 到 N1，一個 App 就夠了。">
 <meta property="og:image" content="https://kotobagotw.github.io/assets/og.png">
 <meta property="og:url" content="https://kotobagotw.github.io/">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/i18n.js"></script>
 <!-- 上架後填入 App Store 的 App ID，Safari 會顯示「在 App Store 打開」的橫幅：
 <meta name="apple-itunes-app" content="app-id=0000000000"> -->
 </head>
-<body>
+<body class="home">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="34" height="34"><span>Kotoba Go</span></a>
-    <nav class="nav" aria-label="主要選單">
-      <a href="index.html" aria-current="page"><span lang="zh-Hant">介紹</span><span lang="en">Home</span></a>
-      <a href="guide.html"><span lang="zh-Hant">導覽</span><span lang="en">Tour</span></a>
-      <a href="support.html"><span lang="zh-Hant">支援</span><span lang="en">Support</span></a>
-      <a href="privacy.html"><span lang="zh-Hant">隱私權</span><span lang="en">Privacy</span></a>
-      <a href="terms.html"><span lang="zh-Hant">使用條款</span><span lang="en">Terms</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="index.html" aria-current="page" data-i="nav.home">介紹</a>
+      <a href="guide.html" data-i="nav.tour">導覽</a>
+      <a href="support.html" data-i="nav.support">支援</a>
+      <a href="privacy.html" data-i="nav.privacy">隱私權</a>
     </nav>
-    <button class="lang-btn" id="lang-btn" type="button">English</button>
+    <label class="lang-pick">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <select id="lang-select" aria-label="語言 / Language"></select>
+    </label>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <div class="logo-card"><img src="assets/logo.png" alt="Kotoba Go — JAPANESE・N5–N1" width="1290" height="270"></div>
-        <p class="eyebrow" lang="zh-Hant">Kotoba Go・日語學習遊戲</p>
-        <p class="eyebrow" lang="en">Kotoba Go · Japanese learning game</p>
-        <h1 lang="zh-Hant">輕鬆玩遊戲，<br><span class="gold">輕鬆過日檢。</span></h1>
-        <h1 lang="en">Play games.<br><span class="gold">Pass the JLPT.</span></h1>
-        <p class="lead" lang="zh-Hant">單字、文法、漢字、閱讀、聽力和模擬考，全部藏在遊戲裡。從五十音一路玩到 N1，不用換教材，也不用換 App。</p>
-        <p class="lead" lang="en">Vocabulary, grammar, kanji, reading, listening and practice exams, all built into games. Go from kana all the way to N1 without switching textbooks or apps.</p>
-        <div class="cta">
+  <!-- 主視覺 -->
+  <section class="hero2" id="top">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="kanji-rain" id="kanji-rain" aria-hidden="true"></div>
+    <div class="wrap hero2-grid">
+      <div class="hero2-copy">
+        <div class="logo-shine reveal"><img src="assets/logo.png" alt="Kotoba Go — JAPANESE・N5–N1" width="1290" height="270"></div>
+        <p class="eyebrow reveal" data-i="hero.eyebrow">日語學習 × 遊戲冒險</p>
+        <h1 class="reveal" data-ih="hero.h1">玩著玩著，<br><span class="gold">日檢就過了。</span></h1>
+        <p class="rotator reveal"><span data-i="hero.pre">今天，用遊戲搞定</span> <b id="rotate-word" data-rotate="hero.rotate" data-words="單字|文法|漢字|閱讀|聽力|模擬考">單字</b><span class="caret" aria-hidden="true"></span></p>
+        <p class="lead reveal" data-i="hero.lead">單字、文法、漢字、閱讀、聽力、模擬考，全部變成闖關、收服和對戰。從 N5 一路玩到 N1，一個 App 就夠了。</p>
+        <div class="cta reveal">
           <!-- TODO：上架後把 href 換成 App Store 網址 -->
-          <a class="btn primary" href="#download"><span lang="zh-Hant">在 App Store 下載</span><span lang="en">Download on the App Store</span></a>
-          <a class="btn ghost" href="guide.html"><span lang="zh-Hant">看實機畫面</span><span lang="en">See the app</span></a>
+          <a class="btn primary big-btn pulse" href="#download"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2Z"/></svg><span data-i="hero.cta">立即下載</span></a>
+          <a class="btn ghost big-btn" href="#demo" data-i="hero.cta2">先試玩一題</a>
         </div>
-        <p class="note" lang="zh-Hant">支援 iPhone、iPad（iOS 17 以上）與 Mac・介面 15 種語言・不需要註冊帳號</p>
-        <p class="note" lang="en">For iPhone, iPad (iOS 17 or later) and Mac · 15 interface languages · No account needed</p>
+        <p class="note reveal" data-i="hero.note">不用註冊・沒有廣告・iPhone、iPad、Mac 都能玩</p>
       </div>
-      <a class="hero-phone" href="guide.html"><div class="phone"><img src="assets/shots/s014.webp" alt="Kotoba Go 首頁畫面" width="540" height="1108"></div></a>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="stats" role="list">
-      <div class="stat" role="listitem"><b>14,000+</b><span lang="zh-Hant">個以上單字・N5～N1</span><span lang="en">words, N5 to N1</span></div>
-      <div class="stat" role="listitem"><b>1,400+</b><span lang="zh-Hant">個以上文法句型</span><span lang="en">grammar patterns</span></div>
-      <div class="stat" role="listitem"><b>2,136</b><span lang="zh-Hant">個常用漢字</span><span lang="en">jōyō kanji</span></div>
-      <div class="stat" role="listitem"><b>100</b><span lang="zh-Hant">回模擬試題</span><span lang="en">practice test rounds</span></div>
-    </div>
-  </div>
-
-  <section id="screens">
-    <div class="wrap">
-      <h2 lang="zh-Hant">實機畫面搶先看</h2>
-      <h2 lang="en">A look inside</h2>
-      <p class="sub" lang="zh-Hant">點任何一張，看完整的功能導覽。</p>
-      <p class="sub" lang="en">Tap any screen for the full tour.</p>
-      <div class="peek">
-        <a href="guide.html#daily"><div class="phone"><img src="assets/shots/s016.webp" alt="" width="540" height="1108" loading="lazy" decoding="async"></div><span lang="zh-Hant">每天的起點</span><span lang="en">Daily start</span></a>
-        <a href="guide.html#words"><div class="phone"><img src="assets/shots/s028.webp" alt="" width="540" height="1108" loading="lazy" decoding="async"></div><span lang="zh-Hant">老師板書</span><span lang="en">Blackboard lessons</span></a>
-        <a href="guide.html#exam"><div class="phone"><img src="assets/shots/s023.webp" alt="" width="540" height="1108" loading="lazy" decoding="async"></div><span lang="zh-Hant">日檢練習</span><span lang="en">JLPT practice</span></a>
-        <a href="guide.html#spirits"><div class="phone"><img src="assets/shots/s043.webp" alt="" width="540" height="1108" loading="lazy" decoding="async"></div><span lang="zh-Hant">收服字靈</span><span lang="en">Kanji spirits</span></a>
-        <a href="guide.html#deities"><div class="phone"><img src="assets/shots/s103.webp" alt="" width="540" height="1108" loading="lazy" decoding="async"></div><span lang="zh-Hant">天王神仙戰</span><span lang="en">Deity battles</span></a>
+      <div class="hero2-media reveal">
+        <div class="video-phone" id="video-phone">
+          <video id="promo" src="assets/media/promo.mp4" poster="assets/media/promo-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Kotoba Go 15 秒介紹影片"></video>
+          <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+            <span id="sound-label" data-i="video.sound">開聲音</span>
+          </button>
+        </div>
+        <img class="float-spirit" src="assets/media/spirit.webp" alt="" width="300" height="304" aria-hidden="true">
+        <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span>
       </div>
-      <p style="margin-top:18px"><a class="btn ghost" href="guide.html"><span lang="zh-Hant">看完整功能導覽（60 張實機截圖）→</span><span lang="en">See the full tour (60 screenshots) →</span></a></p>
     </div>
   </section>
 
-  <section id="features">
+  <!-- 數字 -->
+  <section class="count-band" aria-label="Kotoba Go in numbers">
+    <div class="wrap counts">
+      <div class="count reveal"><b data-count="14000" data-plus>0</b><span data-i="stat.words">個單字・N5～N1</span></div>
+      <div class="count reveal"><b data-count="1400" data-plus>0</b><span data-i="stat.grammar">個文法句型</span></div>
+      <div class="count reveal"><b data-count="2136">0</b><span data-i="stat.kanji">個常用漢字</span></div>
+      <div class="count reveal"><b data-count="100">0</b><span data-i="stat.tests">回模擬試題</span></div>
+      <div class="count reveal"><b data-count="25">0</b><span data-i="stat.deities">位天王神仙</span></div>
+      <div class="count reveal"><b data-count="112">0</b><span data-i="stat.places">個記憶地點</span></div>
+      <div class="count reveal"><b data-count="69">0</b><span data-i="stat.yokai">種日本妖怪</span></div>
+      <div class="count reveal"><b data-count="15">0</b><span data-i="stat.langs">種介面語言</span></div>
+    </div>
+  </section>
+
+  <!-- 三步上手 -->
+  <section class="how">
     <div class="wrap">
-      <h2 lang="zh-Hant">紮實的學習內容</h2>
-      <h2 lang="en">Solid learning content</h2>
-      <p class="sub" lang="zh-Hant">由大學日本語教育教授設計，讀音、重音、句型順序都經過逐一整理與交叉比對。</p>
-      <p class="sub" lang="en">Designed by a university professor of Japanese language education. Readings, pitch accents and pattern order were checked one by one.</p>
+      <p class="kicker reveal" data-i="how.kicker">三步上手</p>
+      <h2 class="reveal" data-i="how.title">答對，就出招。</h2>
+      <p class="sub reveal" data-i="how.sub">不是死背，是一場一場的戰鬥。每答對一題，你的字靈就更強一點。</p>
+      <ol class="steps">
+        <li class="step reveal"><span class="num">1</span><img src="assets/shots/s040.webp" alt="" width="540" height="1108" loading="lazy"><h3 data-i="how.1.t">答題</h3><p data-i="how.1.d">看到漢字、單字或句型，選出正確答案。</p></li>
+        <li class="step reveal"><span class="num">2</span><img src="assets/shots/s041.webp" alt="" width="540" height="1108" loading="lazy"><h3 data-i="how.2.t">出招</h3><p data-i="how.2.d">答對就打出傷害，連續答對還能放出大招。</p></li>
+        <li class="step reveal"><span class="num">3</span><img src="assets/shots/s049.webp" alt="" width="540" height="1108" loading="lazy"><h3 data-i="how.3.t">收服</h3><p data-i="how.3.d">打贏後丟出符咒，把字靈收進圖鑑，讀音和熟語一起記住。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 試玩 -->
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="demo-card reveal">
+        <div class="demo-copy">
+          <p class="kicker" data-i="demo.kicker">試玩</p>
+          <h2 data-i="demo.title">先來一題，感受一下。</h2>
+          <p class="demo-q" data-i="demo.q">「七」的音讀是？</p>
+          <div class="demo-opts" role="group" aria-label="choices">
+            <button type="button" class="opt" data-ok="0">コウ</button>
+            <button type="button" class="opt" data-ok="0">コク</button>
+            <button type="button" class="opt" data-ok="1">シチ</button>
+          </div>
+          <p class="demo-msg" id="demo-msg" aria-live="polite"></p>
+          <div class="demo-after" id="demo-after" hidden>
+            <a class="btn primary" href="#download" data-i="demo.more">在 App 裡收服更多</a>
+            <button type="button" class="btn ghost" id="demo-again" data-i="demo.again">再玩一次</button>
+          </div>
+        </div>
+        <div class="demo-stage" id="demo-stage" aria-hidden="true">
+          <div class="demo-kanji">七</div>
+          <img class="demo-spirit" src="assets/media/spirit.webp" alt="" width="300" height="304">
+          <div class="seal-stamp">封</div>
+          <canvas id="confetti" width="400" height="400"></canvas>
+        </div>
+      </div>
+      <p class="hidden-i18n" hidden><span data-i="video.mute">靜音</span><span data-i="demo.ok">答對了！字靈「七」收服成功！</span><span data-i="demo.okd">音讀是シチ，就是「七五三（しちごさん）」的しち。App 裡還有 2,135 隻字靈等你收服。</span><span data-i="demo.no">差一點！再想想看。提示：七五三（しちごさん）</span></p>
+    </div>
+  </section>
+
+  <!-- 學習內容 -->
+  <section class="learn">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="learn.kicker">學習內容</p>
+      <h2 class="reveal" data-i="learn.title">紮實到可以拿來準備考試。</h2>
+      <p class="sub reveal" data-i="learn.sub">由大學日本語教育教授設計，讀音、重音、句型順序都逐一整理、交叉比對。</p>
+      <div class="feature reveal">
+        <div class="phone tilt"><img src="assets/shots/s020.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        <div><span class="tag">VOCABULARY</span><h3 data-i="words.t">14,000+ 單字，翻一頁記一個。</h3><p data-i="words.d">N5 到 N1 每個字都有生活例句、讀音和東京式重音。像紙本書一樣翻頁；單字卡右滑「學會了」、左滑「還不會」，不會的字會自己回來找你。</p></div>
+      </div>
+      <div class="feature flip reveal">
+        <div class="phone tilt"><img src="assets/shots/s028.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        <div><span class="tag">GRAMMAR</span><h3 data-i="grammar.t">老師在黑板上，一段一段講給你聽。</h3><p data-i="grammar.d">1,400+ 個文法句型，每個都有核心意思、接續、用法、易混淆句型和更多例句。看完板書，就像上完一堂課。</p></div>
+      </div>
+      <div class="feature reveal">
+        <div class="phone tilt"><img src="assets/shots/s024.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        <div><span class="tag">KANJI</span><h3 data-i="kanji.t">2,136 個常用漢字，一字一頁看懂。</h3><p data-i="kanji.d">音讀、訓讀、部首、畫數、筆順動畫、熟語和相關單字。學過的字蓋上印章，看得見自己走了多遠。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 日檢 -->
+  <section class="exam">
+    <div class="wrap exam-grid">
+      <div>
+        <p class="kicker reveal" data-i="exam.kicker">日檢衝刺</p>
+        <h2 class="reveal" data-i="exam.title">N5 → N1，100 回模擬試題。</h2>
+        <p class="sub reveal" data-i="exam.sub">每級 20 回，依正式題型編寫，依合格標準判定。每一題都告訴你考什麼、每個選項錯在哪。</p>
+        <div class="levels reveal" id="levels" aria-hidden="true">
+          <span>N5</span><span>N4</span><span>N3</span><span>N2</span><span>N1</span>
+          <i class="bar"><i></i></i>
+        </div>
+        <ul class="checks">
+          <li class="reveal" data-i="exam.b1">言語知識、讀解、聽解，比照正式考試</li>
+          <li class="reveal" data-i="exam.b2">考完立刻看到能力落點分析</li>
+          <li class="reveal" data-i="exam.b3">答錯的題自動收進錯題庫，三個不同日子都答對才算學會</li>
+          <li class="reveal" data-i="exam.b4">科舉考試模式，有 Q 版監考官陪你考</li>
+        </ul>
+      </div>
+      <div class="exam-phones reveal">
+        <div class="phone tilt back"><img src="assets/shots/s092.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        <div class="phone tilt front"><img src="assets/shots/s023.webp" alt="" width="540" height="1108" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 遊戲世界（夜色） -->
+  <section class="night">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker reveal" data-i="play.kicker">遊戲世界</p>
+      <h2 class="reveal" data-i="play.title">越玩越強，越強越想玩。</h2>
+      <p class="sub reveal" data-i="play.sub">答錯的字會變成怪獸等你回來討伐。每一場戰鬥，都是一次複習。</p>
+      <div class="play-grid">
+        <article class="play-card reveal"><img src="assets/shots/s043.webp" alt="" width="540" height="1108" loading="lazy"><div><h3 data-i="spirits.t">收服漢字字靈</h3><p data-i="spirits.d">2,136 個漢字各有自己的字靈和招式。組隊、升級、進化，收集到停不下來。</p></div></article>
+        <article class="play-card reveal"><img src="assets/shots/s053.webp" alt="" width="540" height="1108" loading="lazy"><div><h3 data-i="atlas.t">靈憶星圖</h3><p data-i="atlas.d">112 個地點，從台灣八景、日本九大地區到世界各地，每一站都有新的字靈。</p></div></article>
+        <article class="play-card reveal"><img src="assets/shots/s052.webp" alt="" width="540" height="1108" loading="lazy"><div><h3 data-i="boss.t">大魔王與妖怪</h3><p data-i="boss.d">50 隻大魔王、69 種日本妖怪，用符咒卡答題對戰。</p></div></article>
+        <article class="play-card reveal"><img src="assets/shots/s078.webp" alt="" width="540" height="1108" loading="lazy"><div><h3 data-i="monster.t">錯題怪獸</h3><p data-i="monster.d">連錯三次的單字會變成怪獸。打倒牠，這個字才真正屬於你。</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 神仙 -->
+  <section class="deities">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="deity.kicker">天王神仙戰</p>
+      <h2 class="reveal" data-i="deity.title">25 位神仙，等你來挑戰。</h2>
+      <p class="sub reveal" data-i="deity.sub">每位神仙都有專屬立繪、屬性和四招。派出你的字靈，用實力贏得神仙的認可。</p>
+    </div>
+    <div class="deity-row" id="deity-row" aria-hidden="true">
+      <img src="assets/media/deity-sakuya.webp" alt="" loading="lazy" data-depth="0.6">
+      <img src="assets/media/deity-raijin.webp" alt="" loading="lazy" data-depth="0.9">
+      <img src="assets/media/deity-amaterasu.webp" alt="" loading="lazy" data-depth="0.4">
+      <img src="assets/media/deity-benzaiten.webp" alt="" loading="lazy" data-depth="0.15" class="center">
+      <img src="assets/media/deity-susanoo.webp" alt="" loading="lazy" data-depth="0.4">
+      <img src="assets/media/deity-inari.webp" alt="" loading="lazy" data-depth="0.9">
+      <img src="assets/media/deity-tsukuyomi.webp" alt="" loading="lazy" data-depth="0.6">
+    </div>
+  </section>
+
+  <!-- 小遊戲跑馬燈 -->
+  <section class="games">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="games.kicker">小遊戲與對戰</p>
+      <h2 class="reveal" data-i="games.title">換個玩法，再記一次。</h2>
+      <p class="sub reveal" data-i="games.sub">節奏連擊、60 秒搶答、漢字拔河、月老連結、漢字積木塔、記憶翻牌、句子拼圖，還能和同學即時對決。</p>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <figure><img src="assets/shots/s083.webp" alt="" loading="lazy"><figcaption data-i="g.1">90 秒夜城連擊</figcaption></figure>
+        <figure><img src="assets/shots/s117.webp" alt="" loading="lazy"><figcaption data-i="g.2">60 秒搶答對決</figcaption></figure>
+        <figure><img src="assets/shots/s085.webp" alt="" loading="lazy"><figcaption data-i="g.3">漢字拔河</figcaption></figure>
+        <figure><img src="assets/shots/s126.webp" alt="" loading="lazy"><figcaption data-i="g.4">月老連結</figcaption></figure>
+        <figure><img src="assets/shots/s133.webp" alt="" loading="lazy"><figcaption data-i="g.5">漢字積木塔</figcaption></figure>
+        <figure><img src="assets/shots/s139.webp" alt="" loading="lazy"><figcaption data-i="g.6">記憶翻牌</figcaption></figure>
+        <figure><img src="assets/shots/s129.webp" alt="" loading="lazy"><figcaption data-i="g.7">句子拼圖</figcaption></figure>
+        <figure><img src="assets/shots/s086.webp" alt="" loading="lazy"><figcaption data-i="g.8">字靈卡牌對決</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工具 -->
+  <section class="tools">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="tools.kicker">貼心工具</p>
+      <h2 class="reveal" data-i="tools.title">每天打開，都很順手。</h2>
       <div class="grid">
-        <article class="card">
-          <div class="ico" aria-hidden="true">📖</div>
-          <h3 lang="zh-Hant">翻頁單字書</h3><h3 lang="en">Page-turning word books</h3>
-          <p lang="zh-Hant">14,000 個以上的單字，N5～N1 每個字都有生活例句、讀音與東京式重音標示，像紙本書一樣翻頁，iPad 橫放左右兩頁攤開。</p>
-          <p lang="en">Over 14,000 words. Every N5 to N1 word has an everyday example sentence, its reading and a Tokyo pitch accent mark. Pages turn like a real book, with a two-page spread on iPad.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">👩‍🏫</div>
-          <h3 lang="zh-Hant">老師板書講文法</h3><h3 lang="en">Grammar on the blackboard</h3>
-          <p lang="zh-Hant">1,400 個以上的文法點，每一個都有黑板講解：核心意思、接續、用法、注意事項、易混淆句型和更多例句。</p>
-          <p lang="en">Over 1,400 grammar points, each with a blackboard lesson: core meaning, how it connects, usage, pitfalls, look-alike patterns and extra examples.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">✍️</div>
-          <h3 lang="zh-Hant">漢字字典與筆順</h3><h3 lang="en">Kanji dictionary and stroke order</h3>
-          <p lang="zh-Hant">2,136 個常用漢字依常用漢字表編號，有音讀、訓讀、部首、畫數、筆順動畫、熟語與相關單字。</p>
-          <p lang="en">2,136 jōyō kanji in official order, with on and kun readings, radical, stroke count, stroke order animation, compounds and related words.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">📝</div>
-          <h3 lang="zh-Hant">模擬試題闖關</h3><h3 lang="en">Practice test journey</h3>
-          <p lang="zh-Hant">N5～N1 每級 20 回，依正式考試題型編寫，依日檢合格標準判定；每道考題都有考點、逐選項說明與解題技巧。</p>
-          <p lang="en">20 rounds per level from N5 to N1, written to the official exam format and scored against JLPT pass rules. Every exam question explains the tested point, each option and how to solve it.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🎧</div>
-          <h3 lang="zh-Hant">聽力題型教室</h3><h3 lang="en">Listening classroom</h3>
-          <p lang="zh-Hant">小金老師逐步講解各級聽力題型的解題技巧，附可重聽、三段提示與詳解的演練。</p>
-          <p lang="en">The tutor walks through each listening question type with strategies, then practice with replay, three-step hints and full explanations.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🎯</div>
-          <h3 lang="zh-Hant">自適應程度測驗</h3><h3 lang="en">Adaptive placement test</h3>
-          <p lang="zh-Hant">20～35 題就能知道自己的程度，涵蓋假名、單字、漢字讀音、文法與語境，結果附各技能分析與建議學習計畫。</p>
-          <p lang="en">Find your level in 20 to 35 questions covering kana, vocabulary, kanji readings, grammar and context, with a skill breakdown and a suggested study plan.</p>
-        </article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🤖</div><h3 data-i="tutor.t">AI 小老師</h3><p data-i="tutor.d">依你正在學的內容給提示，用日文替你加油，還有 13 種造型可以換。</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🖊️</div><h3 data-i="pen.t">神筆手寫筆記</h3><p data-i="pen.d">用手指或 Apple Pencil 直接寫在單字書、文法頁和考題上，筆跡跟著頁面保存。</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🔊</div><h3 data-i="tts.t">正確的日語朗讀</h3><p data-i="tts.d">單字和例句都能朗讀，助詞は、へ唸成わ、え，語速依程度調整。</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🎵</div><h3 data-i="music.t">原創音樂</h3><p data-i="music.d">古箏、琵琶、三味線即時合成的背景音樂，讀書、旅行、對戰各有風格。</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🏅</div><h3 data-i="progress.t">看得見的進步</h3><p data-i="progress.d">日語力 0–1000 分、學習月曆、成就徽章，合格證書就掛在自己的書房。</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🌏</div><h3 data-i="langs.t">15 種介面語言</h3><p data-i="langs.d">繁體中文、简体中文、English、日本語、한국어……隨時切換，就像這個網站一樣。</p></article>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <h2 lang="zh-Hant">越學越想玩</h2>
-      <h2 lang="en">Learning that feels like play</h2>
-      <p class="sub" lang="zh-Hant">答對題目才能攻擊，答錯的字會變成怪獸等你回來討伐。每一場遊戲都是複習。</p>
-      <p class="sub" lang="en">You only hit when you answer right, and every word you miss turns into a monster waiting for a rematch. Every game is a review session.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="ico" aria-hidden="true">🐉</div>
-          <h3 lang="zh-Hant">收服漢字字靈</h3><h3 lang="en">Collect kanji spirits</h3>
-          <p lang="zh-Hant">2,136 個漢字各有自己的字靈、招式與記法。用意思、音讀、訓讀和熟語出招，丟出符咒收服牠們，組隊、升級、進化。</p>
-          <p lang="en">Each of the 2,136 kanji has its own spirit, moves and memory tip. Attack with meanings, readings and compounds, seal them with talismans, then build a team, level up and evolve.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🧠</div>
-          <h3 lang="zh-Hant">大腦神經網絡地圖</h3><h3 lang="en">Brain network map</h3>
-          <p lang="zh-Hant">112 個地點遍布全球，其中一半在日本九大地區，每個地點都有日語小知識和記憶節點挑戰。</p>
-          <p lang="en">112 places around the world, half of them across Japan's nine regions. Each has a Japanese culture note and a memory node challenge.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">👹</div>
-          <h3 lang="zh-Hant">大魔王與妖怪神話錄</h3><h3 lang="en">Boss raids and yokai</h3>
-          <p lang="zh-Hant">N5～N1 共 50 隻大魔王，69 種原創日本神話妖怪，用符咒卡答題對戰，解鎖條件清楚標示。</p>
-          <p lang="en">50 boss raids from N5 to N1 and 69 original yokai from Japanese folklore. Battle with talisman cards by answering questions, with clear unlock goals.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">⚔️</div>
-          <h3 lang="zh-Hant">和同學對決</h3><h3 lang="en">Duel your classmates</h3>
-          <p lang="zh-Hant">卡牌對決、拔河，或用附近對決讓兩支手機直接連線即時 PK。對決碼可以分享給遠方的朋友。</p>
-          <p lang="en">Card duels, tug-of-war, or Nearby Duel that links two phones directly for a live match. Share a duel code with friends far away.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🎮</div>
-          <h3 lang="zh-Hant">多款小遊戲</h3><h3 lang="en">Mini games</h3>
-          <ul lang="zh-Hant"><li>夜城連擊節奏遊戲</li><li>知識王式 60 秒答題秀</li><li>連連看、翻牌配對、漢字積木塔、句子拼圖</li><li>科舉考試，有 Q 版監考官</li></ul>
-          <ul lang="en"><li>Night City rhythm combo</li><li>60-second quiz show</li><li>Matching, memory cards, kanji block tower, sentence puzzles</li><li>Imperial exam mode with a chibi proctor</li></ul>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🏅</div>
-          <h3 lang="zh-Hant">看得見的進步</h3><h3 lang="en">Progress you can see</h3>
-          <p lang="zh-Hant">我的日語力 0–1000 分與段位、學習月曆、分階成就徽章，合格證書會掛在自己的書房裡。</p>
-          <p lang="en">A 0 to 1000 Japanese power score with ranks, a study calendar, tiered badges, and pass certificates that hang in your own study room.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 lang="zh-Hant">貼心的學習工具</h2>
-      <h2 lang="en">Thoughtful study tools</h2>
-      <p class="sub" lang="zh-Hant">讓每天打開 App 這件事變得輕鬆。</p>
-      <p class="sub" lang="en">Small things that make opening the app every day easy.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="ico" aria-hidden="true">🤖</div>
-          <h3 lang="zh-Hant">AI 小老師</h3><h3 lang="en">AI tutor</h3>
-          <p lang="zh-Hant">依你正在學的內容給提示，用日文說鼓勵的話（附振假名與翻譯，可朗讀），還有 13 種造型可以換。</p>
-          <p lang="en">Gives hints based on what you are studying and cheers you on in Japanese, with furigana, translation and audio. Comes in 13 outfits.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🖊️</div>
-          <h3 lang="zh-Hant">神筆手寫筆記</h3><h3 lang="en">Magic brush notes</h3>
-          <p lang="zh-Hant">在單字書、文法書和考題上直接用手指或 Apple Pencil 書寫，筆跡跟著內容捲動，每頁分開保存，有板擦與復原。</p>
-          <p lang="en">Write right on word books, grammar pages and tests with a finger or Apple Pencil. Ink scrolls with the page, is saved per page, and supports eraser and undo.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🔁</div>
-          <h3 lang="zh-Hant">錯題庫與間隔複習</h3><h3 lang="en">Mistake bank and spaced review</h3>
-          <p lang="zh-Hant">答錯的單字、文法、漢字和考題自動收錄，要在三個不同日子都答對才算真正學會。</p>
-          <p lang="en">Missed words, grammar, kanji and exam questions are saved automatically. You master them only after getting them right on three different days.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🔊</div>
-          <h3 lang="zh-Hant">正確的日語朗讀</h3><h3 lang="en">Accurate Japanese audio</h3>
-          <p lang="zh-Hant">單字與例句可朗讀，容易唸錯的詞改用正確讀音，助詞「は」「へ」唸成「わ」「え」，語速依程度調整。</p>
-          <p lang="en">Words and examples can be read aloud. Tricky words use the correct reading, the particles は and へ are read as wa and e, and speed adapts to your level.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🎵</div>
-          <h3 lang="zh-Hant">原創音樂與音效</h3><h3 lang="en">Original music and sound</h3>
-          <p lang="zh-Hant">古箏、琵琶、三味線、編鐘等樂器即時合成的背景音樂，讀書、各國風情和遊戲多種風格可選。</p>
-          <p lang="en">Background music synthesized live with koto, pipa, shamisen, bells and more, in study, world and game styles.</p>
-        </article>
-        <article class="card">
-          <div class="ico" aria-hidden="true">🌏</div>
-          <h3 lang="zh-Hant">15 種介面語言</h3><h3 lang="en">15 interface languages</h3>
-          <ul class="pill-list" aria-label="支援語言">
-            <li>繁體中文</li><li>简体中文</li><li>English</li><li>日本語</li><li>한국어</li><li>Français</li><li>Deutsch</li><li>Español</li><li>Italiano</li><li>Português</li><li>Русский</li><li>Tiếng Việt</li><li>ไทย</li><li>Bahasa Indonesia</li><li>العربية</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
+  <!-- 安心 -->
   <section class="band">
     <div class="wrap two">
-      <div class="card">
-        <h3 lang="zh-Hant">🔒 你的資料只在你的裝置上</h3>
-        <h3 lang="en">🔒 Your data stays on your device</h3>
-        <p lang="zh-Hant">不用註冊帳號，沒有廣告，也沒有追蹤。學習紀錄、筆記和手寫筆跡都只存在你的 iPhone 或 iPad 上，開發者看不到。</p>
-        <p lang="en">No account, no ads, no tracking. Your records, notes and handwriting are stored only on your iPhone or iPad. The developer cannot see them.</p>
-        <p><a href="privacy.html"><span lang="zh-Hant">閱讀隱私權政策 →</span><span lang="en">Read the privacy policy →</span></a></p>
+      <div class="card reveal">
+        <h3 data-i="privacy.t">🔒 資料只在你的裝置上</h3>
+        <p data-i="privacy.d">不用註冊、沒有廣告、不追蹤。學習紀錄、筆記和手寫筆跡只存在你的 iPhone 或 iPad，開發者看不到。</p>
+        <p><a href="privacy.html" data-i="privacy.link">閱讀隱私權政策 →</a></p>
       </div>
-      <div class="card">
-        <h3 lang="zh-Hant">🛍️ 商店只賣外觀</h3>
-        <h3 lang="en">🛍️ The shop sells looks only</h3>
-        <p lang="zh-Hant">遊戲內商店只用學習賺到的金幣購買造型、封面和場景，不賣答案，也不賣對戰優勢。</p>
-        <p lang="en">The in-game shop takes only coins earned by studying, and sells outfits, covers and scenes. It never sells answers or an edge in battle.</p>
+      <div class="card reveal">
+        <h3 data-i="shop.t">🛍️ 商店只賣外觀</h3>
+        <p data-i="shop.d">只能用學習賺到的金幣，買造型、封面和場景。不賣答案，也不賣對戰優勢。</p>
       </div>
     </div>
   </section>
 
-  <section id="download">
-    <div class="wrap">
-      <div class="card" style="text-align:center">
-        <h2 lang="zh-Hant">現在就開始，金榜題名</h2>
-        <h2 lang="en">Start today and pass the JLPT</h2>
-        <p class="sub" lang="zh-Hant">我們在榜單上見。</p>
-        <p class="sub" lang="en">See you on the pass list.</p>
-        <!-- TODO：上架後把 href 換成 App Store 網址，例如 https://apps.apple.com/app/id0000000000 -->
-        <a class="btn primary" href="#download"><span lang="zh-Hant">在 App Store 下載</span><span lang="en">Download on the App Store</span></a>
-        <p class="note" lang="zh-Hant">即將在 App Store 上架</p>
-        <p class="note" lang="en">Coming soon to the App Store</p>
-      </div>
+  <!-- 下載 -->
+  <section class="final" id="download">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="wrap final-inner">
+      <img class="final-spirit" src="assets/media/spirit.webp" alt="" width="300" height="304" aria-hidden="true">
+      <img class="final-logo reveal" src="assets/logo.png" alt="Kotoba Go" width="1290" height="270">
+      <h2 class="reveal" data-i="final.title">邊讀邊玩，日檢搞定！</h2>
+      <p class="sub reveal" data-i="final.sub">今天開始，下一個上榜的就是你。</p>
+      <!-- TODO：上架後把 href 換成 App Store 網址，例如 https://apps.apple.com/app/id0000000000 -->
+      <a class="btn primary big-btn pulse reveal" href="#download"><span data-i="hero.cta">立即下載</span></a>
+      <p class="note reveal" data-i="final.note">即將在 App Store 上架</p>
+      <p class="reveal"><a href="guide.html" data-i="final.tour">看 60 張實機畫面 →</a></p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="頁尾選單">
-      <a href="guide.html"><span lang="zh-Hant">功能導覽</span><span lang="en">App tour</span></a>
-      <a href="support.html"><span lang="zh-Hant">支援與聯絡</span><span lang="en">Support</span></a>
-      <a href="privacy.html"><span lang="zh-Hant">隱私權政策</span><span lang="en">Privacy Policy</span></a>
-      <a href="terms.html"><span lang="zh-Hant">使用條款</span><span lang="en">Terms of Use</span></a>
+    <nav aria-label="Footer">
+      <a href="guide.html" data-i="foot.tour">功能導覽</a>
+      <a href="support.html" data-i="foot.support">支援與聯絡</a>
+      <a href="privacy.html" data-i="foot.privacy">隱私權政策</a>
+      <a href="terms.html" data-i="foot.terms">使用條款</a>
     </nav>
-    <p lang="zh-Hant">本 App 與日本國際交流基金及日本國際教育支援協會無關，未獲其背書或授權；JLPT 為其商標。</p>
-    <p lang="en">This app is not affiliated with The Japan Foundation or Japan Educational Exchanges and Services (JEES), and is not endorsed or authorized by them. JLPT is their trademark.</p>
-    <p lang="zh-Hant">Apple、iPhone、iPad、Apple Pencil 與 App Store 是 Apple Inc. 的商標。</p>
-    <p lang="en">Apple, iPhone, iPad, Apple Pencil and App Store are trademarks of Apple Inc.</p>
+    <p class="legal-zh">本 App 與日本國際交流基金及日本國際教育支援協會無關，未獲其背書或授權；JLPT 為其商標。</p>
+    <p class="legal-en">This app is not affiliated with The Japan Foundation or Japan Educational Exchanges and Services (JEES), and is not endorsed or authorized by them. JLPT is their trademark.</p>
+    <p class="legal-zh">Apple、iPhone、iPad、Apple Pencil 與 App Store 是 Apple Inc. 的商標。</p>
+    <p class="legal-en">Apple, iPhone, iPad, Apple Pencil and App Store are trademarks of Apple Inc.</p>
     <p>© <span id="year">2026</span> 黃金堂 Huang Chin Tang</p>
   </div>
 </footer>
+<script src="assets/home.js"></script>
 </body>
 </html>
