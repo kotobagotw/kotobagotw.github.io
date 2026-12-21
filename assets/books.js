@@ -37,19 +37,51 @@
     } catch (e) {}
   }
 
-  // ---------- 翻頁書 ----------
-  var book = document.getElementById("flipbook");
+  // ---------- 書桌上的書：寬螢幕攤開兩頁，窄螢幕一次一頁 ----------
+  var book = document.getElementById("book");
+  function pageImg(name, eager) {
+    return '<img src="assets/shots/p-' + name + '.webp" srcset="assets/shots/p-' + name + '.webp 600w, assets/shots/p-' + name + '@2.webp 1110w" sizes="(max-width: 720px) 92vw, 46vw" alt="" width="1110" height="1742"' + (eager ? '' : ' loading="lazy"') + '>';
+  }
   if (book) {
     book.setAttribute("dir", "ltr");
-    var leaves = Array.prototype.slice.call(book.querySelectorAll(".leaf"));
-    leaves.forEach(function (l) { var s = document.createElement("div"); s.className = "shade"; l.appendChild(s); });
-    var n = leaves.length, idx = 0, busy = false, userTouched = false;
+    var names = book.getAttribute("data-pages").split(/\s+/);
+    var titleHTML = document.getElementById("tp-title").outerHTML.replace('id="tp-title"', "");
+    var endHTML = document.getElementById("tp-end").outerHTML.replace('id="tp-end"', "");
+    // 書頁內容：扉頁、App 截圖、封底頁
+    var pages = [titleHTML].concat(names.map(function (n, i) { return pageImg(n, i < 2); })).concat([endHTML]);
+    var leaves = [], n = 0, idx = 0, busy = false, userTouched = false, single = false;
     var counter = document.getElementById("fb-count");
+    var edgeL, edgeR;
 
+    function build() {
+      single = window.matchMedia("(max-width: 720px)").matches;
+      book.classList.toggle("single", single);
+      var h = '<i class="edge edge-l"></i><i class="edge edge-r"></i>';
+      if (single) {
+        // 一次一頁：每一頁是一張紙，翻過去後背面是空白
+        h += '<div class="pg pg-r">' + pages[pages.length - 1] + '</div>';
+        for (var i = 0; i < pages.length - 1; i++) h += '<div class="leaf"><div class="face front">' + pages[i] + '</div><div class="face back blank"></div></div>';
+      } else {
+        // 攤開兩頁：左邊扉頁，右邊一疊紙，每一張正面、背面各是一頁
+        h += '<div class="pg pg-l">' + pages[0] + '</div><div class="pg pg-r">' + pages[pages.length - 1] + '</div>';
+        for (var k = 1; k < pages.length - 1; k += 2) h += '<div class="leaf"><div class="face front">' + pages[k] + '</div><div class="face back">' + (pages[k + 1] || "") + '</div></div>';
+      }
+      h += '<div class="spine"></div>';
+      var keep = idx;
+      book.innerHTML = h;
+      leaves = Array.prototype.slice.call(book.querySelectorAll(".leaf"));
+      leaves.forEach(function (l) { var s = document.createElement("div"); s.className = "shade"; l.appendChild(s); });
+      n = leaves.length; edgeL = book.querySelector(".edge-l"); edgeR = book.querySelector(".edge-r");
+      idx = Math.min(keep, n);
+      leaves.forEach(function (l, i) { l.classList.toggle("flipped", i < idx); });
+      layer(); updateCount();
+    }
     function layer() {
-      leaves.forEach(function (l, i) {
-        l.style.zIndex = l.classList.contains("flipped") ? String(10 + i) : String(10 + n - i);
-      });
+      leaves.forEach(function (l, i) { l.style.zIndex = l.classList.contains("flipped") ? String(10 + i) : String(10 + n - i); });
+      // 書頁的厚度跟著翻到哪裡改變
+      var max = 14;
+      if (edgeL) edgeL.style.width = (2 + max * idx / n) + "px";
+      if (edgeR) edgeR.style.width = (2 + max * (n - idx) / n) + "px";
     }
     function updateCount() { if (counter) counter.textContent = (idx + 1) + " / " + (n + 1); }
     function turn(leaf, forward, withSound) {
@@ -57,7 +89,7 @@
       leaf.classList.add("turning");
       leaf.classList.toggle("flipped", forward);
       if (withSound) paperSound();
-      setTimeout(function () { leaf.classList.remove("turning"); layer(); }, reduce ? 0 : 1000);
+      setTimeout(function () { leaf.classList.remove("turning"); layer(); }, reduce ? 0 : 1050);
     }
     function next(withSound) {
       if (busy) return;
@@ -65,9 +97,9 @@
       else {
         // 讀完了：整本闔回第一頁
         busy = true;
-        for (var i = n - 1; i >= 0; i--) (function (j, k) { setTimeout(function () { turn(leaves[j], false, withSound && k === 0); }, k * 140); })(i, n - 1 - i);
+        for (var i = n - 1; i >= 0; i--) (function (j, k) { setTimeout(function () { turn(leaves[j], false, withSound && k === 0); }, k * 110); })(i, n - 1 - i);
         idx = 0;
-        setTimeout(function () { busy = false; }, n * 140 + 900);
+        setTimeout(function () { busy = false; layer(); }, n * 110 + 1000);
       }
       updateCount();
     }
@@ -76,7 +108,12 @@
       idx--; turn(leaves[idx], false, withSound);
       updateCount();
     }
-    layer(); updateCount();
+    build();
+    var mq = window.matchMedia("(max-width: 720px)");
+    (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(function () {
+      // 換模式時對齊到同一頁附近
+      idx = single ? Math.ceil(idx / 2) : idx * 2; build();
+    });
 
     function touched() { userTouched = true; }
     document.getElementById("fb-next").addEventListener("click", function () { touched(); next(true); });
@@ -86,11 +123,12 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); touched(); prev(true); }
     });
 
-    // 拖著翻：右半頁往左拖＝下一頁；左半頁往右拖＝上一頁
+    // 拖著翻：右邊往左拖＝下一頁；左邊往右拖＝上一頁（一次一頁時，往右拖翻回上一頁）
     var drag = null;
     book.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a")) return;
       var r = book.getBoundingClientRect();
-      drag = { x: e.clientX, y: e.clientY, right: e.clientX > r.left + r.width / 2, w: r.width / 2, leaf: null, fwd: true, angle: 0, moved: false };
+      drag = { x: e.clientX, y: e.clientY, right: single ? true : e.clientX > r.left + r.width / 2, w: single ? r.width : r.width / 2, leaf: null, fwd: true, angle: 0, moved: false };
     });
     book.addEventListener("pointermove", function (e) {
       if (!drag || busy) return;
@@ -98,12 +136,12 @@
       if (!drag.moved) {
         if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
         drag.moved = true; touched();
-        if (drag.right && dx < 0 && idx < n) { drag.leaf = leaves[idx]; drag.fwd = true; }
-        else if (!drag.right && dx > 0 && idx > 0) { drag.leaf = leaves[idx - 1]; drag.fwd = false; }
+        if (dx < 0 && (drag.right || single) && idx < n) { drag.leaf = leaves[idx]; drag.fwd = true; }
+        else if (dx > 0 && (!drag.right || single) && idx > 0) { drag.leaf = leaves[idx - 1]; drag.fwd = false; }
         if (drag.leaf) { drag.leaf.classList.add("dragging", "turning"); drag.leaf.style.zIndex = "40"; try { book.setPointerCapture(e.pointerId); } catch (er) {} }
       }
       if (!drag.leaf) return;
-      var p = Math.max(0, Math.min(1, Math.abs(dx) / (drag.w * 1.6)));
+      var p = Math.max(0, Math.min(1, Math.abs(dx) / (drag.w * 1.5)));
       drag.angle = drag.fwd ? -180 * p : -180 * (1 - p);
       drag.leaf.style.transform = "rotateY(" + drag.angle + "deg)";
     });
@@ -114,27 +152,81 @@
         var leaf = d.leaf;
         leaf.classList.remove("dragging");
         leaf.style.transform = "";
-        if (d.fwd) { if (d.angle < -60) { idx++; turn(leaf, true, true); } else turn(leaf, false, false); }
-        else { if (d.angle > -120) { idx--; turn(leaf, false, true); } else turn(leaf, true, false); }
+        if (d.fwd) { if (d.angle < -50) { idx++; turn(leaf, true, true); } else turn(leaf, false, false); }
+        else { if (d.angle > -130) { idx--; turn(leaf, false, true); } else turn(leaf, true, false); }
         updateCount();
       } else if (!d.moved && e && e.type === "pointerup") {
         touched();
-        if (d.right) next(true); else prev(true);
+        if (single) { var r = book.getBoundingClientRect(); if (e.clientX < r.left + r.width * 0.3) prev(true); else next(true); }
+        else if (d.right) next(true); else prev(true);
       }
     }
     book.addEventListener("pointerup", endDrag);
     book.addEventListener("pointercancel", endDrag);
 
-    // 沒人操作時自動翻頁（不出聲），看得出這是一本會翻的書
+    // 沒人操作時慢慢自己翻（不出聲），一看就知道這是一本會翻的書
     var visible = false;
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(book);
-    if (!reduce) setInterval(function () { if (visible && !userTouched && !document.hidden) next(false); }, 3600);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(book);
+    if (!reduce) setInterval(function () { if (visible && !userTouched && !document.hidden) next(false); }, 3400);
 
     var sb = document.getElementById("fb-sound"), sl = document.getElementById("fb-sound-label");
     function soundLabel() { sl.textContent = T(soundOn ? "bk.flip.soundOn" : "bk.flip.soundOff") || (soundOn ? "翻書聲：開" : "翻書聲：關"); sb.setAttribute("aria-pressed", soundOn ? "true" : "false"); }
     sb.addEventListener("click", function () { soundOn = !soundOn; soundLabel(); if (soundOn) paperSound(); });
     if (window.KG) window.KG.onChange(soundLabel);
   }
+
+  // ---------- App 實際翻頁畫面輪播 ----------
+  var cyc = document.getElementById("curl-cycle");
+  if (cyc && !reduce) {
+    var cimgs = cyc.querySelectorAll("img"), ci = 0;
+    setInterval(function () { if (document.hidden) return; cimgs[ci].classList.remove("on"); ci = (ci + 1) % cimgs.length; cimgs[ci].classList.add("on"); }, 1700);
+  }
+
+  // ---------- 帶數字的文字：小學{0}年級、{0} 字… ----------
+  var ZH = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+  function fill() {
+    var lang = window.KG ? window.KG.lang() : "zh-Hant";
+    document.querySelectorAll("[data-tpl]").forEach(function (el) {
+      var tpl = T(el.getAttribute("data-tpl")); if (!tpl) return;
+      var v = el.getAttribute("data-n") || el.getAttribute("data-s") || "";
+      if (el.getAttribute("data-tpl") === "bk.g.elem" && /^(zh|ja)/.test(lang)) v = ZH[+v] || v;
+      if (el.getAttribute("data-tpl") === "bk.n.chars" || el.getAttribute("data-tpl") === "bk.n.pages") v = (+v).toLocaleString(lang);
+      el.textContent = tpl.replace("{0}", v);
+    });
+  }
+  if (window.KG) window.KG.onChange(fill);
+  fill();
+
+  // ---------- 目次書：點目次，右頁翻到那一卷 ----------
+  document.querySelectorAll("[data-tocbook]").forEach(function (tb) {
+    var sheet = tb.querySelector(".tb-sheet"), items = Array.prototype.slice.call(tb.querySelectorAll(".tb-item"));
+    function content(btn) {
+      var img = btn.getAttribute("data-img");
+      if (img) return pageImg(img, false);
+      // 沒有截圖的那一卷：放一張章名頁
+      var no = btn.querySelector(".tb-no").textContent, lang = window.KG ? window.KG.lang() : "zh-Hant";
+      var big = /^\d+$/.test(no) ? T("bk.ph.vol").replace("{0}", /^(zh|ja)/.test(lang) ? ZH[+no] : no) : no;
+      return '<div class="tb-ph"><b>' + big + '</b><strong>' + btn.querySelector(".tb-name").textContent + '</strong><span>' + btn.querySelector(".tb-meta").textContent + '</span><em>' + T("bk.ph.p") + '</em></div>';
+    }
+    var cur = null;
+    function show(btn, animate) {
+      if (btn === cur && animate) return;
+      items.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var old = sheet.innerHTML;
+      sheet.innerHTML = content(btn);
+      if (animate && old && !reduce) {
+        var f = document.createElement("div"); f.className = "tb-flip"; f.innerHTML = old;
+        sheet.parentNode.appendChild(f);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { f.classList.add("go"); }); });
+        setTimeout(function () { f.remove(); }, 950);
+        paperSound();
+      }
+      cur = btn;
+    }
+    items.forEach(function (b) { b.addEventListener("click", function () { show(b, true); }); });
+    show(items[0], false);
+    if (window.KG) window.KG.onChange(function () { if (cur && !cur.getAttribute("data-img")) sheet.innerHTML = content(cur); });
+  });
 
   // ---------- 桌燈下的灰塵 ----------
   var dust = document.getElementById("bk-dust");
@@ -221,13 +313,14 @@
     var demoTimer = null, demoDone = false;
     function stopDemo() { if (demoTimer) { clearInterval(demoTimer); demoTimer = null; } }
     function demoPaths() {
+      // 在「才」這一頁：紅筆圈大字、螢光筆畫例句、藍筆在第二句底下畫線
       var circle = [], k;
       for (k = 0; k <= 46; k++) {
         var a = -Math.PI * 0.62 + k / 46 * Math.PI * 2.12, wob = 1 + Math.sin(k * 0.7) * 0.03;
-        circle.push({ x: 0.495 + Math.cos(a) * 0.2 * wob, y: 0.376 + Math.sin(a) * 0.088 * wob, p: 0.55 + Math.sin(k / 46 * Math.PI) * 0.35 });
+        circle.push({ x: 0.137 + Math.cos(a) * 0.135 * wob, y: 0.088 + Math.sin(a) * 0.088 * wob, p: 0.55 + Math.sin(k / 46 * Math.PI) * 0.35 });
       }
-      var hl = []; for (k = 0; k <= 20; k++) hl.push({ x: 0.21 + k / 20 * 0.53, y: 0.676 + Math.sin(k * 0.9) * 0.002, p: 0.5 });
-      var line = []; for (k = 0; k <= 16; k++) line.push({ x: 0.3 + k / 16 * 0.4, y: 0.538 + Math.sin(k * 1.3) * 0.003, p: 0.6 });
+      var hl = []; for (k = 0; k <= 20; k++) hl.push({ x: 0.075 + k / 20 * 0.55, y: 0.842 + Math.sin(k * 0.9) * 0.002, p: 0.5 });
+      var line = []; for (k = 0; k <= 16; k++) line.push({ x: 0.075 + k / 16 * 0.63, y: 0.958 + Math.sin(k * 1.3) * 0.002, p: 0.6 });
       return [{ color: "#d1272b", w: 4, pts: circle }, { color: "rgba(255,206,40,.45)", w: 22, pts: hl }, { color: "#2459c9", w: 4, pts: line }];
     }
     function runDemo() {

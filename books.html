@@ -36,10 +36,10 @@
 </header>
 
 <main>
-  <!-- 主視覺：iPad 裡的翻頁書 -->
+  <!-- 主視覺：書桌上攤開的一本書 -->
   <section class="bk-hero" id="top">
     <div class="bk-dust" id="bk-dust" aria-hidden="true"></div>
-    <div class="wrap bk-hero-grid">
+    <div class="wrap">
       <div class="bk-hero-copy">
         <p class="eyebrow reveal" data-i="bk.hero.eyebrow">Kotoba Go 電子書架</p>
         <h1 class="reveal" data-ih="bk.hero.h1">一本真的<span class="gold">翻得動</span>的日文書。</h1>
@@ -48,30 +48,36 @@
           <a class="btn primary big-btn pulse" href="#download"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2Z"/></svg><span data-i="hero.cta">立即下載</span></a>
           <a class="btn ghost big-btn" href="#pen" data-i="bk.hero.cta2">在書上寫寫看</a>
         </div>
-        <p class="note reveal" data-i="bk.hero.note">iPhone 隨身讀・iPad、Mac 攤開讀・Apple Pencil 直接寫</p>
       </div>
 
-      <div class="bk-hero-media reveal">
-        <div class="ipad" id="hero-ipad">
-          <div class="ipad-screen">
-            <div class="flipbook" id="flipbook" tabindex="0" role="region" data-i-attr="aria-label:bk.flip.aria" aria-label="翻頁示範：點右邊翻下一頁，點左邊翻回上一頁">
-              <div class="fb-base fb-left"><img src="assets/shots/b-aka@2.webp" alt="" width="800" height="1642"></div>
-              <div class="fb-base fb-right"><img src="assets/shots/b-notes@2.webp" alt="" width="800" height="1642"></div>
-              <div class="leaf"><div class="face front"><img src="assets/shots/b-hana@2.webp" alt="" width="800" height="1642"></div><div class="face back"><img src="assets/shots/b-bestseller@2.webp" alt="" width="800" height="1642" loading="lazy"></div></div>
-              <div class="leaf"><div class="face front"><img src="assets/shots/b-kanji-mai@2.webp" alt="" width="800" height="1642" loading="lazy"></div><div class="face back"><img src="assets/shots/b-grammar@2.webp" alt="" width="800" height="1642" loading="lazy"></div></div>
-              <div class="leaf"><div class="face front"><img src="assets/shots/b-board@2.webp" alt="" width="800" height="1642" loading="lazy"></div><div class="face back"><img src="assets/shots/b-aiso@2.webp" alt="" width="800" height="1642" loading="lazy"></div></div>
-              <div class="fb-spine" aria-hidden="true"></div>
-            </div>
+      <div class="book-stage reveal">
+        <div class="book" id="book" tabindex="0" role="region" data-i-attr="aria-label:bk.flip.aria" aria-label="翻頁示範：點右邊翻下一頁，點左邊翻回上一頁"
+             data-pages="kj-inu kj-kou kj-sai kj-bi gr-n5 gr-n4b kj-ran kj-kami gr-n3 gr-n1a gr-n4a gr-n1b"></div>
+        <div class="book-src" hidden>
+          <div class="tp" id="tp-title">
+            <span class="tp-orn" aria-hidden="true"></span>
+            <p class="tp-brand">KOTOBA GO</p>
+            <p class="tp-title" lang="ja">ことばの本棚</p>
+            <p class="tp-sub" data-i="bk.tp.sub">單字・文法・漢字，共 21 本書</p>
+            <span class="tp-rule" aria-hidden="true"></span>
+            <p class="tp-hint" data-i="bk.tp.hint">從右邊這一頁開始翻</p>
+          </div>
+          <div class="tp tp-end" id="tp-end">
+            <img src="assets/icon.png" alt="" width="64" height="64">
+            <p class="tp-endh" data-i="bk.end.h">後面還有一萬多頁。</p>
+            <p class="tp-endp" data-i="bk.end.p">下載 Kotoba Go，在 App 裡接著讀下去。</p>
+            <a class="btn primary" href="#download" data-i="hero.cta">立即下載</a>
           </div>
         </div>
         <div class="fb-controls">
           <button type="button" class="fb-btn" id="fb-prev" data-i-attr="aria-label:bk.flip.prev" aria-label="上一頁"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14.7 5.3a1 1 0 0 1 0 1.4L9.4 12l5.3 5.3a1 1 0 1 1-1.4 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.4 0Z"/></svg></button>
-          <span class="fb-count" id="fb-count">1 / 4</span>
+          <span class="fb-count" id="fb-count">1 / 7</span>
           <button type="button" class="fb-btn" id="fb-next" data-i-attr="aria-label:bk.flip.next" aria-label="下一頁"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l5.3-5.3-5.3-5.3a1 1 0 0 1 0-1.4Z"/></svg></button>
           <button type="button" class="fb-sound" id="fb-sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span id="fb-sound-label" data-i="bk.flip.soundOn">翻書聲：開</span></button>
         </div>
-        <p class="fb-hint" data-i="bk.flip.hint">點右半頁翻下一頁，或用手指拖著翻</p>
+        <p class="fb-hint"><span data-i="bk.flip.hint">點右半頁翻下一頁，或用手指拖著翻</span> · <span data-i="bk.real">App 實際畫面</span></p>
       </div>
+      <p class="note reveal bk-hero-note" data-i="bk.hero.note">iPhone 隨身讀・iPad、Mac 攤開讀・Apple Pencil 直接寫</p>
     </div>
   </section>
 
@@ -92,10 +98,16 @@
       <h2 class="reveal" data-i="bk.paper.h">喜歡紙本書的手感？這裡都留著。</h2>
       <p class="sub reveal" data-i="bk.paper.sub">我們不想做一份「可以捲動的單字表」，而是一本你會想每天翻開的書。</p>
       <div class="bk-paper-grid">
-        <div class="bk-shelf-phones reveal">
-          <div class="phone tilt"><img src="assets/shots/b-shelf-grammar.webp" alt="" width="540" height="1108" loading="lazy"></div>
-          <div class="phone tilt"><img src="assets/shots/b-shelf-kanji.webp" alt="" width="540" height="1108" loading="lazy"></div>
-        </div>
+        <figure class="bk-curl reveal">
+          <div class="ipad-v" id="curl-cycle">
+            <img src="assets/shots/s-curl1.webp" alt="" width="900" height="1263" loading="lazy" class="on">
+            <img src="assets/shots/s-curl2.webp" alt="" width="900" height="1263" loading="lazy">
+            <img src="assets/shots/s-curl3.webp" alt="" width="900" height="1263" loading="lazy">
+            <img src="assets/shots/s-curl4.webp" alt="" width="900" height="1263" loading="lazy">
+            <img src="assets/shots/s-curl5.webp" alt="" width="900" height="1263" loading="lazy">
+          </div>
+          <figcaption data-i="bk.real">App 實際畫面</figcaption>
+        </figure>
         <ul class="bk-feats">
           <li class="reveal"><i class="ic ic-curl" aria-hidden="true"></i><div><h3 data-i="bk.f1.t">紙頁捲起來翻</h3><p data-i="bk.f1.d">往左滑翻下一頁，紙張會真的捲起來；打開聲音，還有沙沙的翻書聲。</p></div></li>
           <li class="reveal"><i class="ic ic-shelf" aria-hidden="true"></i><div><h3 data-i="bk.f2.t">從書架抽出一本書</h3><p data-i="bk.f2.d">每本書都有自己的封面。讀到哪裡自動記住，書架上看得到每本讀了幾成。</p></div></li>
@@ -117,8 +129,8 @@
           <div class="mac-screen">
             <div class="mac-bar"><i></i><i></i><i></i></div>
             <div class="mac-spread">
-              <img src="assets/shots/b-grammar@2.webp" alt="" width="800" height="1642" loading="lazy">
-              <img src="assets/shots/b-board@2.webp" alt="" width="800" height="1642" loading="lazy">
+              <img src="assets/shots/p-kj-ran@2.webp" alt="" width="1110" height="1742" loading="lazy">
+              <img src="assets/shots/p-gr-n3@2.webp" alt="" width="1110" height="1742" loading="lazy">
             </div>
           </div>
           <div class="mac-base"></div>
@@ -148,9 +160,9 @@
         <div class="phone bk-notes-phone reveal"><img src="assets/shots/b-word-notes.webp" alt="" width="540" height="1108" loading="lazy"></div>
       </div>
       <div class="ink-wrap reveal">
-        <div class="ink-demo phone" id="ink-demo">
+        <div class="ink-demo" id="ink-demo">
           <div class="ink-inner">
-            <img src="assets/shots/b-hana@2.webp" alt="" width="800" height="1642">
+            <img src="assets/shots/p-kj-sai@2.webp" alt="" width="1110" height="1742">
             <canvas id="ink" data-i-attr="aria-label:bk.ink.aria" aria-label="試寫區：用手指或滑鼠在這一頁上畫畫看"></canvas>
             <div class="ink-hint" id="ink-hint"><span data-i="bk.ink.hint">用手指或滑鼠，在這頁畫重點</span></div>
           </div>
@@ -185,33 +197,78 @@
           <p data-i="bk.k.words.d">每個字一整頁：讀音、東京式重音、中文意思，外來語還附上原文。下面是像社群貼文一樣的生活例句和日常會話，讀起來不像背單字，像在滑朋友的動態。</p>
         </div>
       </div>
-      <div class="bk-panel" role="tabpanel" id="kind-grammar" aria-labelledby="tab-grammar" hidden>
-        <div class="bk-panel-phones">
-          <div class="phone tilt"><img src="assets/shots/b-grammar.webp" alt="" width="540" height="1108" loading="lazy"></div>
-          <div class="phone tilt"><img src="assets/shots/b-board.webp" alt="" width="540" height="1108" loading="lazy"></div>
-        </div>
+      <div class="bk-panel bk-panel-book" role="tabpanel" id="kind-grammar" aria-labelledby="tab-grammar" hidden>
         <div class="bk-panel-copy">
           <h3 data-i="bk.k.grammar.t">五本文法書，老師就在書裡。</h3>
           <p data-i="bk.k.grammar.d">每個句型都有意思、接續、說明和例句。看不懂的時候，按一下「老師解說・進入教室」，小金老師會在黑板上一段一段寫給你看，就像上了一堂課。</p>
         </div>
-      </div>
-      <div class="bk-panel" role="tabpanel" id="kind-kanji" aria-labelledby="tab-kanji" hidden>
-        <div class="bk-panel-phones">
-          <div class="phone tilt"><img src="assets/shots/b-kanji-mai.webp" alt="" width="540" height="1108" loading="lazy"></div>
-          <div class="phone tilt"><img src="assets/shots/b-shelf-kanji.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        <div class="tocbook" data-tocbook>
+          <div class="tb-page tb-left">
+            <p class="tb-head" data-i="bk.toc">目次</p>
+            <ol class="tb-list">
+            <li><button type="button" class="tb-item" data-img="gr-n5" data-title="N5" aria-pressed="false"><span class="tb-no">N5</span><span class="tb-name" data-tpl="bk.gr.book" data-s="N5">N5 文法書</span><span class="tb-meta"><span data-tpl="bk.n.pages" data-n="176">176 頁</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="gr-n4a" data-title="N4" aria-pressed="false"><span class="tb-no">N4</span><span class="tb-name" data-tpl="bk.gr.book" data-s="N4">N4 文法書</span><span class="tb-meta"><span data-tpl="bk.n.pages" data-n="245">245 頁</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="gr-n3" data-title="N3" aria-pressed="false"><span class="tb-no">N3</span><span class="tb-name" data-tpl="bk.gr.book" data-s="N3">N3 文法書</span><span class="tb-meta"><span data-tpl="bk.n.pages" data-n="375">375 頁</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="" data-title="N2" aria-pressed="false"><span class="tb-no">N2</span><span class="tb-name" data-tpl="bk.gr.book" data-s="N2">N2 文法書</span><span class="tb-meta"><span data-tpl="bk.n.pages" data-n="426">426 頁</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="gr-n1b" data-title="N1" aria-pressed="false"><span class="tb-no">N1</span><span class="tb-name" data-tpl="bk.gr.book" data-s="N1">N1 文法書</span><span class="tb-meta"><span data-tpl="bk.n.pages" data-n="252">252 頁</span></span></button></li>
+            </ol>
+            <p class="tb-tip" data-i="bk.toc.tap">點目次，翻到那一頁</p>
+          </div>
+          <div class="tb-page tb-right"><div class="tb-sheet"></div></div>
         </div>
+      </div>
+      <div class="bk-panel bk-panel-book" role="tabpanel" id="kind-kanji" aria-labelledby="tab-kanji" hidden>
         <div class="bk-panel-copy">
           <h3 data-i="bk.k.kanji.t">十卷漢字秘笈，從入門心法練到絕世神功。</h3>
           <p data-i="bk.k.kanji.d">2,136 個常用漢字，從小學一年級排到中學，一字一頁：音讀、訓讀、部首、畫數、一筆一筆的筆順，還有熟語和例句。練完十卷，常用漢字盡入囊中。</p>
         </div>
+        <div class="tocbook" data-tocbook>
+          <div class="tb-page tb-left">
+            <p class="tb-head" data-i="bk.toc">目次</p>
+            <ol class="tb-list">
+            <li><button type="button" class="tb-item" data-img="kj-inu" data-title="v1" aria-pressed="false"><span class="tb-no">1</span><span class="tb-name" data-i="bk.v1">入門心法</span><span class="tb-meta"><span data-tpl="bk.g.elem" data-n="1">小學一年級</span> · <span data-tpl="bk.n.chars" data-n="80">80 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="kj-sai" data-title="v2" aria-pressed="false"><span class="tb-no">2</span><span class="tb-name" data-i="bk.v2">築基點畫訣</span><span class="tb-meta"><span data-tpl="bk.g.elem" data-n="2">小學二年級</span> · <span data-tpl="bk.n.chars" data-n="160">160 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="kj-bi" data-title="v3" aria-pressed="false"><span class="tb-no">3</span><span class="tb-name" data-i="bk.v3">百部歸宗譜</span><span class="tb-meta"><span data-tpl="bk.g.elem" data-n="3">小學三年級</span> · <span data-tpl="bk.n.chars" data-n="200">200 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="" data-title="v4" aria-pressed="false"><span class="tb-no">4</span><span class="tb-name" data-i="bk.v4">音訓雙修錄</span><span class="tb-meta"><span data-tpl="bk.g.elem" data-n="4">小學四年級</span> · <span data-tpl="bk.n.chars" data-n="220">220 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="kj-fu" data-title="v5" aria-pressed="false"><span class="tb-no">5</span><span class="tb-name" data-i="bk.v5">熟語連環訣</span><span class="tb-meta"><span data-tpl="bk.g.elem" data-n="5">小學五年級</span> · <span data-tpl="bk.n.chars" data-n="185">185 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="kj-ran" data-title="v6" aria-pressed="false"><span class="tb-no">6</span><span class="tb-name" data-i="bk.v6">凌雲千字篇</span><span class="tb-meta"><span data-tpl="bk.g.elem" data-n="6">小學六年級</span> · <span data-tpl="bk.n.chars" data-n="181">181 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="" data-title="v7" aria-pressed="false"><span class="tb-no">7</span><span class="tb-name" data-i="bk.v7">易筋鍛骨經</span><span class="tb-meta"><span data-i="bk.g.mid">中學</span> · <span data-tpl="bk.n.chars" data-n="278">278 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="kj-hou" data-title="v8" aria-pressed="false"><span class="tb-no">8</span><span class="tb-name" data-i="bk.v8">龍吟劍氣訣</span><span class="tb-meta"><span data-i="bk.g.mid">中學</span> · <span data-tpl="bk.n.chars" data-n="278">278 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="kj-neko" data-title="v9" aria-pressed="false"><span class="tb-no">9</span><span class="tb-name" data-i="bk.v9">天罡萬象錄</span><span class="tb-meta"><span data-i="bk.g.mid">中學</span> · <span data-tpl="bk.n.chars" data-n="278">278 字</span></span></button></li>
+            <li><button type="button" class="tb-item" data-img="kj-kami" data-title="v10" aria-pressed="false"><span class="tb-no">10</span><span class="tb-name" data-i="bk.v10">絕世神功</span><span class="tb-meta"><span data-i="bk.g.mid">中學</span> · <span data-tpl="bk.n.chars" data-n="276">276 字</span></span></button></li>
+            </ol>
+            <p class="tb-tip" data-i="bk.toc.tap">點目次，翻到那一頁</p>
+          </div>
+          <div class="tb-page tb-right"><div class="tb-sheet"></div></div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 小金老師 -->
+  <section class="section bk-tutor">
+    <div class="wrap bk-tutor-grid">
+      <div>
+        <p class="kicker reveal" data-i="bk.tutor.kicker">小金老師陪你讀</p>
+        <h2 class="reveal" data-i="bk.tutor.h">讀到一半，老師會在旁邊提醒你。</h2>
+        <p class="sub reveal" data-i="bk.tutor.sub">翻書的時候，小金老師會從頁面旁邊探出頭來：今天讀了幾分鐘、目標達成了沒、該複習的做完了沒，都會告訴你。</p>
+        <ul class="checks reveal">
+          <li data-i="bk.tutor.c1">今天還差多少、連續努力了幾天，問一下就知道</li>
+          <li data-i="bk.tutor.c2">想聊天就按「陪我聊聊」，想專心就按「先別吵我」</li>
+          <li data-i="bk.tutor.c3">老師說的是日文，附振假名和中文翻譯，聊天也在練日文</li>
+        </ul>
+      </div>
+      <div class="ipad-v reveal bk-tutor-ipad"><img src="assets/shots/s-tutor.webp" alt="" width="900" height="1263" loading="lazy"></div>
     </div>
   </section>
 
   <!-- 字靈跳出來 -->
   <section class="section bk-wild">
     <div class="wrap bk-wild-grid">
-      <div class="phone tilt reveal bk-wild-phone"><img src="assets/shots/b-aiso.webp" alt="" width="540" height="1108" loading="lazy"><span class="bk-pop" aria-hidden="true">愛</span></div>
+      <div class="bk-wild-media reveal">
+        <div class="ipad-v bk-wild-ipad"><img src="assets/shots/s-reward.webp" alt="" width="900" height="1263" loading="lazy"></div>
+        <div class="phone bk-wild-phone"><img src="assets/shots/b-aiso.webp" alt="" width="540" height="1108" loading="lazy"><span class="bk-pop" aria-hidden="true">愛</span></div>
+      </div>
       <div>
         <p class="kicker reveal" data-i="bk.wild.kicker">讀書也有驚喜</p>
         <h2 class="reveal" data-i="bk.wild.h">翻著翻著，字靈從書裡跳出來了。</h2>
@@ -233,6 +290,10 @@
       <p class="note reveal" data-i="hero.note">不用註冊・沒有廣告・iPhone、iPad、Mac 都能玩</p>
     </div>
   </section>
+  <div hidden aria-hidden="true">
+    <span data-i="bk.g.elem">小學{0}年級</span><span data-i="bk.n.chars">{0} 字</span><span data-i="bk.n.pages">{0} 頁</span><span data-i="bk.gr.book">{0} 文法書</span>
+    <span data-i="bk.ph.p">這一頁在 App 裡等你翻開。</span><span data-i="bk.ph.vol">卷{0}</span>
+  </div>
 </main>
 
 <footer class="foot">
