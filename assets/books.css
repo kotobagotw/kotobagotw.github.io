@@ -1,5 +1,11 @@
 /* Kotoba Go 電子書頁 */
-.books { --wood: #3a2414; --wood2: #5a3a22; --paper: #fbf6ea; --paper2: #efe6d2; --cream: #fff4dc; }
+.books { --wood: #3a2414; --wood2: #5a3a22; --paper: #fbf6ea; --paper2: #efe6d2; --cream: #fff4dc;
+  /* 區塊底色（書頁本身一律維持紙色；區塊底色在深色模式改成夜晚書房） */
+  --sec: var(--paper); --sec2: var(--paper2); --sec3: #f6ecd8; --wood-ink: var(--wood2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .books { --sec: #15130f; --sec2: #1c1913; --sec3: #1c1913; --wood-ink: #e8c48a; }
+}
+:root[data-theme="dark"] .books { --sec: #15130f; --sec2: #1c1913; --sec3: #1c1913; --wood-ink: #e8c48a; }
 .books .section { padding: 76px 0; }
 
 /* 主視覺：夜晚書房，桌燈暖光 */
@@ -101,7 +107,7 @@
 .bk-count .count span { color: #e8d3ad; }
 
 /* 像紙本書 */
-.bk-paper { background: var(--paper); }
+.bk-paper { background: var(--sec); }
 .bk-paper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 30px; }
 /* 直立 iPad 外框 */
 .ipad-v { position: relative; background: #15161a; border-radius: 28px; padding: 12px; box-shadow: 0 0 0 2px #3a3b42 inset, 0 30px 50px rgba(40,25,10,.3), 0 6px 14px rgba(0,0,0,.2); }
@@ -125,7 +131,7 @@
 .ic-page { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='3' width='16' height='18' rx='2' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 
 /* 大螢幕 */
-.bk-big { overflow-x: clip; background: linear-gradient(180deg, var(--paper), var(--paper2)); }
+.bk-big { overflow-x: clip; background: linear-gradient(180deg, var(--sec), var(--sec2)); }
 .bk-devices { position: relative; display: flex; justify-content: center; align-items: flex-end; margin: 40px auto 10px; max-width: 900px; }
 .mac { width: min(760px, 100%); }
 .mac-screen { position: relative; background: #111; border-radius: 18px 18px 0 0; padding: 14px 14px 18px; aspect-ratio: 16 / 10;
@@ -144,11 +150,11 @@
 .bk-small-phone img { border-radius: 20px; }
 .bk-device-list { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .bk-device-list li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); }
-.bk-device-list b { display: block; font-size: 20px; margin-bottom: 4px; color: var(--wood2); }
+.bk-device-list b { display: block; font-size: 20px; margin-bottom: 4px; color: var(--wood-ink); }
 .bk-device-list span { color: var(--ink-soft); }
 
 /* 神筆 */
-.bk-pen { background: var(--paper); }
+.bk-pen { background: var(--sec); }
 .bk-pen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .bk-pen .checks { margin: 22px 0 28px; }
 .bk-notes-phone { width: 190px; transform: rotate(-3deg); margin-inline-start: 8px; }
@@ -168,7 +174,7 @@
 .ink-clear { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 700; cursor: pointer; }
 
 /* 三種書 */
-.bk-kinds { background: linear-gradient(180deg, var(--paper2), var(--paper)); }
+.bk-kinds { background: linear-gradient(180deg, var(--sec2), var(--sec)); }
 .bk-tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); margin: 18px 0 26px; flex-wrap: wrap; }
 .bk-tabs button { border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 16px; color: var(--ink-soft); padding: 10px 20px; border-radius: 999px; cursor: pointer; }
 .bk-tabs button[aria-selected="true"] { background: linear-gradient(135deg, #7a4a26, #3a2414); color: #fff4dc; }
@@ -218,7 +224,7 @@
 .tb-ph em { font-style: normal; color: #9a7a52; font-size: 13px; margin-top: 8%; }
 
 /* 小金老師 */
-.bk-tutor { background: linear-gradient(180deg, var(--paper), #f6ecd8); }
+.bk-tutor { background: linear-gradient(180deg, var(--sec), var(--sec3)); }
 .bk-tutor-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
 .bk-tutor-ipad { width: min(400px, 84vw); margin: 0 auto; transform: rotate(2deg); }
 
@@ -272,7 +278,7 @@
 }
 
 /* 書內搜尋 */
-.bk-search { background: linear-gradient(180deg, var(--paper), var(--paper2)); overflow-x: clip; }
+.bk-search { background: linear-gradient(180deg, var(--sec), var(--sec2)); overflow-x: clip; }
 .bk-search-grid { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 56px; align-items: center; }
 .sr-demo { position: relative; }
 .sr-sheet { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 10px 16px 14px; box-shadow: 0 30px 50px -24px rgba(40,20,5,.45), var(--shadow); min-height: 410px; }

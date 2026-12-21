@@ -401,7 +401,7 @@
   function render(key, animate) {
     var d = DATA[key], q = queryText(key), meaningQ = T("bk.sr.m.eat");
     scope[0].classList.toggle("on", !d.all); scope[1].classList.toggle("on", !!d.all);
-    scope[1].textContent = T(d.all || "bk.sr.scope.all");
+    var lab = T(d.all || "bk.sr.scope.all"); if (lab) scope[1].textContent = lab;
     countEl.textContent = T("bk.sr.found").replace("{0}", d.rows.length);
     list.innerHTML = d.rows.map(function (r, i) {
       var m = T(r.m), badge = r.v ? (typeof r.v === "number" ? T("bk.ph.vol").replace("{0}", /^(zh|ja)/.test((window.KG && window.KG.lang && window.KG.lang()) || document.documentElement.lang || "zh") ? "一二三四五六七八九十".charAt(r.v - 1) : r.v) : r.v) : "";

@@ -126,7 +126,7 @@ h2 + .sub { color: var(--ink-soft); margin: 0 0 24px; }
 .doc ul { padding-left: 1.3em; }
 .doc li { margin: 6px 0; }
 .callout { background: var(--accent-bg); border-left: 4px solid var(--navy); padding: 14px 18px; border-radius: 10px; margin: 16px 0; }
-.callout.partner { background: #fbf3e2; border-left-color: #b8862f; scroll-margin-top: 90px; }
+.callout.partner { background: var(--gold-soft); color: var(--ink); border-left-color: #b8862f; scroll-margin-top: 90px; }
 [dir="rtl"] .callout { border-left: 0; border-right: 4px solid var(--navy); }
 [dir="rtl"] .callout.partner { border-right-color: #b8862f; }
 .callout.partner ul { margin: 6px 0 8px; padding-inline-start: 1.3em; }
