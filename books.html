@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i="bk.meta.title">Kotoba Go 電子書｜一本真的翻得動的日文書</title>
+<meta name="description" data-i-content="bk.meta.desc" content="單字書、文法書、漢字書排滿整座書架。紙頁會捲起來翻，聽得到翻書聲；在 iPad 和 Mac 上攤開成左右兩頁，還能拿 Apple Pencil 直接在書上寫筆記。">
+<meta name="theme-color" content="#3a2414">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kotoba Go 電子書｜一本真的翻得動的日文書">
+<meta property="og:description" content="像紙本書一樣翻頁、畫重點、寫筆記。iPhone、iPad、Mac 都能讀。">
+<meta property="og:image" content="https://kotobagotw.github.io/assets/og.png">
+<meta property="og:url" content="https://kotobagotw.github.io/books.html">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/books.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body class="home books">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="34" height="34"><span>Kotoba Go</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="index.html" data-i="nav.home">介紹</a>
+      <a href="books.html" aria-current="page" data-i="nav.books">電子書</a>
+      <a href="guide.html" data-i="nav.tour">導覽</a>
+      <a href="support.html" data-i="nav.support">支援</a>
+    </nav>
+    <label class="lang-pick">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <select id="lang-select" aria-label="語言 / Language"></select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <!-- 主視覺：iPad 裡的翻頁書 -->
+  <section class="bk-hero" id="top">
+    <div class="bk-dust" id="bk-dust" aria-hidden="true"></div>
+    <div class="wrap bk-hero-grid">
+      <div class="bk-hero-copy">
+        <p class="eyebrow reveal" data-i="bk.hero.eyebrow">Kotoba Go 電子書架</p>
+        <h1 class="reveal" data-ih="bk.hero.h1">一本真的<span class="gold">翻得動</span>的日文書。</h1>
+        <p class="lead reveal" data-i="bk.hero.lead">單字書、文法書、漢字書，一本一本排在你的書架上。手指一滑，紙頁捲起來翻到下一頁，還聽得到沙沙的翻書聲。在 iPad 和 Mac 上，書會攤開成左右兩頁，就像桌上放著一本真正的書。</p>
+        <div class="cta reveal">
+          <a class="btn primary big-btn pulse" href="#download"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2Z"/></svg><span data-i="hero.cta">立即下載</span></a>
+          <a class="btn ghost big-btn" href="#pen" data-i="bk.hero.cta2">在書上寫寫看</a>
+        </div>
+        <p class="note reveal" data-i="bk.hero.note">iPhone 隨身讀・iPad、Mac 攤開讀・Apple Pencil 直接寫</p>
+      </div>
+
+      <div class="bk-hero-media reveal">
+        <div class="ipad" id="hero-ipad">
+          <div class="ipad-screen">
+            <div class="flipbook" id="flipbook" tabindex="0" role="region" data-i-attr="aria-label:bk.flip.aria" aria-label="翻頁示範：點右邊翻下一頁，點左邊翻回上一頁">
+              <div class="fb-base fb-left"><img src="assets/shots/b-aka@2.webp" alt="" width="800" height="1642"></div>
+              <div class="fb-base fb-right"><img src="assets/shots/b-notes@2.webp" alt="" width="800" height="1642"></div>
+              <div class="leaf"><div class="face front"><img src="assets/shots/b-hana@2.webp" alt="" width="800" height="1642"></div><div class="face back"><img src="assets/shots/b-bestseller@2.webp" alt="" width="800" height="1642" loading="lazy"></div></div>
+              <div class="leaf"><div class="face front"><img src="assets/shots/b-kanji-mai@2.webp" alt="" width="800" height="1642" loading="lazy"></div><div class="face back"><img src="assets/shots/b-grammar@2.webp" alt="" width="800" height="1642" loading="lazy"></div></div>
+              <div class="leaf"><div class="face front"><img src="assets/shots/b-board@2.webp" alt="" width="800" height="1642" loading="lazy"></div><div class="face back"><img src="assets/shots/b-aiso@2.webp" alt="" width="800" height="1642" loading="lazy"></div></div>
+              <div class="fb-spine" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-controls">
+          <button type="button" class="fb-btn" id="fb-prev" data-i-attr="aria-label:bk.flip.prev" aria-label="上一頁"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14.7 5.3a1 1 0 0 1 0 1.4L9.4 12l5.3 5.3a1 1 0 1 1-1.4 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.4 0Z"/></svg></button>
+          <span class="fb-count" id="fb-count">1 / 4</span>
+          <button type="button" class="fb-btn" id="fb-next" data-i-attr="aria-label:bk.flip.next" aria-label="下一頁"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l5.3-5.3-5.3-5.3a1 1 0 0 1 0-1.4Z"/></svg></button>
+          <button type="button" class="fb-sound" id="fb-sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span id="fb-sound-label" data-i="bk.flip.soundOn">翻書聲：開</span></button>
+        </div>
+        <p class="fb-hint" data-i="bk.flip.hint">點右半頁翻下一頁，或用手指拖著翻</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 數字 -->
+  <section class="count-band bk-count">
+    <div class="wrap counts">
+      <div class="count reveal"><b data-count="21">0</b><span data-i="bk.c.books">本書排滿書架</span></div>
+      <div class="count reveal"><b data-count="14000" data-plus>0</b><span data-i="bk.c.words">個單字，一字一頁</span></div>
+      <div class="count reveal"><b data-count="1474">0</b><span data-i="bk.c.grammar">個文法句型</span></div>
+      <div class="count reveal"><b data-count="2136">0</b><span data-i="bk.c.kanji">個常用漢字，十卷秘笈</span></div>
+    </div>
+  </section>
+
+  <!-- 像紙本書一樣 -->
+  <section class="section bk-paper">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="bk.paper.kicker">像紙本書一樣</p>
+      <h2 class="reveal" data-i="bk.paper.h">喜歡紙本書的手感？這裡都留著。</h2>
+      <p class="sub reveal" data-i="bk.paper.sub">我們不想做一份「可以捲動的單字表」，而是一本你會想每天翻開的書。</p>
+      <div class="bk-paper-grid">
+        <div class="bk-shelf-phones reveal">
+          <div class="phone tilt"><img src="assets/shots/b-shelf-grammar.webp" alt="" width="540" height="1108" loading="lazy"></div>
+          <div class="phone tilt"><img src="assets/shots/b-shelf-kanji.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        </div>
+        <ul class="bk-feats">
+          <li class="reveal"><i class="ic ic-curl" aria-hidden="true"></i><div><h3 data-i="bk.f1.t">紙頁捲起來翻</h3><p data-i="bk.f1.d">往左滑翻下一頁，紙張會真的捲起來；打開聲音，還有沙沙的翻書聲。</p></div></li>
+          <li class="reveal"><i class="ic ic-shelf" aria-hidden="true"></i><div><h3 data-i="bk.f2.t">從書架抽出一本書</h3><p data-i="bk.f2.d">每本書都有自己的封面。讀到哪裡自動記住，書架上看得到每本讀了幾成。</p></div></li>
+          <li class="reveal"><i class="ic ic-shuffle" aria-hidden="true"></i><div><h3 data-i="bk.f3.t">順序讀，或隨機翻</h3><p data-i="bk.f3.d">想從頭讀到尾就順序翻；想考考自己，就切到隨機，每翻一頁都是新的字。</p></div></li>
+          <li class="reveal"><i class="ic ic-page" aria-hidden="true"></i><div><h3 data-i="bk.f4.t">一頁一個字，全部排好</h3><p data-i="bk.f4.d">讀音、重音、中文意思、生活例句和日常會話都在同一頁，不用跳來跳去。</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 大螢幕 -->
+  <section class="section bk-big">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="bk.big.kicker">iPad・Mac</p>
+      <h2 class="reveal" data-i="bk.big.h">螢幕越大，書就攤得越開。</h2>
+      <p class="sub reveal" data-i="bk.big.sub">iPad 橫放或在 Mac 上打開，書會攤成左右兩頁。字更大，例句一次看完，坐在書桌前讀，就像翻開一本參考書。</p>
+      <div class="bk-devices reveal">
+        <div class="mac">
+          <div class="mac-screen">
+            <div class="mac-bar"><i></i><i></i><i></i></div>
+            <div class="mac-spread">
+              <img src="assets/shots/b-grammar@2.webp" alt="" width="800" height="1642" loading="lazy">
+              <img src="assets/shots/b-board@2.webp" alt="" width="800" height="1642" loading="lazy">
+            </div>
+          </div>
+          <div class="mac-base"></div>
+        </div>
+        <div class="phone bk-small-phone"><img src="assets/shots/b-bestseller.webp" alt="" width="540" height="1108" loading="lazy"></div>
+      </div>
+      <ul class="bk-device-list">
+        <li class="reveal"><b data-i="bk.dev.iphone.t">iPhone</b><span data-i="bk.dev.iphone.d">通勤、排隊的空檔，拿出來翻幾頁。</span></li>
+        <li class="reveal"><b data-i="bk.dev.ipad.t">iPad</b><span data-i="bk.dev.ipad.d">橫放攤開兩頁，搭配 Apple Pencil 最像紙本。</span></li>
+        <li class="reveal"><b data-i="bk.dev.mac.t">Mac</b><span data-i="bk.dev.mac.d">大螢幕讀文法、看黑板，長時間讀也不累眼。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 拿筆寫 -->
+  <section class="section bk-pen" id="pen">
+    <div class="wrap bk-pen-grid">
+      <div>
+        <p class="kicker reveal" data-i="bk.pen.kicker">神筆</p>
+        <h2 class="reveal" data-i="bk.pen.h">拿起筆，直接寫在書上。</h2>
+        <p class="sub reveal" data-i="bk.pen.sub">看到重要的地方，點一下角落的毛筆「神筆」，就能在頁面上圈重點、畫線、寫筆記。用 Apple Pencil 寫，就跟寫在紙上一樣順。</p>
+        <ul class="checks reveal">
+          <li data-i="bk.pen.c1">直接在書頁上圈、畫、寫</li>
+          <li data-i="bk.pen.c2">「我的筆記」可以打字、錄語音、手寫，只有自己看得到</li>
+          <li data-i="bk.pen.c3">「記憶小留言」記下諧音、聯想、拆字，想分享再分享</li>
+        </ul>
+        <div class="phone bk-notes-phone reveal"><img src="assets/shots/b-word-notes.webp" alt="" width="540" height="1108" loading="lazy"></div>
+      </div>
+      <div class="ink-wrap reveal">
+        <div class="ink-demo phone" id="ink-demo">
+          <div class="ink-inner">
+            <img src="assets/shots/b-hana@2.webp" alt="" width="800" height="1642">
+            <canvas id="ink" data-i-attr="aria-label:bk.ink.aria" aria-label="試寫區：用手指或滑鼠在這一頁上畫畫看"></canvas>
+            <div class="ink-hint" id="ink-hint"><span data-i="bk.ink.hint">用手指或滑鼠，在這頁畫重點</span></div>
+          </div>
+        </div>
+        <div class="ink-tools" role="toolbar" data-i-attr="aria-label:bk.ink.tools" aria-label="筆的顏色">
+          <button type="button" class="ink-color on" data-color="#d1272b" data-w="4" data-i-attr="aria-label:bk.ink.red" aria-label="紅筆" style="--c:#d1272b"></button>
+          <button type="button" class="ink-color" data-color="#2459c9" data-w="4" data-i-attr="aria-label:bk.ink.blue" aria-label="藍筆" style="--c:#2459c9"></button>
+          <button type="button" class="ink-color hl" data-color="rgba(255,206,40,.45)" data-w="22" data-i-attr="aria-label:bk.ink.hl" aria-label="螢光筆" style="--c:#ffd23f"></button>
+          <button type="button" class="ink-clear" id="ink-clear" data-i="bk.ink.clear">擦掉重寫</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三種書 -->
+  <section class="section bk-kinds">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="bk.kinds.kicker">三種書，三種讀法</p>
+      <h2 class="reveal" data-i="bk.kinds.h">每一本書，都為那一種內容量身排版。</h2>
+      <div class="bk-tabs reveal" role="tablist" data-i-attr="aria-label:bk.kinds.kicker" aria-label="三種書，三種讀法">
+        <button type="button" role="tab" aria-selected="true" aria-controls="kind-words" id="tab-words" data-i="bk.k.words.tab">單字書</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="kind-grammar" id="tab-grammar" data-i="bk.k.grammar.tab">文法書</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="kind-kanji" id="tab-kanji" data-i="bk.k.kanji.tab">漢字書</button>
+      </div>
+      <div class="bk-panel" role="tabpanel" id="kind-words" aria-labelledby="tab-words">
+        <div class="bk-panel-phones">
+          <div class="phone tilt"><img src="assets/shots/b-aka.webp" alt="" width="540" height="1108" loading="lazy"></div>
+          <div class="phone tilt"><img src="assets/shots/b-bestseller.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        </div>
+        <div class="bk-panel-copy">
+          <h3 data-i="bk.k.words.t">N5 到 N1，再加一本延伸單字，共六本單字書。</h3>
+          <p data-i="bk.k.words.d">每個字一整頁：讀音、東京式重音、中文意思，外來語還附上原文。下面是像社群貼文一樣的生活例句和日常會話，讀起來不像背單字，像在滑朋友的動態。</p>
+        </div>
+      </div>
+      <div class="bk-panel" role="tabpanel" id="kind-grammar" aria-labelledby="tab-grammar" hidden>
+        <div class="bk-panel-phones">
+          <div class="phone tilt"><img src="assets/shots/b-grammar.webp" alt="" width="540" height="1108" loading="lazy"></div>
+          <div class="phone tilt"><img src="assets/shots/b-board.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        </div>
+        <div class="bk-panel-copy">
+          <h3 data-i="bk.k.grammar.t">五本文法書，老師就在書裡。</h3>
+          <p data-i="bk.k.grammar.d">每個句型都有意思、接續、說明和例句。看不懂的時候，按一下「進入教室」，小金老師會在黑板上一段一段寫給你看，就像上了一堂課。</p>
+        </div>
+      </div>
+      <div class="bk-panel" role="tabpanel" id="kind-kanji" aria-labelledby="tab-kanji" hidden>
+        <div class="bk-panel-phones">
+          <div class="phone tilt"><img src="assets/shots/b-kanji-mai.webp" alt="" width="540" height="1108" loading="lazy"></div>
+          <div class="phone tilt"><img src="assets/shots/b-shelf-kanji.webp" alt="" width="540" height="1108" loading="lazy"></div>
+        </div>
+        <div class="bk-panel-copy">
+          <h3 data-i="bk.k.kanji.t">十卷漢字秘笈，從入門心法練到絕世神功。</h3>
+          <p data-i="bk.k.kanji.d">2,136 個常用漢字，從小學一年級排到中學，一字一頁：音讀、訓讀、部首、畫數、一筆一筆的筆順，還有熟語和例句。練完十卷，常用漢字盡入囊中。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 字靈跳出來 -->
+  <section class="section bk-wild">
+    <div class="wrap bk-wild-grid">
+      <div class="phone tilt reveal bk-wild-phone"><img src="assets/shots/b-aiso.webp" alt="" width="540" height="1108" loading="lazy"><span class="bk-pop" aria-hidden="true">愛</span></div>
+      <div>
+        <p class="kicker reveal" data-i="bk.wild.kicker">讀書也有驚喜</p>
+        <h2 class="reveal" data-i="bk.wild.h">翻著翻著，字靈從書裡跳出來了。</h2>
+        <p class="sub reveal" data-i="bk.wild.sub">讀書時，野生的字靈會突然從頁面裡冒出來，點一下就能收服；再翻兩頁，牠就跑掉了。每讀滿一定字數還有獎勵，讓你忍不住再翻一頁。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下載 -->
+  <section class="final" id="download">
+    <div class="wrap">
+      <img class="final-spirit" src="assets/media/spirit.webp" alt="" width="200" height="200" loading="lazy">
+      <h2 class="reveal" data-i="bk.final.h">把一整座日文書架，放進口袋。</h2>
+      <p class="reveal" data-i="bk.final.p">單字、文法、漢字，21 本書隨時翻開。今天就從第一頁開始。</p>
+      <div class="cta reveal">
+        <a class="btn primary big-btn pulse" href="#download"><span data-i="hero.cta">立即下載</span></a>
+        <a class="btn ghost big-btn" href="index.html" data-i="bk.final.more">看看 Kotoba Go 的其他功能</a>
+      </div>
+      <p class="note reveal" data-i="hero.note">不用註冊・沒有廣告・iPhone、iPad、Mac 都能玩</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="guide.html" data-i="foot.tour">功能導覽</a>
+      <a href="support.html" data-i="foot.support">支援與聯絡</a>
+      <a href="privacy.html" data-i="foot.privacy">隱私權政策</a>
+      <a href="terms.html" data-i="foot.terms">使用條款</a>
+    </nav>
+    <p class="legal-zh">本 App 與日本國際交流基金及日本國際教育支援協會無關，未獲其背書或授權；JLPT 為其商標。</p>
+    <p class="legal-en">This app is not affiliated with The Japan Foundation or Japan Educational Exchanges and Services (JEES), and is not endorsed or authorized by them. JLPT is their trademark.</p>
+    <p class="legal-zh">Apple、iPhone、iPad、Apple Pencil 與 App Store 是 Apple Inc. 的商標。</p>
+    <p class="legal-en">Apple, iPhone, iPad, Apple Pencil and App Store are trademarks of Apple Inc.</p>
+    <p>© <span id="year">2026</span> 黃金堂 Huang Chin Tang</p>
+  </div>
+</footer>
+<script src="assets/home.js"></script>
+<script src="assets/books.js"></script>
+</body>
+</html>
