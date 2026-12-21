@@ -7,10 +7,11 @@ body.home { overflow-x: hidden; }
 .lang-pick { position: relative; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
   background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 10px 4px 10px; }
 .lang-pick select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit;
-  font: inherit; font-size: 14px; font-weight: 700; padding: 3px 14px 3px 0; cursor: pointer; max-width: 9.5em; }
+  font: inherit; font-size: 14px; font-weight: 700; padding: 3px 14px 3px 0; border-radius: 0; -webkit-tap-highlight-color: transparent; box-shadow: none; cursor: pointer; max-width: 9.5em; }
 .lang-pick::after { content: ""; position: absolute; inset-inline-end: 11px; top: 50%; width: 6px; height: 6px;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
-.lang-pick:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lang-pick select:focus, .lang-pick select:focus-visible { outline: none !important; box-shadow: none !important; background: transparent !important; }
+@media (hover: hover) { .lang-pick:has(select:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; } }
 .top .wrap .nav { margin-inline-start: auto; margin-left: auto; }
 [dir="rtl"] .top .wrap .nav { margin-left: 0; }
 
