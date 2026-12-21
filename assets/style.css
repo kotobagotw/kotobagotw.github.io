@@ -246,3 +246,4 @@ details p { margin: 8px 0 0; color: var(--ink-soft); }
   .top, .foot nav, .lang-btn { display: none; }
   html[data-ui] [lang]:not(html) { display: block !important; }
 }
+.doc .prevail { font-size: 13px; color: var(--ink-soft); background: rgba(30,42,90,.05); border-radius: 8px; padding: 8px 12px; margin: -4px 0 18px; }
