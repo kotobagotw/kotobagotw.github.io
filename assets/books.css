@@ -185,6 +185,9 @@
 .bk-panel-phones { display: flex; gap: 22px; justify-content: center; }
 .bk-panel-phones .phone { width: 220px; }
 .bk-panel-phones .phone:last-child { margin-top: 48px; }
+.bk-panel-phones .phone.tablet { width: 300px; align-self: flex-start; }
+.bk-small-phone.tablet { width: 200px; border-radius: 20px; padding: 6px; }
+.bk-small-phone.tablet img { border-radius: 14px; }
 .bk-panel-copy h3 { font-size: clamp(24px, 3vw, 32px); line-height: 1.3; margin: 0 0 12px; }
 .bk-panel-copy p { color: var(--ink-soft); font-size: 17.5px; margin: 0; }
 
@@ -269,6 +272,9 @@
   .mac-bar { top: 14px; left: 14px; } .mac-bar i { width: 6px; height: 6px; }
   .bk-panel-phones .phone { width: 46%; }
   .bk-panel-phones .phone:last-child { margin-top: 30px; }
+  .bk-panel-phones .phone.tablet { width: 52%; }
+  .bk-small-phone.tablet { width: 124px; padding: 4px; border-radius: 14px; }
+  .bk-small-phone.tablet img { border-radius: 10px; }
   .bk-pop { width: 64px; height: 64px; font-size: 34px; right: -10px; }
 }
 @media (prefers-reduced-motion: reduce) {
