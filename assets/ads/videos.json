@@ -1,6 +1,47 @@
 {
  "videos": [
   {
+   "id": "launch",
+   "src": "assets/ads/launch.mp4",
+   "poster": "assets/ads/launch.webp",
+   "duration": 7,
+   "color": "#8f1414",
+   "title": {
+    "zh-Hant": "Kotoba Go 現已上架",
+    "zh-Hans": "Kotoba Go 现已上架",
+    "en": "Kotoba Go is out now",
+    "ja": "Kotoba Go 配信開始",
+    "ko": "Kotoba Go 출시",
+    "fr": "Kotoba Go est disponible",
+    "de": "Kotoba Go ist da",
+    "es": "Kotoba Go ya disponible",
+    "it": "Kotoba Go è disponibile",
+    "pt": "Kotoba Go já disponível",
+    "ru": "Kotoba Go уже вышла",
+    "vi": "Kotoba Go đã ra mắt",
+    "th": "Kotoba Go เปิดให้ดาวน์โหลดแล้ว",
+    "id": "Kotoba Go sudah rilis",
+    "ar": "Kotoba Go متوفر الآن"
+   },
+   "desc": {
+    "zh-Hant": "「言」字亮起，Kotoba Go 正式在 App Store 上架，免費下載。",
+    "zh-Hans": "「言」字亮起，Kotoba Go 正式在 App Store 上架，免费下载。",
+    "en": "The 言 lights up: Kotoba Go is now on the App Store, free to download.",
+    "ja": "「言」の字が光ったら、Kotoba Go が App Store で配信開始。無料でダウンロードできます。",
+    "ko": "「言」 글자가 빛나면, Kotoba Go가 App Store에 출시! 무료로 다운로드하세요.",
+    "fr": "Le caractère 言 s'illumine : Kotoba Go est disponible gratuitement sur l'App Store.",
+    "de": "Das Zeichen 言 leuchtet auf: Kotoba Go ist jetzt kostenlos im App Store.",
+    "es": "El carácter 言 se ilumina: Kotoba Go ya está en la App Store, gratis.",
+    "it": "Il carattere 言 si accende: Kotoba Go è su App Store, gratis.",
+    "pt": "O caractere 言 se acende: Kotoba Go já está na App Store, grátis.",
+    "ru": "Иероглиф 言 загорается — Kotoba Go уже в App Store, бесплатно.",
+    "vi": "Chữ 言 bừng sáng: Kotoba Go đã có trên App Store, tải miễn phí.",
+    "th": "ตัวอักษร 言 เปล่งแสง Kotoba Go มาแล้วบน App Store ดาวน์โหลดฟรี",
+    "id": "Huruf 言 menyala: Kotoba Go kini ada di App Store, gratis.",
+    "ar": "يضيء الحرف 言: أصبح Kotoba Go متاحًا مجانًا على App Store."
+   }
+  },
+  {
    "id": "kotobago30",
    "src": "assets/ads/kotobago30.mp4",
    "poster": "assets/ads/kotobago30.webp",
