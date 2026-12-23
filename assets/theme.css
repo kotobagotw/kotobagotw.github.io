@@ -50,34 +50,31 @@ body.th{background:#07050c}
 /* 布幕 */
 /* 每邊一片布幕由多條布褶組成。外層 .fold 只負責平順地滑動（單一 transition，不分段），
    內層 .cloth 負責布料的飄動與下襬擺盪，兩者分開才不會一頓一頓 */
-.curtain{position:absolute;top:-4%;bottom:-6%;width:56%;z-index:3;pointer-events:none}
+.curtain{position:absolute;top:-16%;bottom:-38%;width:56%;z-index:3;pointer-events:none}
 .curtain.left{left:-4%}
 .curtain.right{right:-4%}
-.fold{position:absolute;top:0;bottom:0;width:calc(100% / var(--n) * 1.7);will-change:transform;
+.fold{position:absolute;top:0;bottom:0;width:calc(100% / var(--n) * var(--w,1.7));will-change:transform;
   transition:transform 2.8s cubic-bezier(.62,.04,.22,1) var(--od)}
 .curtain.left .fold{left:calc(100% / var(--n) * var(--k))}
 .curtain.right .fold{right:calc(100% / var(--n) * var(--k))}
 .cin.playing .curtain.left .fold{transform:translate3d(var(--x),0,0)}
 .cin.playing .curtain.right .fold{transform:translate3d(calc(var(--x) * -1),0,0)}
-.cloth{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;
+.cloth{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;filter:brightness(var(--b,1));
   background:
-    linear-gradient(180deg,rgba(0,0,0,.45),transparent 14%,transparent 82%,rgba(0,0,0,.55)),
-    linear-gradient(90deg,#4a0711 0%,#8e1426 18%,#c9233b 42%,#e0374f 50%,#b81c33 62%,#7a0f1f 84%,#4a0711 100%);
-  border-radius:0 0 46% 46%/0 0 6% 6%;box-shadow:-6px 0 14px rgba(0,0,0,.35);
+    /* 上方投射燈打亮、越往地面越暗 */
+    linear-gradient(180deg,rgba(255,190,160,.16) 0%,rgba(255,190,160,.04) 14%,transparent 30%,transparent 52%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.85) 100%),
+    /* 絨布纖維 */
+    repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),
+    /* 一道柔和的布褶：暗－亮－暗 */
+    linear-gradient(90deg,#33050d 0%,#5c0a17 14%,#8f1425 30%,#b01d31 44%,#bb2236 50%,#a01a2c 58%,#6f0d1c 74%,#430811 88%,#33050d 100%);
+  border-radius:0 0 10px 10px;
   animation:th-idle var(--t,6s) ease-in-out var(--dl,0s) infinite}
-.curtain.right .cloth{box-shadow:6px 0 14px rgba(0,0,0,.35)}
 @keyframes th-idle{50%{transform:skewX(var(--s,.6deg))}}
 /* 拉動時下襬往後拖一點，停下來時輕輕回擺 */
 .cin.playing .curtain.left .cloth{animation:th-swing-l 3.6s ease-in-out var(--od) both}
 .cin.playing .curtain.right .cloth{animation:th-swing-r 3.6s ease-in-out var(--od) both}
-@keyframes th-swing-l{0%{transform:skewX(0)}35%{transform:skewX(3deg)}68%{transform:skewX(-1.2deg)}86%{transform:skewX(.4deg)}100%{transform:skewX(0)}}
-@keyframes th-swing-r{0%{transform:skewX(0)}35%{transform:skewX(-3deg)}68%{transform:skewX(1.2deg)}86%{transform:skewX(-.4deg)}100%{transform:skewX(0)}}
-/* 收攏後綁上金色繫帶 */
-.tie{position:absolute;top:60%;height:3.2%;width:22%;opacity:0;z-index:2;border-radius:3px;
-  background:linear-gradient(#ffe9a8,#c8922f 60%,#8a5a12);box-shadow:0 3px 8px rgba(0,0,0,.55);transition:opacity .5s 2.8s}
-.curtain.left .tie{left:-14%}
-.curtain.right .tie{right:-14%}
-.cin.playing .tie{opacity:1}
+@keyframes th-swing-l{0%{transform:skewX(0)}35%{transform:skewX(1.8deg)}68%{transform:skewX(-.7deg)}86%{transform:skewX(.25deg)}100%{transform:skewX(0)}}
+@keyframes th-swing-r{0%{transform:skewX(0)}35%{transform:skewX(-1.8deg)}68%{transform:skewX(.7deg)}86%{transform:skewX(-.25deg)}100%{transform:skewX(0)}}
 @media (prefers-reduced-motion:reduce){.fold{transition:none}.cloth{animation:none!important}}
 
 /* 觀眾 */
@@ -120,3 +117,13 @@ body.th{background:#07050c}
 .screen-frame::after{content:"";position:absolute;left:50%;top:-4%;bottom:-6%;width:6%;transform:translateX(-50%);z-index:4;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(0,0,0,.45),transparent);transition:opacity .3s}
 .cin.playing .screen-frame::after{opacity:0}
+/* 螢幕所在的黑牆與天花板投射燈 */
+.stage::before{content:"";position:absolute;left:50%;top:-26%;width:150%;height:24%;transform:translateX(-50%);z-index:0;pointer-events:none;
+  background:radial-gradient(4px 4px at 10% 70%,#fff3d6,transparent),radial-gradient(4px 4px at 22% 74%,#fff3d6,transparent),radial-gradient(4px 4px at 34% 77%,#fff3d6,transparent),
+    radial-gradient(4px 4px at 66% 77%,#fff3d6,transparent),radial-gradient(4px 4px at 78% 74%,#fff3d6,transparent),radial-gradient(4px 4px at 90% 70%,#fff3d6,transparent),
+    radial-gradient(40px 18px at 10% 72%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 22% 76%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 34% 79%,rgba(255,220,170,.25),transparent),
+    radial-gradient(40px 18px at 66% 79%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 78% 76%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 90% 72%,rgba(255,220,170,.25),transparent);
+  transition:opacity 1.2s}
+.cin.dark .stage::before{opacity:.45}
+.screen-frame{background:#050406;box-shadow:0 0 0 2px #1a1518,0 0 0 18px #09070a,0 30px 80px rgba(0,0,0,.8)}
+.cin.playing .screen-frame{box-shadow:0 0 0 2px #1a1518,0 0 0 18px #09070a,0 30px 80px rgba(0,0,0,.8),0 0 160px rgba(200,220,255,.22)}

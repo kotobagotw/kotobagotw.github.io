@@ -94,18 +94,26 @@
   // 布幕的布褶：k=0 在最外側。收好後整束布幕要完全落在螢幕外框的外面，不蓋到影片。
   // 單位都是「螢幕外框寬度的 %」：布幕寬 56、左邊從 -4 開始，所以外框左緣在布幕座標的 4。
   function curtains() {
-    var N = 14, W = 56, FW = W / N * 1.7, EDGE = 4, STEP = 0.4;
+    var N = 18, W = 56, EDGE = 4;
     document.querySelectorAll(".curtain").forEach(function (c) {
       c.style.setProperty("--n", N);
-      var html = "";
-      for (var k = 0; k < N; k++) {
-        var from = k * W / N;
-        var to = EDGE - FW - STEP * (N - 1 - k) - 0.6;
-        var x = (to - from) / FW * 100;
-        html += '<div class="fold" style="--k:' + k + ";--x:" + x.toFixed(1) + "%;--od:" + ((N - 1 - k) * 0.035).toFixed(3) + 's">' +
-          '<div class="cloth" style="--t:' + rnd(5, 8).toFixed(1) + "s;--dl:" + (-rnd(0, 6)).toFixed(1) + "s;--s:" + rnd(.3, .9).toFixed(2) + 'deg"></div></div>';
+      var html = "", ws = [];
+      for (var k = 0; k < N; k++) ws.push(rnd(1.5, 2.3));
+      // 收好後：整束靠在外框外側，越外面越擠
+      var acc = EDGE - 0.8;
+      var tos = [];
+      for (var j = N - 1; j >= 0; j--) {
+        var fw = W / N * ws[j];
+        tos[j] = acc - fw;
+        acc -= W / N * 0.52;
       }
-      c.innerHTML = html + '<div class="tie"></div>';
+      for (var k = 0; k < N; k++) {
+        var fw2 = W / N * ws[k];
+        var x = (tos[k] - k * W / N) / fw2 * 100;
+        html += '<div class="fold" style="--k:' + k + ";--w:" + ws[k].toFixed(2) + ";--x:" + x.toFixed(1) + "%;--od:" + ((N - 1 - k) * 0.03).toFixed(3) + 's">' +
+          '<div class="cloth" style="--b:' + rnd(0.82, 1.12).toFixed(2) + ";--t:" + rnd(6, 10).toFixed(1) + "s;--dl:" + (-rnd(0, 8)).toFixed(1) + "s;--s:" + rnd(.2, .6).toFixed(2) + 'deg"></div></div>';
+      }
+      c.innerHTML = html;
     });
   }
   curtains();
