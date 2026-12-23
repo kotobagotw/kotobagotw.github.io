@@ -42,6 +42,7 @@
     emptyEl.hidden = true;
     caseEl.querySelectorAll(".shelf").forEach(function (s) { s.remove(); });
     var per = w <= 640 ? list.length : Math.max(1, Math.floor((w - 80 + 22) / (150 + 22)));
+    if (per < list.length) per = Math.ceil(list.length / Math.ceil(list.length / per)); // 每層本數平均，不會剩一本孤零零
     for (var i = 0; i < list.length; i += per) {
       var row = document.createElement("div"); row.className = "shelf";
       list.slice(i, i + per).forEach(function (v, j) { row.appendChild(bookEl(v, i + j)); });
