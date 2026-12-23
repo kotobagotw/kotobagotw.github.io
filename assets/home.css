@@ -353,3 +353,22 @@ section .sub { font-size: 18px; max-width: 40em; }
 .dl-sound:hover, .dl-sound:focus-visible { background: rgba(255, 255, 255, .32); }
 .dl-sound .i-on, .dl-sound[aria-pressed="true"] .i-off { display: none; }
 .dl-sound[aria-pressed="true"] .i-on { display: block; }
+
+/* 官方社群 */
+.soc-sec { position: relative; overflow: hidden; text-align: center; padding: 64px 0; color: #fff;
+  background: radial-gradient(60% 80% at 15% 20%, rgba(76,42,154,.55), transparent 70%), radial-gradient(60% 80% at 85% 80%, rgba(14,92,138,.5), transparent 70%), #0b0f2a; }
+.soc-sec h2 { font-size: clamp(28px, 4vw, 42px); background: linear-gradient(100deg,#fff6d6,#f5c451 40%,#fff 50%,#f5c451 60%,#c8922f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.soc-sub { margin: 8px auto 26px; color: #d9cfb4; max-width: 34em; }
+.soc-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.soc-btn { display: inline-flex; align-items: center; gap: 14px; min-width: 230px; padding: 16px 22px; border-radius: 20px; color: #fff; text-decoration: none; text-align: left;
+  border: 1px solid rgba(255,255,255,.18); box-shadow: 0 12px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2); transition: transform .2s, box-shadow .2s; }
+.soc-btn svg { width: 38px; height: 38px; flex: none; }
+.soc-btn b { display: block; font-size: 20px; }
+.soc-btn small { font-size: 13px; opacity: .85; }
+.soc-btn:hover { transform: translateY(-4px) scale(1.02); }
+.soc-yt { background: linear-gradient(135deg,#ff2d2d,#9c0b16); }
+.soc-yt:hover { box-shadow: 0 16px 34px rgba(0,0,0,.4), 0 0 26px rgba(255,50,50,.55); }
+.soc-fb { background: linear-gradient(135deg,#2d7cff,#0b3d9c); }
+.soc-fb:hover { box-shadow: 0 16px 34px rgba(0,0,0,.4), 0 0 26px rgba(45,124,255,.55); }
+.soc-all { display: inline-block; margin-top: 22px; color: #f5d27a; font-weight: 700; text-decoration: none; border-bottom: 1px dashed rgba(245,210,122,.6); }
+.soc-all:hover { color: #fff; }

@@ -601,5 +601,9 @@
  "lk.scan": "스캔해서 이 페이지 공유",
  "lk.copy": "링크 복사",
  "lk.copied": "복사됨!",
- "foot.links": "공식 SNS"
+ "foot.links": "공식 SNS",
+ "nav.social": "SNS",
+ "soc.title": "Kotoba Go 팔로우",
+ "soc.sub": "새 영상, 새 기능, 학습 팁을 가장 먼저.",
+ "soc.all": "모든 공식 링크 →"
 }

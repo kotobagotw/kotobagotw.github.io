@@ -14,7 +14,7 @@ body.lk{
   animation:lk-aur 18s ease-in-out infinite alternate}
 @keyframes lk-aur{to{transform:translate3d(3%,-4%,0) rotate(6deg) scale(1.08)}}
 
-.lk-top{position:relative;z-index:2;display:flex;justify-content:flex-end;padding:max(14px,env(safe-area-inset-top)) 16px 0}
+.lk-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 16px 0}
 .lk-lang{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e9dfc2}
 .lk-lang select{background:transparent;color:inherit;border:0;font:inherit;font-size:13px;outline:none}
@@ -120,3 +120,6 @@ body.lk{
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.lk-home{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 6px;border-radius:999px;font-size:13px;font-weight:700;color:#e9dfc2;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.lk-home img{border-radius:6px}
