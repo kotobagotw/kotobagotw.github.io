@@ -578,5 +578,8 @@
  "vd.player": "Pemutar video",
  "vd.close": "Tutup",
  "vd.prev": "Sebelumnya",
- "vd.next": "Berikutnya"
+ "vd.next": "Berikutnya",
+ "fx.flip": "Ketuk kartu untuk membaliknya dan melihat empat jurusnya",
+ "fx.skip": "Lewati",
+ "ft.kanjivg": "Stroke data for the opening 言: <a href=\"https://kanjivg.tagaini.net/\" rel=\"noopener\">KanjiVG</a> (© Ulrich Apel, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>)"
 }

@@ -578,5 +578,8 @@
  "vd.player": "動画プレーヤー",
  "vd.close": "閉じる",
  "vd.prev": "前の本",
- "vd.next": "次の本"
+ "vd.next": "次の本",
+ "fx.flip": "カードをタップして裏返すと、4つの技が見られます",
+ "fx.skip": "スキップ",
+ "ft.kanjivg": "オープニングの「言」の筆順データ：<a href=\"https://kanjivg.tagaini.net/\" rel=\"noopener\">KanjiVG</a>（© Ulrich Apel、<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>）"
 }

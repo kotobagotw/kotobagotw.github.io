@@ -1,0 +1,89 @@
+/* Kotoba Go 網站特效：開場「言」字、神仙全息卡、字靈封印、游標假名 */
+
+/* ---------- 1. 開場 ---------- */
+html.fx-pre body::before { content: ""; position: fixed; inset: 0; z-index: 9999; background: radial-gradient(70% 60% at 50% 45%, #5a0f12, #1a0406 75%); }
+html.fx-lock, html.fx-lock body { overflow: hidden; }
+.fx-intro { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: radial-gradient(70% 60% at 50% 45%, #5a0f12, #1a0406 75%); }
+.fx-gen { position: relative; z-index: 2; width: min(46vmin, 300px); margin-top: -10vmin; overflow: visible; }
+.fx-strokes path { fill: none; stroke: url(#fxg); stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; }
+.fx-book { position: absolute; z-index: 1; left: 50%; top: 50%; width: min(70vmin, 460px); margin: 17vmin 0 0 calc(min(70vmin, 460px) / -2); opacity: 0; overflow: visible; }
+.fx-book .pg { fill: #f2c45a; stroke: #fff1c2; stroke-width: 1.5; }
+.fx-book .pg.r { fill: #e9b445; }
+.fx-rays { position: absolute; width: 160vmax; height: 160vmax; left: 50%; top: 50%; margin: -80vmax 0 0 -80vmax; opacity: 0; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 214, 120, .22) 0deg 6deg, transparent 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 0, transparent 55%); mask: radial-gradient(circle, #000 0, transparent 55%); }
+.fx-skip { position: absolute; z-index: 3; right: 20px; bottom: 22px; padding: 8px 16px; border: 1px solid rgba(255, 230, 170, .45); border-radius: 999px;
+  background: rgba(0, 0, 0, .25); color: #ffe9b0; font: 600 14px/1 inherit; cursor: pointer; }
+.fx-skip:hover, .fx-skip:focus-visible { background: rgba(0, 0, 0, .45); }
+
+/* ---------- 2. 神仙全息卡 ---------- */
+.deity-cards { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 14px auto 0; padding: 26px 16px 40px; perspective: 1400px; }
+.dcard { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; flex: 0 0 auto; width: 150px; aspect-ratio: 3 / 5; padding: 0; border: 0; background: none;
+  cursor: pointer; transform: translateY(calc(var(--i) * var(--i) * 4px)) rotate(calc(var(--i) * 3deg)); transition: transform .35s ease; font: inherit; color: inherit; }
+.dcard:hover, .dcard:focus-visible { z-index: 5; transform: translateY(-14px) scale(1.06); }
+.dcard:focus-visible { outline: none; }
+.dcard:focus-visible .dc-front, .dcard:focus-visible .dc-back { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--a), 0 18px 34px rgba(0, 0, 0, .4); }
+.dc-in { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.2, .8, .3, 1); }
+.dcard.hot .dc-in { transition: transform .08s linear; }
+.dcard.flip .dc-in { transform: rotateX(var(--rx)) rotateY(calc(180deg + var(--ry))); }
+.dc-face { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 3px solid rgba(255, 236, 190, .9); box-shadow: 0 18px 34px rgba(0, 0, 0, .35);
+  background: radial-gradient(120% 80% at 50% 20%, var(--a), var(--b) 70%); }
+.dc-back { transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; padding: 12px 9px; color: #fff; text-align: center;
+  background: radial-gradient(120% 90% at 50% 0%, var(--b), #0d0b1c 85%); }
+.dc-front img { position: absolute; left: 50%; bottom: 30px; height: 84%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)); }
+.dc-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 4px 8px; background: linear-gradient(transparent, rgba(0, 0, 0, .7) 40%); color: #fff6dc;
+  font-weight: 800; font-size: 15px; letter-spacing: .06em; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.dc-el { position: absolute; z-index: 2; left: 9px; top: 9px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 255, 255, .9); color: var(--b); font-weight: 900; font-size: 16px; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.dc-bname { margin-top: 24px; font-size: 16px; line-height: 1.2; font-weight: 900; letter-spacing: .05em; color: #fff3c4; }
+.dc-kana { font-size: 11px; opacity: .8; margin-top: 2px; }
+.dc-role { margin: 6px 0 8px; padding: 2px 10px; border-radius: 999px; background: var(--a); color: var(--b); font-size: 11px; font-weight: 800; }
+.dc-back ol { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 4px; }
+.dc-back li { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 8px; background: rgba(255, 255, 255, .1); font-size: 12px; line-height: 1.2; font-weight: 700; text-align: left; }
+.dc-back li b { flex: 0 0 auto; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--a); color: var(--b); font-size: 11px; }
+.dc-back li:last-child { background: linear-gradient(90deg, rgba(255, 210, 110, .35), rgba(255, 255, 255, .08)); }
+/* 全息光澤：彩虹條紋跟著游標移動；沒有游標時自己慢慢流動 */
+.dc-holo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: .35;
+  background: linear-gradient(115deg, transparent 20%, #ff6fd8 30%, #ffe66d 38%, #6dffb8 46%, #6dc8ff 54%, #b36dff 62%, transparent 72%);
+  background-size: 260% 260%; background-position: var(--mx) var(--my); animation: holo 6s ease-in-out infinite alternate; }
+.dcard.hot .dc-holo { animation: none; opacity: .6; }
+.dc-glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 45%); mix-blend-mode: overlay; }
+.dcard.hot .dc-glare { opacity: 1; }
+@keyframes holo { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.deity-hint { margin: 18px 0 0; text-align: center; font-size: 14px; color: #ffe2a0; font-weight: 700; }
+@media (max-width: 1180px) {
+  .dcard { width: 132px; } .deity-cards { gap: 10px; }
+  .dc-kana { display: none; } .dc-bname { margin-top: 22px; font-size: 15px; }
+  .dc-role { margin: 5px 0 7px; } .dc-back li { padding: 4px 6px; font-size: 11px; }
+}
+@media (max-width: 900px) {
+  .deity-cards { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 20px 24px 30px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .deity-cards::-webkit-scrollbar { display: none; }
+  .dcard { width: 148px; scroll-snap-align: center; transform: none; }
+  .dcard:hover { transform: none; }
+}
+
+/* ---------- 3. 字靈封印 ---------- */
+.fx-seal { position: fixed; z-index: 60; right: 18px; bottom: 18px; width: 64px; height: 56px; display: grid; place-items: center; pointer-events: none;
+  opacity: 0; transform: translateY(20px) scale(.8); transition: opacity .4s, transform .4s; filter: drop-shadow(0 6px 10px rgba(120, 80, 10, .35)); }
+.fx-seal.on { opacity: 1; transform: none; }
+.fx-seal svg { width: 56px; height: 42px; }
+.fx-seal-n { position: absolute; right: -2px; top: -4px; min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; border-radius: 999px;
+  background: #c0392b; color: #fff; font-size: 12px; font-weight: 800; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.fx-seal.gulp { animation: gulp .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes gulp { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-6deg); filter: drop-shadow(0 0 16px rgba(255, 200, 80, .95)); } 100% { transform: scale(1); } }
+.fx-spirit { position: fixed; z-index: 59; left: 0; top: 0; pointer-events: none; font-weight: 900; font-size: 44px; line-height: 1;
+  color: hsl(var(--h) 95% 55%); -webkit-text-stroke: 1px rgba(120, 60, 0, .4);
+  text-shadow: 0 0 10px hsl(var(--h) 100% 70%), 0 0 22px rgba(255, 210, 110, .8); will-change: transform; }
+
+/* ---------- 4. 游標假名 ---------- */
+.fx-trail { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; }
+.fx-trail span { position: absolute; font-weight: 800; color: #e2a83a; text-shadow: 0 0 6px rgba(255, 210, 110, .9), 0 1px 0 rgba(120, 70, 0, .35); will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-holo { animation: none; }
+  .dcard, .dc-in { transition: none; }
+}

@@ -578,5 +578,8 @@
  "vd.player": "เครื่องเล่นวิดีโอ",
  "vd.close": "ปิด",
  "vd.prev": "ก่อนหน้า",
- "vd.next": "ถัดไป"
+ "vd.next": "ถัดไป",
+ "fx.flip": "แตะการ์ดเพื่อพลิกดูสี่ท่าไม้ตาย",
+ "fx.skip": "ข้าม",
+ "ft.kanjivg": "Stroke data for the opening 言: <a href=\"https://kanjivg.tagaini.net/\" rel=\"noopener\">KanjiVG</a> (© Ulrich Apel, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>)"
 }

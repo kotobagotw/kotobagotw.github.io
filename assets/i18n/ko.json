@@ -578,5 +578,8 @@
  "vd.player": "영상 플레이어",
  "vd.close": "닫기",
  "vd.prev": "이전",
- "vd.next": "다음"
+ "vd.next": "다음",
+ "fx.flip": "카드를 눌러 뒤집으면 네 가지 기술을 볼 수 있어요",
+ "fx.skip": "건너뛰기",
+ "ft.kanjivg": "Stroke data for the opening 言: <a href=\"https://kanjivg.tagaini.net/\" rel=\"noopener\">KanjiVG</a> (© Ulrich Apel, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>)"
 }

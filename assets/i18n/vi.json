@@ -578,5 +578,8 @@
  "vd.player": "Trình phát video",
  "vd.close": "Đóng",
  "vd.prev": "Trước",
- "vd.next": "Tiếp"
+ "vd.next": "Tiếp",
+ "fx.flip": "Chạm vào thẻ để lật và xem bốn chiêu thức",
+ "fx.skip": "Bỏ qua",
+ "ft.kanjivg": "Stroke data for the opening 言: <a href=\"https://kanjivg.tagaini.net/\" rel=\"noopener\">KanjiVG</a> (© Ulrich Apel, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>)"
 }

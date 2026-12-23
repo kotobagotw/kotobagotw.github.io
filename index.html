@@ -15,6 +15,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/fx.css">
+<script>try{if(sessionStorage.getItem("kg-intro")!=="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]nointro\b/.test(location.search))document.documentElement.classList.add("fx-pre")}catch(e){}</script>
 <script src="assets/i18n.js"></script>
 <meta name="apple-itunes-app" content="app-id=6850523882">
 </head>
@@ -233,15 +235,8 @@
       <h2 class="reveal" data-i="deity.title">25 位神仙，等你來挑戰。</h2>
       <p class="sub reveal" data-i="deity.sub">每位神仙都有專屬立繪、屬性和四招。派出你的字靈，用實力贏得神仙的認可。</p>
     </div>
-    <div class="deity-row" id="deity-row" aria-hidden="true">
-      <img src="assets/media/deity-sakuya.webp" alt="" loading="lazy" data-depth="0.6">
-      <img src="assets/media/deity-raijin.webp" alt="" loading="lazy" data-depth="0.9">
-      <img src="assets/media/deity-amaterasu.webp" alt="" loading="lazy" data-depth="0.4">
-      <img src="assets/media/deity-benzaiten.webp" alt="" loading="lazy" data-depth="0.15" class="center">
-      <img src="assets/media/deity-susanoo.webp" alt="" loading="lazy" data-depth="0.4">
-      <img src="assets/media/deity-inari.webp" alt="" loading="lazy" data-depth="0.9">
-      <img src="assets/media/deity-tsukuyomi.webp" alt="" loading="lazy" data-depth="0.6">
-    </div>
+    <p class="deity-hint reveal" data-i="fx.flip">點卡片翻面，看四招</p>
+    <div class="deity-cards" id="deity-cards"></div>
   </section>
 
   <!-- 小遊戲跑馬燈 -->
@@ -355,9 +350,11 @@
     <p class="legal-en">This app is not affiliated with The Japan Foundation or Japan Educational Exchanges and Services (JEES), and is not endorsed or authorized by them. JLPT is their trademark.</p>
     <p class="legal-zh">Apple、iPhone、iPad、Apple Pencil 與 App Store 是 Apple Inc. 的商標。</p>
     <p class="legal-en">Apple, iPhone, iPad, Apple Pencil and App Store are trademarks of Apple Inc.</p>
+    <p class="credit" data-ih="ft.kanjivg">開場「言」字筆順資料：<a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a>（© Ulrich Apel，<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>）</p>
     <p>© <span id="year">2026</span> 黃金堂 Huang Chin Tang</p>
   </div>
 </footer>
 <script src="assets/home.js"></script>
+<script src="assets/fx.js"></script>
 </body>
 </html>

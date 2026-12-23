@@ -578,5 +578,8 @@
  "vd.player": "Lettore video",
  "vd.close": "Chiudi",
  "vd.prev": "Precedente",
- "vd.next": "Successivo"
+ "vd.next": "Successivo",
+ "fx.flip": "Tocca una carta per girarla e vedere le sue quattro mosse",
+ "fx.skip": "Salta",
+ "ft.kanjivg": "Stroke data for the opening 言: <a href=\"https://kanjivg.tagaini.net/\" rel=\"noopener\">KanjiVG</a> (© Ulrich Apel, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>)"
 }

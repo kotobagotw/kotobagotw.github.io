@@ -578,5 +578,8 @@
  "vd.player": "视频播放器",
  "vd.close": "关闭",
  "vd.prev": "上一本",
- "vd.next": "下一本"
+ "vd.next": "下一本",
+ "fx.flip": "点卡片翻面，看四招",
+ "fx.skip": "跳过",
+ "ft.kanjivg": "开场「言」字笔顺资料：<a href=\"https://kanjivg.tagaini.net/\" rel=\"noopener\">KanjiVG</a>（© Ulrich Apel，<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>）"
 }
