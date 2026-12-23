@@ -562,5 +562,19 @@
  "demo.q3.ex": "À noite eu durmo cedo.",
  "demo.q3.mon": "Oni da Noite",
  "demo.speak": "Ouvir a pronúncia",
- "demo.fav": "Guardar no baú"
+ "demo.fav": "Guardar no baú",
+ "vd.meta.title": "Estante de vídeos do Kotoba Go | Um vídeo, um livro",
+ "vd.meta.desc": "Todos os vídeos do Kotoba Go numa estante. Toque num livro para assistir.",
+ "nav.videos": "Vídeos",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "Estante de vídeos",
+ "vd.sub": "Cada livro é um vídeo curto. Tire um da estante e veja como o Kotoba Go transforma o japonês em jogo.",
+ "vd.empty": "Os vídeos chegam em breve.",
+ "vd.hint": "Toque num livro para assistir · No celular, deslize para o lado",
+ "vd.final.h": "Assistiu? Agora é a sua vez de jogar.",
+ "vd.final.more": "Ver o tour com capturas de tela",
+ "vd.player": "Player de vídeo",
+ "vd.close": "Fechar",
+ "vd.prev": "Anterior",
+ "vd.next": "Próximo"
 }

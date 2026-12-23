@@ -562,5 +562,19 @@
  "demo.q3.ex": "Buổi tối tôi đi ngủ sớm.",
  "demo.q3.mon": "Quỷ Đêm",
  "demo.speak": "Nghe cách đọc",
- "demo.fav": "Cất vào kho báu"
+ "demo.fav": "Cất vào kho báu",
+ "vd.meta.title": "Kệ video Kotoba Go｜Mỗi video là một cuốn sách",
+ "vd.meta.desc": "Các video giới thiệu Kotoba Go xếp trên một kệ sách. Chạm vào sách để xem.",
+ "nav.videos": "Video",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "Kệ video",
+ "vd.sub": "Mỗi cuốn sách là một đoạn phim ngắn. Rút một cuốn ra để xem Kotoba Go biến việc học tiếng Nhật thành trò chơi thế nào.",
+ "vd.empty": "Video sắp ra mắt.",
+ "vd.hint": "Chạm vào sách để phát · Trên điện thoại vuốt ngang",
+ "vd.final.h": "Xem xong rồi, giờ đến lượt bạn chơi.",
+ "vd.final.more": "Xem hướng dẫn bằng ảnh thật",
+ "vd.player": "Trình phát video",
+ "vd.close": "Đóng",
+ "vd.prev": "Trước",
+ "vd.next": "Tiếp"
 }

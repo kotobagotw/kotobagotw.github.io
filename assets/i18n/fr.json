@@ -562,5 +562,19 @@
  "demo.q3.ex": "Le soir, je me couche tôt.",
  "demo.q3.mon": "Oni de la nuit",
  "demo.speak": "Écouter",
- "demo.fav": "Mettre au trésor"
+ "demo.fav": "Mettre au trésor",
+ "vd.meta.title": "Étagère vidéo Kotoba Go | Une vidéo, un livre",
+ "vd.meta.desc": "Toutes les vidéos Kotoba Go sur une étagère. Touchez un livre pour le lire.",
+ "nav.videos": "Vidéos",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "Étagère vidéo",
+ "vd.sub": "Chaque livre est un court métrage. Prenez-en un et découvrez comment Kotoba Go transforme le japonais en jeu.",
+ "vd.empty": "Les vidéos arrivent bientôt.",
+ "vd.hint": "Touchez un livre pour lancer la lecture · Sur mobile, faites glisser",
+ "vd.final.h": "Vous avez vu ? À vous de jouer.",
+ "vd.final.more": "Voir la visite en captures",
+ "vd.player": "Lecteur vidéo",
+ "vd.close": "Fermer",
+ "vd.prev": "Précédent",
+ "vd.next": "Suivant"
 }

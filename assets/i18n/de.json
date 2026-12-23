@@ -562,5 +562,19 @@
  "demo.q3.ex": "Abends gehe ich früh schlafen.",
  "demo.q3.mon": "Nacht-Oni",
  "demo.speak": "Aussprache abspielen",
- "demo.fav": "In die Schatzkammer"
+ "demo.fav": "In die Schatzkammer",
+ "vd.meta.title": "Kotoba Go Videoregal | Ein Video, ein Buch",
+ "vd.meta.desc": "Alle Kotoba-Go-Videos in einem Bücherregal. Tippe auf ein Buch, um es abzuspielen.",
+ "nav.videos": "Videos",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "Videoregal",
+ "vd.sub": "Jedes Buch ist ein Kurzfilm. Zieh eins heraus und sieh, wie Kotoba Go Japanischlernen zum Spiel macht.",
+ "vd.empty": "Die Videos kommen bald.",
+ "vd.hint": "Zum Abspielen auf ein Buch tippen · Am Handy seitlich wischen",
+ "vd.final.h": "Angeschaut? Jetzt bist du dran.",
+ "vd.final.more": "Screenshot-Tour ansehen",
+ "vd.player": "Videoplayer",
+ "vd.close": "Schließen",
+ "vd.prev": "Zurück",
+ "vd.next": "Weiter"
 }

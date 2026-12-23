@@ -562,5 +562,19 @@
  "demo.q3.ex": "I go to bed early at night.",
  "demo.q3.mon": "Night Oni",
  "demo.speak": "Play audio",
- "demo.fav": "Save to vault"
+ "demo.fav": "Save to vault",
+ "vd.meta.title": "Kotoba Go Video Shelf | One video, one book",
+ "vd.meta.desc": "All the Kotoba Go videos on one bookshelf. Tap a book to play it.",
+ "nav.videos": "Videos",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "Video shelf",
+ "vd.sub": "Every book is a short film. Pull one off the shelf and see how Kotoba Go turns learning Japanese into a game.",
+ "vd.empty": "Videos are coming soon.",
+ "vd.hint": "Tap a book to play · Swipe sideways on your phone",
+ "vd.final.h": "Watched it? Now it's your turn to play.",
+ "vd.final.more": "See the screenshot tour",
+ "vd.player": "Video player",
+ "vd.close": "Close",
+ "vd.prev": "Previous",
+ "vd.next": "Next"
 }

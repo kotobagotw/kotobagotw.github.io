@@ -562,5 +562,19 @@
  "demo.q3.ex": "Aku tidur cepat di malam hari.",
  "demo.q3.mon": "Oni Malam",
  "demo.speak": "Putar bacaan",
- "demo.fav": "Simpan ke harta"
+ "demo.fav": "Simpan ke harta",
+ "vd.meta.title": "Rak Video Kotoba Go | Satu video, satu buku",
+ "vd.meta.desc": "Semua video Kotoba Go di satu rak buku. Ketuk buku untuk memutarnya.",
+ "nav.videos": "Video",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "Rak video",
+ "vd.sub": "Setiap buku adalah film pendek. Ambil satu dan lihat bagaimana Kotoba Go mengubah belajar bahasa Jepang menjadi permainan.",
+ "vd.empty": "Video segera hadir.",
+ "vd.hint": "Ketuk buku untuk memutar · Geser ke samping di ponsel",
+ "vd.final.h": "Sudah nonton? Sekarang giliranmu bermain.",
+ "vd.final.more": "Lihat tur tangkapan layar",
+ "vd.player": "Pemutar video",
+ "vd.close": "Tutup",
+ "vd.prev": "Sebelumnya",
+ "vd.next": "Berikutnya"
 }

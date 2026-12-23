@@ -562,5 +562,19 @@
  "demo.q3.ex": "La sera vado a letto presto.",
  "demo.q3.mon": "Oni della Notte",
  "demo.speak": "Ascolta la pronuncia",
- "demo.fav": "Salva nel tesoro"
+ "demo.fav": "Salva nel tesoro",
+ "vd.meta.title": "Scaffale video di Kotoba Go | Un video, un libro",
+ "vd.meta.desc": "Tutti i video di Kotoba Go su uno scaffale. Tocca un libro per guardarlo.",
+ "nav.videos": "Video",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "Scaffale video",
+ "vd.sub": "Ogni libro è un breve video. Prendine uno e scopri come Kotoba Go trasforma il giapponese in un gioco.",
+ "vd.empty": "I video arriveranno presto.",
+ "vd.hint": "Tocca un libro per riprodurlo · Sul telefono scorri di lato",
+ "vd.final.h": "Visto? Ora tocca a te giocare.",
+ "vd.final.more": "Guarda il tour con le schermate",
+ "vd.player": "Lettore video",
+ "vd.close": "Chiudi",
+ "vd.prev": "Precedente",
+ "vd.next": "Successivo"
 }

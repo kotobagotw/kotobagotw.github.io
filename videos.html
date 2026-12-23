@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i="vd.meta.title">Kotoba Go 影片書架｜一支影片，一本書</title>
+<meta name="description" data-i-content="vd.meta.desc" content="把 Kotoba Go 的介紹影片排成一整座書架。點一本書，就能播放影片。">
+<meta name="theme-color" content="#3a2414">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kotoba Go 影片書架">
+<meta property="og:description" content="點一本書，看 Kotoba Go 怎麼讓你玩遊戲學日語。">
+<meta property="og:image" content="https://kotobagotw.github.io/assets/og.png">
+<meta property="og:url" content="https://kotobagotw.github.io/videos.html">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/videos.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body class="home videos">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="34" height="34"><span>Kotoba Go</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="index.html" data-i="nav.home">介紹</a>
+      <a href="books.html" data-i="nav.books">電子書</a>
+      <a href="videos.html" aria-current="page" data-i="nav.videos">影片</a>
+      <a href="guide.html" data-i="nav.tour">導覽</a>
+      <a href="support.html" data-i="nav.support">支援</a>
+    </nav>
+    <label class="lang-pick">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <select id="lang-select" aria-label="語言 / Language"></select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="vd-hero">
+    <div class="wrap">
+      <p class="kicker reveal" data-i="vd.kicker">VIDEO SHELF</p>
+      <h1 class="reveal" data-i="vd.h1">影片書架</h1>
+      <p class="sub reveal" data-i="vd.sub">每一本書都是一支短片。挑一本抽出來，看看 Kotoba Go 怎麼讓你玩遊戲學日語。</p>
+    </div>
+  </section>
+
+  <section class="vd-room" aria-labelledby="vd-shelf-h">
+    <h2 id="vd-shelf-h" class="sr-only" data-i="vd.h1">影片書架</h2>
+    <div class="wrap">
+      <div class="shelf-case" id="shelf-case">
+        <p class="vd-empty" id="vd-empty" hidden data-i="vd.empty">影片即將上架，敬請期待。</p>
+      </div>
+      <p class="vd-hint" data-i="vd.hint">點一本書就能播放・手機上可以左右滑動</p>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="wrap">
+      <img class="final-spirit" src="assets/media/spirit.webp" alt="" width="200" height="200" loading="lazy">
+      <h2 class="reveal" data-i="vd.final.h">看完影片，換你來玩。</h2>
+      <div class="cta reveal">
+        <a class="btn primary big-btn pulse" href="index.html#download"><span data-i="hero.cta">立即下載</span></a>
+        <a class="btn ghost big-btn" href="guide.html" data-i="vd.final.more">看實機畫面導覽</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="vd-player" id="vd-player" data-i-attr="aria-label:vd.player" aria-label="影片播放器">
+  <div class="vd-frame">
+    <button type="button" class="vd-close" id="vd-close" data-i-attr="aria-label:vd.close" aria-label="關閉">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.3 5 12 10.6 17.7 5 19 6.3 13.4 12l5.6 5.7-1.3 1.3L12 13.4 6.3 19 5 17.7 10.6 12 5 6.3Z"/></svg>
+    </button>
+    <div class="vd-screen"><video id="vd-video" controls playsinline preload="metadata"></video></div>
+    <div class="vd-info">
+      <p class="vd-no" id="vd-no"></p>
+      <h3 id="vd-title"></h3>
+      <p id="vd-desc"></p>
+      <div class="vd-nav">
+        <button type="button" class="vd-step" id="vd-prev" data-i="vd.prev">上一本</button>
+        <button type="button" class="vd-step" id="vd-next" data-i="vd.next">下一本</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="guide.html" data-i="foot.tour">功能導覽</a>
+      <a href="support.html" data-i="foot.support">支援與聯絡</a>
+      <a href="index.html#partner" data-i="foot.partner">合作洽談</a>
+      <a href="privacy.html" data-i="foot.privacy">隱私權政策</a>
+      <a href="terms.html" data-i="foot.terms">使用條款</a>
+    </nav>
+    <p class="legal-zh">本 App 與日本國際交流基金及日本國際教育支援協會無關，未獲其背書或授權；JLPT 為其商標。</p>
+    <p class="legal-en">This app is not affiliated with The Japan Foundation or Japan Educational Exchanges and Services (JEES), and is not endorsed or authorized by them. JLPT is their trademark.</p>
+    <p class="legal-zh">Apple、iPhone、iPad、Apple Pencil 與 App Store 是 Apple Inc. 的商標。</p>
+    <p class="legal-en">Apple, iPhone, iPad, Apple Pencil and App Store are trademarks of Apple Inc.</p>
+    <p>© <span id="year">2026</span> 黃金堂 Huang Chin Tang</p>
+  </div>
+</footer>
+<script src="assets/home.js"></script>
+<script src="assets/videos.js"></script>
+</body>
+</html>

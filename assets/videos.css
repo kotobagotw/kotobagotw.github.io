@@ -1,0 +1,80 @@
+/* Kotoba Go 影片書架：一支影片一本書，點了抽出來播放 */
+.videos { --wood: #3a2414; --wood2: #5a3a22; --cream: #fff4dc; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 主視覺：夜晚書房 */
+.vd-hero { color: var(--cream); text-align: center; padding: 56px 0 28px;
+  background: radial-gradient(60% 70% at 50% 0%, rgba(255, 196, 110, .28), transparent 70%), linear-gradient(180deg, #24150b, var(--wood)); }
+.vd-hero .kicker { color: #e8c48a; }
+.vd-hero h1 { color: #fff8e8; font-size: clamp(34px, 4.6vw, 54px); margin: 0 0 10px; }
+.vd-hero .sub { color: #f0dcb8; max-width: 640px; margin: 0 auto; }
+
+/* 書櫃 */
+.vd-room { padding: 8px 0 64px; background: linear-gradient(180deg, var(--wood), #2b1a0e); }
+.shelf-case { position: relative; padding: 26px 22px 6px; border-radius: 14px;
+  background: linear-gradient(90deg, #2a170b, #3f2614 8%, #3f2614 92%, #2a170b);
+  box-shadow: inset 0 0 0 10px #4e3019, inset 0 0 40px rgba(0, 0, 0, .55), 0 24px 50px rgba(0, 0, 0, .35); }
+.shelf { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 22px; padding: 18px 18px 0; min-height: 120px; }
+.shelf::after { content: ""; position: absolute; left: -12px; right: -12px; bottom: -18px; height: 18px; border-radius: 3px;
+  background: linear-gradient(180deg, #8a5a32, #5e3b1f 60%, #3b2412); box-shadow: 0 10px 18px rgba(0, 0, 0, .45); }
+.shelf + .shelf { margin-top: 46px; }
+.shelf-case > .shelf:last-of-type { margin-bottom: 30px; }
+.vd-empty { color: #f0dcb8; text-align: center; padding: 60px 0; margin: 0; }
+.vd-hint { color: #d9c19a; text-align: center; font-size: 14px; margin: 18px 0 0; }
+
+/* 一本書：封面＝影片畫面，左側是書背 */
+.vbook { all: unset; box-sizing: border-box; position: relative; flex: 0 0 auto; width: var(--bw, 150px); aspect-ratio: 2 / 3; cursor: pointer;
+  border-radius: 3px 8px 8px 3px; background: var(--c, #9d0b0a); transform-origin: 50% 100%;
+  box-shadow: inset 10px 0 0 rgba(0, 0, 0, .28), inset 12px 0 0 rgba(255, 255, 255, .12), 0 6px 14px rgba(0, 0, 0, .45);
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s; }
+.vbook img { position: absolute; inset: 7px 7px 46px 16px; width: calc(100% - 23px); height: calc(100% - 53px); object-fit: cover; border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); background: #1a1009; }
+.vbook .vb-title { position: absolute; left: 16px; right: 8px; bottom: 8px; height: 32px; display: flex; align-items: center;
+  color: #fff8e8; font-weight: 800; font-size: 13px; line-height: 1.2; overflow: hidden; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.vbook .vb-play { position: absolute; left: calc(50% + 4px); top: calc(50% - 20px); width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: rgba(0, 0, 0, .5); display: grid; place-items: center; opacity: .85; transition: opacity .2s, transform .2s; }
+.vbook .vb-play svg { margin-left: 3px; }
+.vbook .vb-dur { position: absolute; right: 12px; top: 12px; padding: 1px 6px; border-radius: 6px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 11px; font-weight: 700; }
+.vbook::before { content: ""; position: absolute; left: 3px; top: 10px; bottom: 10px; width: 2px; background: repeating-linear-gradient(180deg, #e8c48a 0 6px, transparent 6px 14px); opacity: .5; }
+.vbook:hover, .vbook:focus-visible { transform: translateY(-10px) rotate(-1.5deg); box-shadow: inset 10px 0 0 rgba(0, 0, 0, .28), inset 12px 0 0 rgba(255, 255, 255, .12), 0 18px 26px rgba(0, 0, 0, .5); }
+.vbook:hover .vb-play, .vbook:focus-visible .vb-play { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+.vbook:focus-visible { outline: 3px solid #e8c48a; outline-offset: 4px; }
+.vbook.pull { transform: translateY(-34px) scale(1.08); z-index: 2; }
+
+/* 手機：一排，左右滑 */
+@media (max-width: 640px) {
+  .shelf-case { padding: 18px 0 6px; border-radius: 10px; }
+  .shelf { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 44px 22px 0; scrollbar-width: none; }
+  .shelf::-webkit-scrollbar { display: none; }
+  .shelf::after { left: 0; right: 0; }
+  .vbook { --bw: 132px; scroll-snap-align: center; }
+}
+
+/* 播放器 */
+.vd-player { padding: 0; border: 0; background: transparent; max-width: min(1100px, 94vw); width: fit-content; color: #fff8e8; }
+.vd-player::backdrop { background: rgba(12, 7, 3, .82); backdrop-filter: blur(4px); }
+.vd-frame { position: relative; display: flex; gap: 26px; align-items: center; padding: 22px; border-radius: 18px;
+  background: linear-gradient(160deg, #3f2614, #24150b); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(232, 196, 138, .25); }
+.vd-player[open] .vd-frame { animation: vd-open .32s cubic-bezier(.2, .8, .2, 1); }
+@keyframes vd-open { from { transform: translateY(24px) scale(.96); opacity: 0; } }
+.vd-screen { flex: 0 1 auto; min-width: 0; display: flex; justify-content: center; }
+.vd-screen video { display: block; max-width: 100%; max-height: 78vh; border-radius: 10px; background: #000; }
+.vd-info { flex: 0 0 260px; }
+.vd-no { margin: 0 0 4px; color: #e8c48a; font-weight: 800; font-size: 13px; letter-spacing: .1em; }
+.vd-info h3 { margin: 0 0 10px; font-size: 22px; color: #fff8e8; }
+.vd-info p { color: #f0dcb8; line-height: 1.7; }
+.vd-nav { display: flex; gap: 10px; margin-top: 18px; }
+.vd-step { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(232, 196, 138, .5); color: #f6e3c0; font-weight: 700; font-size: 14px; }
+.vd-step:hover, .vd-step:focus-visible { background: rgba(232, 196, 138, .15); }
+.vd-step[disabled] { opacity: .35; pointer-events: none; }
+.vd-close { all: unset; cursor: pointer; position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 50%; background: #c61714; color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .4); z-index: 1; }
+.vd-close:focus-visible { outline: 3px solid #e8c48a; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .vd-frame { flex-direction: column; align-items: stretch; gap: 14px; padding: 14px; }
+  .vd-info { flex: none; }
+  .vd-player { width: 100%; }
+  .vd-screen video { max-height: 62vh; }
+}
+[dir="rtl"] .vbook { border-radius: 8px 3px 3px 8px; }
+@media (prefers-reduced-motion: reduce) { .vbook, .vd-player[open] .vd-frame { transition: none; animation: none; } }

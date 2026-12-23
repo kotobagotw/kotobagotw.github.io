@@ -562,5 +562,19 @@
  "demo.q3.ex": "夜は早い時間に寝るという意味です。",
  "demo.q3.mon": "夜鬼",
  "demo.speak": "発音を再生",
- "demo.fav": "宝庫に入れる"
+ "demo.fav": "宝庫に入れる",
+ "vd.meta.title": "Kotoba Go 動画の本棚｜1本の動画が1冊の本に",
+ "vd.meta.desc": "Kotoba Go の紹介動画を本棚に並べました。本をタップすると再生します。",
+ "nav.videos": "動画",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "動画の本棚",
+ "vd.sub": "どの本も1本のショート動画。1冊抜き出して、Kotoba Go がゲームで日本語を学べるしくみを見てみよう。",
+ "vd.empty": "動画はまもなく公開します。",
+ "vd.hint": "本をタップで再生・スマホでは左右にスワイプ",
+ "vd.final.h": "見終わったら、次はあなたが遊ぶ番。",
+ "vd.final.more": "実機画面ツアーを見る",
+ "vd.player": "動画プレーヤー",
+ "vd.close": "閉じる",
+ "vd.prev": "前の本",
+ "vd.next": "次の本"
 }

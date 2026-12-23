@@ -562,5 +562,19 @@
  "demo.q3.ex": "晚上我很早睡。",
  "demo.q3.mon": "夜鬼",
  "demo.speak": "播放读音",
- "demo.fav": "收进宝库"
+ "demo.fav": "收进宝库",
+ "vd.meta.title": "Kotoba Go 视频书架｜一支视频，一本书",
+ "vd.meta.desc": "把 Kotoba Go 的介绍视频排成一整座书架。点一本书，就能播放视频。",
+ "nav.videos": "视频",
+ "vd.kicker": "VIDEO SHELF",
+ "vd.h1": "视频书架",
+ "vd.sub": "每一本书都是一支短片。挑一本抽出来，看看 Kotoba Go 怎么让你玩游戏学日语。",
+ "vd.empty": "视频即将上架，敬请期待。",
+ "vd.hint": "点一本书就能播放・手机上可以左右滑动",
+ "vd.final.h": "看完视频，换你来玩。",
+ "vd.final.more": "看实机画面导览",
+ "vd.player": "视频播放器",
+ "vd.close": "关闭",
+ "vd.prev": "上一本",
+ "vd.next": "下一本"
 }
