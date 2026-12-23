@@ -413,7 +413,7 @@
  "sp.p2": "Nguồn và giấy phép của dữ liệu từ vựng, kanji và các dữ liệu khác, vui lòng xem trong App tại “Tôi › Nguồn dữ liệu và giấy phép”.",
  "sp.title": "Hỗ trợ và câu hỏi thường gặp｜Kotoba Go",
  "sp.desc": "Hướng dẫn sử dụng, câu hỏi thường gặp và cách liên hệ Kotoba Go.",
- "pv.meta": "Kotoba Go · Ngày có hiệu lực: 16 tháng 12 năm 2026",
+ "pv.meta": "Kotoba Go · Ngày có hiệu lực: 23 tháng 12 năm 2026",
  "pv.callout": "<strong>Tóm tắt:</strong> Ứng dụng không cần tài khoản, không thu thập, không truyền và không bán bất kỳ dữ liệu cá nhân nào, không có quảng cáo và không theo dõi. Hồ sơ học tập của bạn chỉ được lưu trên thiết bị của chính bạn.",
  "pv.p1": "Kotoba Go (sau đây gọi là “Ứng dụng”) do 黃金堂 (Huang Chin Tang) (sau đây gọi là “nhà phát triển”) phát triển và cung cấp. Chính sách này giải thích cách Ứng dụng và trang web này xử lý dữ liệu của bạn.",
  "pv.p2": "Ứng dụng không có đăng ký tài khoản và không cần đăng nhập. Nhà phát triển không vận hành bất kỳ máy chủ nào để nhận dữ liệu của bạn, và không thu thập, lưu trữ, bán hoặc chia sẻ dữ liệu cá nhân của bạn, bao gồm họ tên, địa chỉ email, vị trí, danh bạ, ảnh, mã định danh thiết bị hoặc lịch sử sử dụng.",
@@ -435,7 +435,7 @@
  "pv.li11": "<strong>Thêm ảnh</strong>: dùng để lưu chứng nhận đỗ vào thư viện ảnh của bạn. Ứng dụng chỉ có thể thêm ảnh và không thể đọc bất kỳ ảnh nào trong thư viện của bạn.",
  "pv.p8": "Khi bạn chủ động chia sẻ bảng điểm, chứng nhận đỗ, mã mời đấu hoặc tệp sao lưu, nội dung sẽ được gửi qua bảng chia sẻ của iOS đến ứng dụng hoặc liên hệ bạn chọn. Việc có chia sẻ hay không và chia sẻ với ai hoàn toàn do bạn quyết định, và nhà phát triển không nhận được bản sao.",
  "pv.p9": "Ứng dụng phù hợp với người học tiếng Nhật ở mọi lứa tuổi. Ứng dụng không thu thập dữ liệu cá nhân của bất kỳ ai, do đó cũng không thu thập dữ liệu cá nhân của trẻ em dưới 13 tuổi. Nếu phụ huynh có thắc mắc, xin vui lòng liên hệ với chúng tôi.",
- "pv.p10": "Trang web này là trang web tĩnh, không sử dụng cookie, không tải bất kỳ công cụ phân tích, quảng cáo hoặc phông chữ bên ngoài nào, và không có biểu mẫu thu thập dữ liệu của bạn. Ngôn ngữ hiển thị bạn chọn chỉ được ghi nhớ trong trình duyệt của chính bạn.",
+ "pv.p10": "Trang web này là trang tĩnh. Không dùng cookie, không tải quảng cáo hay phông chữ bên ngoài và không có biểu mẫu thu thập dữ liệu. Ngôn ngữ hiển thị bạn chọn chỉ được lưu trong trình duyệt của bạn. Để hiển thị số lượt truy cập và lượt xem video, khi bạn mở trang hoặc phát video, trình duyệt sẽ gửi một yêu cầu \"+1\" đến dịch vụ đếm bên thứ ba Abacus (abacus.jasoncameron.dev). Yêu cầu này chỉ cộng thêm vào bộ đếm, không chứa dữ liệu cá nhân, nhưng như mọi trang web, dịch vụ sẽ nhận được thông tin kết nối như địa chỉ IP của bạn.",
  "pv.p11": "Nhà cung cấp dịch vụ lưu trữ của trang web này có thể tự động ghi lại các thông tin kỹ thuật như địa chỉ IP kết nối vì mục đích bảo mật và vận hành. Các bản ghi này do nhà cung cấp dịch vụ lưu trữ xử lý theo chính sách quyền riêng tư của họ, và nhà phát triển không dùng chúng để nhận dạng bạn.",
  "pv.p12": "Trang “Nguồn dữ liệu và giấy phép” trong Ứng dụng và trang web này có chứa liên kết đến các trang web bên ngoài. Khi nhấn vào, trang web đó sẽ được mở ra; cách thức bảo vệ quyền riêng tư của các trang web đó không thuộc phạm vi của chính sách này, vui lòng tham khảo chính sách quyền riêng tư của từng trang web.",
  "pv.p13": "Tùy theo luật pháp nơi bạn sinh sống (ví dụ Luật Bảo vệ dữ liệu cá nhân của Đài Loan, GDPR của Liên minh châu Âu, CCPA của bang California, Hoa Kỳ), bạn có thể có các quyền như truy cập, chỉnh sửa, xóa dữ liệu cá nhân. Vì nhà phát triển không nắm giữ bất kỳ dữ liệu cá nhân nào của bạn, bạn có thể trực tiếp xem, thay đổi hoặc xóa toàn bộ dữ liệu trên thiết bị của chính mình.",
@@ -578,5 +578,7 @@
  "vd.player": "Trình phát video",
  "vd.close": "Đóng",
  "vd.prev": "Trước",
- "vd.next": "Tiếp"
+ "vd.next": "Tiếp",
+ "ft.views": "Tổng {n} lượt truy cập",
+ "vd.views": "{n} lượt xem"
 }

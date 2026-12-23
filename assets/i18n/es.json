@@ -413,7 +413,7 @@
  "sp.p2": "Para ver las fuentes y licencias de las palabras, los kanji y otros datos, consulta «Yo › Fuentes y licencias» en la App.",
  "sp.title": "Soporte y preguntas frecuentes | Kotoba Go",
  "sp.desc": "Instrucciones de uso, preguntas frecuentes y datos de contacto de Kotoba Go.",
- "pv.meta": "Kotoba Go · Fecha de entrada en vigor: 16 de diciembre de 2026",
+ "pv.meta": "Kotoba Go · Fecha de entrada en vigor: 23 de diciembre de 2026",
  "pv.callout": "<strong>En resumen:</strong> la App no necesita ninguna cuenta. No recopila, transmite ni vende ningún dato personal, y no tiene anuncios ni seguimiento. Tus datos de aprendizaje se quedan solo en tu propio dispositivo.",
  "pv.p1": "Kotoba Go (en adelante, «la App») es desarrollada y ofrecida por 黃金堂 (Huang Chin Tang) (en adelante, «el desarrollador»). Esta política explica cómo la App y este sitio web tratan tus datos.",
  "pv.p2": "La App no tiene registro de cuentas ni requiere iniciar sesión. El desarrollador no gestiona ningún servidor que reciba tus datos y no recopila, almacena, vende ni comparte ningún dato personal, incluidos nombres, direcciones de correo electrónico, ubicación, contactos, fotos, identificadores del dispositivo o historial de uso.",
@@ -435,7 +435,7 @@
  "pv.li11": "<strong>Añadir a Fotos</strong>: se usa para guardar los certificados en tu fototeca. La App solo puede añadir fotos y no puede leer ninguna foto de tu fototeca.",
  "pv.p8": "Cuando decides compartir un informe de resultados, un certificado, un código de invitación a un duelo o un archivo de copia de seguridad, el contenido se envía mediante el menú Compartir de iOS a la app o al contacto que elijas. Si compartes y con quién depende por completo de ti; el desarrollador nunca recibe una copia.",
  "pv.p9": "La App es adecuada para estudiantes de japonés de todas las edades. No recopila datos personales de nadie y, por tanto, tampoco de menores de 13 años. Si eres madre, padre o tutor y tienes alguna pregunta, no dudes en contactarnos.",
- "pv.p10": "Este sitio web es un sitio estático. No utiliza cookies, no carga herramientas de análisis, anuncios ni fuentes externas y no tiene formularios que recopilen tus datos. El idioma de visualización que eliges se guarda solo en tu propio navegador.",
+ "pv.p10": "Este sitio web es estático. No usa cookies, no carga anuncios ni fuentes externas y no tiene formularios que recojan tus datos. El idioma de visualización que eliges se guarda solo en tu navegador. Para mostrar el número de visitas y de reproducciones de vídeos, tu navegador envía una solicitud «+1» al servicio de conteo externo Abacus (abacus.jasoncameron.dev) cuando abres una página o reproduces un vídeo. La solicitud solo suma al contador y no lleva datos personales, pero como cualquier sitio web, el servicio recibe datos de conexión como tu dirección IP.",
  "pv.p11": "El proveedor de alojamiento de este sitio puede registrar automáticamente, por motivos de seguridad y mantenimiento, información técnica como direcciones IP. Estos registros los trata el proveedor de alojamiento conforme a su propia política de privacidad, y el desarrollador no los utiliza para identificarte.",
  "pv.p12": "La página «Fuentes y licencias» de la App y este sitio web contienen enlaces a sitios web externos. Al hacer clic se abrirá el sitio correspondiente. Las prácticas de privacidad de esos sitios no están cubiertas por esta política; consulta la política de privacidad de cada sitio.",
  "pv.p13": "Según la legislación del lugar donde te encuentres (por ejemplo, la Ley de Protección de Datos Personales de Taiwán, el RGPD de la UE o la CCPA de California), es posible que tengas derecho a acceder a tus datos personales, rectificarlos o suprimirlos. Como el desarrollador no posee ninguno de tus datos personales, puedes ver, modificar o eliminar todos tus datos directamente en tu propio dispositivo.",
@@ -578,5 +578,7 @@
  "vd.player": "Reproductor de vídeo",
  "vd.close": "Cerrar",
  "vd.prev": "Anterior",
- "vd.next": "Siguiente"
+ "vd.next": "Siguiente",
+ "ft.views": "{n} visitas en total",
+ "vd.views": "{n} reproducciones"
 }
