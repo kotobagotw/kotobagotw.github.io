@@ -56,6 +56,67 @@
     return '<svg viewBox="0 -4 100 144" preserveAspectRatio="xMidYMax meet">' + (opt.empty ? "" : g) + seat + "</svg>";
   }
 
+  // 主角情侶：觀眾席前方正中間。女生把頭靠在男生肩上，中間一桶爆米花，兩人小指之間一條發光的紅線
+  function featuredCouple() {
+    var rim = 'fill="none" stroke="url(#thRim)" stroke-linecap="round"';
+    return '<svg viewBox="0 0 400 260" class="hero-couple" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="hcHood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2a3c"/><stop offset=".55" stop-color="#14121d"/></linearGradient>' +
+        '<linearGradient id="hcSweater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8076"/><stop offset=".65" stop-color="#3a312b"/></linearGradient>' +
+        '<linearGradient id="hcPopShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(0,0,0,.45)"/><stop offset=".45" stop-color="rgba(0,0,0,.1)"/><stop offset="1" stop-color="rgba(0,0,0,.55)"/></linearGradient>' +
+        '<linearGradient id="hcHairB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3e29"/><stop offset=".7" stop-color="#2c180f"/></linearGradient>' +
+        '<radialGradient id="hcHairM" cx=".5" cy=".25" r=".8"><stop offset="0" stop-color="#2c2840"/><stop offset=".8" stop-color="#0e0c16"/></radialGradient>' +
+        '<linearGradient id="hcSeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1420"/><stop offset=".45" stop-color="#2a070e"/><stop offset="1" stop-color="#120306"/></linearGradient>' +
+        '<pattern id="hcStripe" width="10" height="20" patternUnits="userSpaceOnUse"><rect width="5" height="20" fill="#c22f3b"/><rect x="5" width="5" height="20" fill="#eee2cf"/></pattern>' +
+        '<filter id="hcGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.4"/></filter>' +
+      '</defs>' +
+      // —— 男生 ——
+      '<path d="M56 260 L60 188 C66 158 100 140 150 137 C200 139 230 156 240 182 L246 260 Z" fill="url(#hcHood)"/>' +
+      '<path d="M112 146 C122 130 178 130 188 146 C176 156 124 156 112 146 Z" fill="#1c1a29"/>' +
+      '<rect x="137" y="98" width="26" height="44" rx="10" fill="#16131f"/>' +
+      '<path d="M114 84 C106 60 114 34 134 26 C140 14 160 10 172 18 C188 18 200 34 196 54 L204 52 L196 66 C198 80 192 92 186 100 L180 92 L176 106 L168 94 L160 110 L152 96 L144 110 L138 94 L130 106 L126 92 L118 100 Z" fill="url(#hcHairM)"/>' +
+      '<ellipse cx="190" cy="84" rx="5" ry="10" fill="#1f1b2a"/>' +
+      '<path d="M118 52 C128 28 160 18 188 34" ' + rim + ' stroke-width="2.4"/>' +
+      '<path d="M196 150 C214 156 230 168 238 182" ' + rim + ' stroke-width="1.8"/>' +
+      // —— 女生（身體在右邊座位，米白毛衣）——
+      '<path d="M226 260 L228 206 C234 182 258 168 292 168 C326 168 346 182 352 206 L356 260 Z" fill="url(#hcSweater)"/>' +
+      '<path d="M244 184 C260 172 320 170 338 186" ' + rim + ' stroke-width="1.6"/>' +
+      // 脖子往男生那邊斜
+      '<path d="M286 174 L246 140" stroke="#2a1b15" stroke-width="18" stroke-linecap="round"/>' +
+      // 頭靠在男生肩上：後腦勺被頭髮蓋住
+      '<g transform="rotate(-32 230 122)">' +
+        '<ellipse cx="230" cy="120" rx="26" ry="31" fill="url(#hcHairB)"/>' +
+        '<path d="M206 110 C207 92 218 88 230 88 C243 88 254 93 254 110" ' + rim + ' stroke-width="2.2"/>' +
+        '<path d="M214 104 C218 116 216 132 220 146 M238 96 C244 112 242 130 246 148" stroke="rgba(255,200,160,.10)" stroke-width="1.4" fill="none"/>' +
+      '</g>' +
+      // 低馬尾綁著米色緞帶，長捲髮順著重力垂在背上
+      '<path d="M244 140 C256 156 262 176 258 196 C254 214 264 232 262 260 L318 260 C312 238 318 220 308 202 C298 184 280 168 266 144 C258 138 250 136 244 140 Z" fill="url(#hcHairB)"/>' +
+      '<path d="M266 150 C280 170 296 186 306 206 M256 170 C262 190 258 212 268 236" stroke="rgba(255,200,160,.12)" stroke-width="1.3" fill="none"/>' +
+      '<path d="M266 146 C278 168 294 184 306 204" ' + rim + ' stroke-width="1.2" opacity=".55"/>' +
+      '<g class="hc-ribbon" transform="translate(254 148) rotate(-20)">' +
+        '<path d="M0 0 C-10 -10 -16 -2 -12 4 C-8 8 -3 4 0 0 Z M0 0 C10 -10 16 -2 12 4 C8 8 3 4 0 0 Z" fill="#eadbbd"/>' +
+        '<path d="M-2 2 L-7 16 L-3 15 L0 4 Z M2 2 L6 17 L9 14 L1 3 Z" fill="#dccaa6"/>' +
+        '<circle r="3" fill="#f6ebd2"/>' +
+      '</g>' +
+      // —— 椅背 ——
+      '<path d="M36 260 L36 220 C36 212 44 208 54 208 L226 208 C234 208 238 212 238 220 L238 260 Z" fill="url(#hcSeat)"/>' +
+      '<path d="M252 260 L252 220 C252 212 256 208 264 208 L372 208 C382 208 390 212 390 220 L390 260 Z" fill="url(#hcSeat)"/>' +
+      '<path d="M42 210 C46 209 50 209 54 209 L226 209 M264 209 L372 209 C376 209 380 209 384 210" stroke="rgba(255,255,255,.1)" stroke-width="2" fill="none"/>' +
+      // 中間的扶手和杯架，爆米花放在上面
+      '<rect x="236" y="214" width="18" height="46" rx="4" fill="#0e0507"/>' +
+      '<g class="hc-pop">' +
+        '<path d="M228 176 L262 176 L257 218 L233 218 Z" fill="url(#hcStripe)"/>' +
+        '<path d="M228 176 L262 176 L257 218 L233 218 Z" fill="url(#hcPopShade)"/>' +
+        '<circle cx="232" cy="173" r="5.6" fill="#e8cd8c"/><circle cx="240" cy="168" r="6.2" fill="#f3dda3"/><circle cx="249" cy="169" r="6" fill="#e2c27c"/><circle cx="257" cy="173" r="5.4" fill="#eed497"/><circle cx="245" cy="175" r="5.2" fill="#dab570"/><circle cx="236" cy="177" r="4" fill="#efd8a0"/><circle cx="254" cy="177" r="4" fill="#e6c886"/>' +
+      '</g>' +
+      // 兩人的手搭在扶手邊，小指之間繫著一條發光的紅線
+      '<ellipse cx="216" cy="212" rx="11" ry="6" fill="#1a1622"/>' +
+      '<ellipse cx="276" cy="212" rx="10" ry="5.5" fill="#3a302a"/>' +
+      '<path class="hc-thread" d="M224 213 C232 226 240 200 246 214 C252 228 262 204 268 213" stroke="#ff2f55" stroke-width="4" fill="none" filter="url(#hcGlow)"/>' +
+      '<path class="hc-thread" d="M224 213 C232 226 240 200 246 214 C252 228 262 204 268 213" stroke="#ffc2cd" stroke-width="1.2" fill="none"/>' +
+      '</svg>';
+  }
+
   function defs() {
     if (document.getElementById("thDefs")) return;
     var d = document.createElement("div");
@@ -114,6 +175,33 @@
         }
       }
       aud.appendChild(row);
+    });
+    // 主角情侶在最前面
+    var hero = document.createElement("div");
+    hero.className = "hero";
+    hero.innerHTML = featuredCouple();
+    aud.appendChild(hero);
+    // 光束裡飄的灰塵
+    var dust = document.createElement("div");
+    dust.className = "dust";
+    for (var d = 0; d < 26; d++) {
+      var p = document.createElement("i");
+      p.style.left = rnd(10, 90) + "%";
+      p.style.bottom = rnd(0, 60) + "%";
+      p.style.setProperty("--t", rnd(7, 14).toFixed(1) + "s");
+      p.style.setProperty("--dl", (-rnd(0, 14)).toFixed(1) + "s");
+      p.style.setProperty("--dx", rnd(-30, 30).toFixed(0) + "px");
+      p.style.transform = "scale(" + rnd(.5, 1.4).toFixed(2) + ")";
+      dust.appendChild(p);
+    }
+    aud.appendChild(dust);
+    // 兩側走道的階梯燈
+    [3, 6, 94, 97].forEach(function (x, i) {
+      var a = document.createElement("span");
+      a.className = "aisle";
+      a.style.left = x + "%";
+      a.style.bottom = (i % 2 ? 4 : 16) + "%";
+      aud.appendChild(a);
     });
   }
   // 布幕的布褶：k=0 在最外側。收好後整束布幕要完全落在螢幕外框的外面，不蓋到影片。
