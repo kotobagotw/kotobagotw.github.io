@@ -340,3 +340,16 @@ section .sub { font-size: 18px; max-width: 40em; }
 .partner-list b { font-size: 15px; color: #1b2340; }
 .partner-note { margin: 16px auto 0; max-width: 36em; font-size: 14px; color: #6b7393; }
 @media (max-width: 640px) { .partner-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 下載區：上架動畫 + QR code */
+.dl-row { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 0 auto 26px; }
+.dl-launch { width: 170px; aspect-ratio: 9 / 16; border-radius: 22px; background: #120606; object-fit: cover; box-shadow: 0 14px 30px rgba(120, 16, 16, .28); }
+.dl-qr { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 190px; padding: 14px 14px 12px; border-radius: 20px; background: #fff; box-shadow: 0 10px 26px rgba(27, 35, 64, .14); color: #4b5578; font-size: 13px; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.dl-qr img { width: 162px; height: 162px; image-rendering: pixelated; }
+@media (max-width: 640px) { .dl-qr { display: none; } .dl-launch { width: 150px; } }
+@media (prefers-reduced-motion: reduce) { .dl-launch { animation: none; } }
+.dl-media { position: relative; }
+.dl-sound { position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; }
+.dl-sound:hover, .dl-sound:focus-visible { background: rgba(255, 255, 255, .32); }
+.dl-sound .i-on, .dl-sound[aria-pressed="true"] .i-off { display: none; }
+.dl-sound[aria-pressed="true"] .i-on { display: block; }

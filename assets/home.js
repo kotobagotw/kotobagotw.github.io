@@ -249,4 +249,17 @@
   // 9. 跑馬燈：複製一份接成無限循環
   var track = document.getElementById("marquee-track");
   if (track) track.innerHTML += track.innerHTML;
+
+  // 10. 下載區上架動畫：預設靜音循環，按喇叭從頭播放並開聲音
+  var lv = document.getElementById("dl-launch"), lb = document.getElementById("dl-sound");
+  if (lv && lb) {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { lv.removeAttribute("autoplay"); lv.pause(); }
+    lb.addEventListener("click", function () {
+      var on = lv.muted;
+      lv.muted = !on;
+      lb.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) { lv.currentTime = 0; }
+      var pr = lv.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+  }
 })();
