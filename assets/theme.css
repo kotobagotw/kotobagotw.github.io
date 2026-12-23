@@ -5,20 +5,6 @@ body.th{background:#07050c}
   transition:background 1.2s}
 .cin.dark{background:radial-gradient(80% 60% at 50% 18%,#1a0a12 0,#07040a 55%,#030205 100%)}
 
-/* 招牌 */
-.marquee{position:relative;z-index:3;max-width:640px;margin:22px 12px 0;padding:10px 20px 12px;text-align:center;
-  border-radius:16px;background:linear-gradient(#2a0d18,#170710);border:2px solid #c8922f;
-  box-shadow:0 0 0 4px #2a0d18,0 0 30px rgba(245,196,81,.35),inset 0 0 20px rgba(0,0,0,.6);transition:opacity 1s}
-.cin.dark .marquee{opacity:.35}
-.marquee .now{font-size:12px;letter-spacing:.3em;color:#ff8fa3;font-weight:800;text-shadow:0 0 8px #ff3b6b}
-.marquee h1{margin-top:2px;font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:.06em;
-  background:linear-gradient(100deg,#fff6d6,#f5c451 40%,#fff 50%,#f5c451 60%,#c8922f);background-size:250% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:lk-shine 5s linear infinite}
-.bulbs{height:10px;margin:4px 0;
-  background:radial-gradient(circle,#ffe9a8 0 2.6px,rgba(255,200,80,.25) 3.5px,transparent 5px) 0 50%/18px 10px repeat-x;
-  animation:th-bulb 1s steps(2) infinite}
-@keyframes th-bulb{50%{background-position:9px 50%}}
-
 /* 放映廳 */
 .hall{position:relative;max-width:1180px;margin:0 auto;padding:26px 16px 0;perspective:1200px}
 .beam{position:absolute;left:50%;bottom:-40px;width:140%;height:120%;transform:translateX(-50%);z-index:2;pointer-events:none;
@@ -95,7 +81,6 @@ body.th{background:#07050c}
 .cin .lk-fnav{position:relative;z-index:5}
 .cin .lk-foot{position:relative;z-index:5;padding-bottom:28px}
 
-@media (min-width:664px){.marquee{margin:22px auto 0}}
 @media (max-width:600px){
   .hall{padding-top:18px}
   .screen-frame{transform:none}
@@ -137,3 +122,5 @@ body.th{background:#07050c}
   background:radial-gradient(circle,rgba(255,60,90,.55),rgba(255,60,90,0) 65%);mix-blend-mode:screen;animation:th-thread 2.6s ease-in-out infinite}
 @keyframes th-thread{50%{opacity:.35;transform:translate(-50%,-50%) scale(.85)}}
 @media (prefers-reduced-motion:reduce){.aud-glow{animation:none}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
