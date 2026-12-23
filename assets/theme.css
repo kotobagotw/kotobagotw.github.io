@@ -64,7 +64,9 @@ body.th{background:#07050c}
 /* 觀眾 */
 .audience{position:relative;z-index:4;height:clamp(150px,26vw,300px);margin:-6px -16px 0;pointer-events:none}
 .row{position:absolute;left:0;right:0;display:flex;justify-content:center}
-.seat{position:relative;flex:0 0 auto;transform-origin:50% 100%}
+.seat{position:relative;flex:0 0 auto;transform-origin:50% 100%;margin:0 -1px}
+.row.r0{filter:blur(.4px);opacity:.9}
+.seat svg{overflow:visible}
 .seat svg{display:block;width:100%;height:auto}
 .seat.sway{animation:th-sway var(--d,5s) ease-in-out var(--dl,0s) infinite}
 @keyframes th-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(var(--a,1.5deg))}60%{transform:rotate(calc(var(--a,1.5deg) * -1))}}

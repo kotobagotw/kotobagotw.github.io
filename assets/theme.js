@@ -10,43 +10,82 @@
 
   // —— 觀眾：三排從後面看過去的剪影（後排小、前排大） ——
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  function person(kind, shade) {
-    // kind: 0 短髮 1 長髮 2 馬尾 3 帽子 4 情侶靠頭 5 小孩
-    var c = shade, rim = "rgba(170,200,255,.55)";
-    var head = '<ellipse cx="50" cy="38" rx="17" ry="20" fill="' + c + '"/>';
-    var body = '<path d="M8 120 C10 84 26 70 50 70 C74 70 90 84 92 120 Z" fill="' + c + '"/>';
-    var extra = "";
-    if (kind === 1) extra = '<path d="M31 34 C30 60 28 78 34 86 L66 86 C72 78 70 60 69 34 Z" fill="' + c + '"/>';
-    if (kind === 2) extra = '<ellipse cx="50" cy="22" rx="8" ry="7" fill="' + c + '"/><path d="M47 24 C40 40 44 56 50 64 C56 56 60 40 53 24Z" fill="' + c + '"/>';
-    if (kind === 3) extra = '<path d="M28 30 C30 14 70 14 72 30 Z" fill="' + c + '"/><rect x="24" y="28" width="52" height="5" rx="2.5" fill="' + c + '"/>';
-    var rimEl = '<path class="rim" d="M35 24 C42 16 58 16 65 24" stroke="' + rim + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-    return '<svg viewBox="0 0 100 120">' + body + extra + head + rimEl + "</svg>";
+  // 從後面看的觀眾：頭（含耳朵）、脖子、斜肩，加上不同髮型；前面擋著戲院椅背。
+  // 螢幕的光沿著頭頂輪廓打出一圈亮邊。
+  var HEAD = "M50 10 C63 10 71 19 71 33 C71 42 69 49 66 54 C64 58 61 61 59 63 L59 69 " +
+             "C69 71 83 75 90 83 L94 140 L6 140 L10 83 C17 75 31 71 41 69 L41 63 " +
+             "C39 61 36 58 34 54 C31 49 29 42 29 33 C29 19 37 10 50 10 Z";
+  var EARS = '<ellipse cx="28.5" cy="38" rx="3.2" ry="6"/><ellipse cx="71.5" cy="38" rx="3.2" ry="6"/>';
+  var RIM_HEAD = "M30 36 C29 20 38 11 50 11 C62 11 71 20 70 36";
+  var HAIR = {
+    short: { d: "", rim: RIM_HEAD },
+    long:  { d: '<path d="M29 30 C27 50 29 66 24 82 C34 86 66 86 76 82 C71 66 73 50 71 30 C70 16 62 8 50 8 C38 8 30 16 29 30 Z"/>', rim: "M29 34 C28 18 38 8 50 8 C62 8 72 18 71 34", ears: false },
+    bob:   { d: '<path d="M27 32 C26 48 28 58 30 62 L70 62 C72 58 74 48 73 32 C72 17 63 8 50 8 C37 8 28 17 27 32 Z"/>', rim: "M28 34 C27 18 38 8 50 8 C62 8 73 18 72 34", ears: false },
+    bun:   { d: '<circle cx="50" cy="7" r="9"/>', rim: "M41 6 C42 -1 58 -1 59 6 M30 36 C29 20 38 12 50 12 C62 12 71 20 70 36" },
+    tail:  { d: '<path d="M47 20 C41 34 43 54 49 66 C55 54 58 34 53 20 Z"/><ellipse cx="50" cy="20" rx="6" ry="4"/>', rim: RIM_HEAD },
+    curly: { d: '<path d="M27 40 C22 34 24 26 28 22 C27 14 34 8 40 8 C44 3 56 3 60 8 C66 8 73 14 72 22 C76 26 78 34 73 40 C72 46 68 50 66 52 L34 52 C32 50 28 46 27 40 Z"/>', rim: "M26 32 C24 22 30 12 40 9 C45 4 55 4 60 9 C70 12 76 22 74 32", ears: false },
+    cap:   { d: '<path d="M28 31 C28 14 38 7 50 7 C62 7 72 14 72 31 Z"/>', rim: "M28 31 C28 14 38 7 50 7 C62 7 72 14 72 31" }
+  };
+  var STYLES = ["short", "short", "short", "long", "long", "bob", "bun", "tail", "curly", "cap"];
+
+  function person(row, opt) {
+    var h = HAIR[opt.style];
+    var tilt = opt.tilt || 0, dy = opt.kid ? 26 : rnd(-3, 4), sc = opt.kid ? 0.78 : rnd(0.94, 1.06);
+    var g = '<g fill="url(#thBody' + row + ')" transform="translate(50 ' + (70 + dy) + ') rotate(' + tilt + ') scale(' + sc + ') translate(-50 -70)">' +
+      '<path d="' + HEAD + '"/>' + (h.ears === false ? "" : EARS) + h.d +
+      '<path class="rim" d="' + h.rim + '" fill="none" stroke="url(#thRim)" stroke-width="2.2" stroke-linecap="round"/>' +
+      "</g>";
+    // 戲院椅背（在人前面）
+    var seat = '<path d="M4 140 L4 100 C4 92 10 88 18 88 L82 88 C90 88 96 92 96 100 L96 140 Z" fill="url(#thSeat' + row + ')"/>' +
+      '<path d="M8 91 C10 89 14 89 18 89 L82 89 C86 89 90 89 92 91" stroke="rgba(255,255,255,.07)" stroke-width="1.4" fill="none"/>';
+    return '<svg viewBox="0 -4 100 144" preserveAspectRatio="xMidYMax meet">' + (opt.empty ? "" : g) + seat + "</svg>";
   }
+
+  function defs() {
+    if (document.getElementById("thDefs")) return;
+    var d = document.createElement("div");
+    d.innerHTML = '<svg id="thDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+      '<linearGradient id="thRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fc4ff" stop-opacity=".15"/><stop offset=".5" stop-color="#d8e8ff" stop-opacity=".85"/><stop offset="1" stop-color="#9fc4ff" stop-opacity=".15"/></linearGradient>' +
+      [["#2a1c24", "#140c11"], ["#1c1218", "#0b070a"], ["#100a0e", "#040203"]].map(function (c, i) {
+        return '<linearGradient id="thBody' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".6" stop-color="' + c[1] + '"/></linearGradient>';
+      }).join("") +
+      [["#3a1520", "#1a080d"], ["#2a0e16", "#120508"], ["#1a070c", "#070204"]].map(function (c, i) {
+        return '<linearGradient id="thSeat' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".5" stop-color="' + c[1] + '"/></linearGradient>';
+      }).join("") +
+      "</defs></svg>";
+    document.body.appendChild(d.firstChild);
+  }
+
   function build() {
+    defs();
     aud.innerHTML = "";
     var W = aud.clientWidth || innerWidth;
     var rows = [
-      { y: 0, w: W / 15, shade: "#1a1016", n: Math.ceil(W / (W / 15)) + 2 },
-      { y: 22, w: W / 10.5, shade: "#110a0f", n: Math.ceil(W / (W / 10.5)) + 2 },
-      { y: 48, w: W / 7, shade: "#070407", n: Math.ceil(W / (W / 7)) + 2 }
+      { y: 0, per: W < 600 ? 7 : 14 },
+      { y: 20, per: W < 600 ? 5 : 10 },
+      { y: 44, per: W < 600 ? 3.6 : 6.8 }
     ];
     rows.forEach(function (r, ri) {
       var row = document.createElement("div");
-      row.className = "row";
+      row.className = "row r" + ri;
       row.style.top = r.y + "%";
-      row.style.marginLeft = (ri % 2 ? -r.w / 2 : 0) + "px";
-      for (var i = 0; i < r.n; i++) {
+      var w = W / r.per, n = Math.ceil(r.per) + 2;
+      row.style.marginLeft = (ri % 2 ? -w / 2 : 0) + "px";
+      var prevLean = 0;
+      for (var i = 0; i < n; i++) {
         var s = document.createElement("div");
-        var empty = Math.random() < 0.06;
-        s.className = "seat" + (empty ? "" : (Math.random() < 0.55 ? " sway" : "") + (Math.random() < 0.35 ? " bob" : ""));
-        var w = r.w * rnd(0.88, 1.12);
+        var empty = Math.random() < 0.07;
+        var kid = !empty && Math.random() < 0.08;
+        // 偶爾一對靠在一起（右邊的人往左靠）
+        var tilt = prevLean ? -rnd(6, 10) : rnd(-4, 4);
+        prevLean = !empty && !kid && Math.random() < 0.1 ? 1 : 0;
+        if (prevLean) tilt = rnd(6, 10);
+        s.className = "seat" + (empty ? "" : (Math.random() < 0.5 ? " sway" : "") + (Math.random() < 0.3 ? " bob" : ""));
         s.style.width = w + "px";
-        s.style.marginTop = rnd(-4, 6) + "px";
-        s.style.setProperty("--d", rnd(4, 8).toFixed(1) + "s");
+        s.style.setProperty("--d", rnd(5, 9).toFixed(1) + "s");
         s.style.setProperty("--dl", (-rnd(0, 6)).toFixed(1) + "s");
-        s.style.setProperty("--a", rnd(0.8, 2.4).toFixed(1) + "deg");
-        if (!empty) s.innerHTML = person((Math.random() * 4) | 0, r.shade);
-        else s.style.visibility = "hidden";
+        s.style.setProperty("--a", rnd(0.6, 1.6).toFixed(1) + "deg");
+        s.innerHTML = person(ri, { empty: empty, kid: kid, tilt: tilt.toFixed(1), style: STYLES[(Math.random() * STYLES.length) | 0] });
         row.appendChild(s);
       }
       aud.appendChild(row);
