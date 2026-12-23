@@ -10,32 +10,40 @@
 
   // —— 觀眾：三排從後面看過去的剪影（後排小、前排大） ——
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  // 從後面看的觀眾：頭（含耳朵）、脖子、斜肩，加上不同髮型；前面擋著戲院椅背。
-  // 螢幕的光沿著頭頂輪廓打出一圈亮邊。
-  var HEAD = "M50 10 C63 10 71 19 71 33 C71 42 69 49 66 54 C64 58 61 61 59 63 L59 69 " +
-             "C69 71 83 75 90 83 L94 140 L6 140 L10 83 C17 75 31 71 41 69 L41 63 " +
-             "C39 61 36 58 34 54 C31 49 29 42 29 33 C29 19 37 10 50 10 Z";
-  var EARS = '<ellipse cx="28.5" cy="38" rx="3.2" ry="6"/><ellipse cx="71.5" cy="38" rx="3.2" ry="6"/>';
-  var RIM_HEAD = "M30 36 C29 20 38 11 50 11 C62 11 71 20 70 36";
+  // 從後面看的觀眾，一男一女坐成一對。男生肩膀寬、短髮或棒球帽；女生肩膀窄、長髮／鮑伯頭／包包頭／馬尾。
+  // 前面擋著戲院椅背；螢幕的光只在頭頂留下一道細細的亮邊。
+  function bodyPath(m) {
+    var sw = m ? 44 : 35, hx = m ? 21 : 18.5, neck = m ? 9 : 6.5, ny = m ? 69 : 70;
+    var L = 50 - hx, R = 50 + hx;
+    return "M50 10 C" + (50 + hx * .62) + " 10 " + R + " 19 " + R + " 33 C" + R + " 42 " + (R - 2) + " 49 " + (R - 5) + " 54 " +
+      "C" + (R - 7) + " 58 " + (50 + neck + 2) + " 61 " + (50 + neck) + " 63 L" + (50 + neck) + " " + ny + " " +
+      "C" + (50 + neck + 10) + " " + (ny + 2) + " " + (50 + sw - 6) + " " + (ny + 5) + " " + (50 + sw) + " " + (ny + 14) + " L" + (50 + sw + 3) + " 140 " +
+      "L" + (50 - sw - 3) + " 140 L" + (50 - sw) + " " + (ny + 14) + " C" + (50 - sw + 6) + " " + (ny + 5) + " " + (50 - neck - 10) + " " + (ny + 2) + " " + (50 - neck) + " " + ny + " " +
+      "L" + (50 - neck) + " 63 C" + (50 - neck - 2) + " 61 " + (L + 7) + " 58 " + (L + 5) + " 54 C" + (L + 2) + " 49 " + L + " 42 " + L + " 33 C" + L + " 19 " + (50 - hx * .62) + " 10 50 10 Z";
+  }
+  var EARS = '<ellipse cx="29" cy="39" rx="2.4" ry="5"/><ellipse cx="71" cy="39" rx="2.4" ry="5"/>';
   var HAIR = {
-    short: { d: "", rim: RIM_HEAD },
-    long:  { d: '<path d="M29 30 C27 50 29 66 24 82 C34 86 66 86 76 82 C71 66 73 50 71 30 C70 16 62 8 50 8 C38 8 30 16 29 30 Z"/>', rim: "M29 34 C28 18 38 8 50 8 C62 8 72 18 71 34", ears: false },
-    bob:   { d: '<path d="M27 32 C26 48 28 58 30 62 L70 62 C72 58 74 48 73 32 C72 17 63 8 50 8 C37 8 28 17 27 32 Z"/>', rim: "M28 34 C27 18 38 8 50 8 C62 8 73 18 72 34", ears: false },
-    bun:   { d: '<circle cx="50" cy="7" r="9"/>', rim: "M41 6 C42 -1 58 -1 59 6 M30 36 C29 20 38 12 50 12 C62 12 71 20 70 36" },
-    tail:  { d: '<path d="M47 20 C41 34 43 54 49 66 C55 54 58 34 53 20 Z"/><ellipse cx="50" cy="20" rx="6" ry="4"/>', rim: RIM_HEAD },
-    curly: { d: '<path d="M27 40 C22 34 24 26 28 22 C27 14 34 8 40 8 C44 3 56 3 60 8 C66 8 73 14 72 22 C76 26 78 34 73 40 C72 46 68 50 66 52 L34 52 C32 50 28 46 27 40 Z"/>', rim: "M26 32 C24 22 30 12 40 9 C45 4 55 4 60 9 C70 12 76 22 74 32", ears: false },
-    cap:   { d: '<path d="M28 31 C28 14 38 7 50 7 C62 7 72 14 72 31 Z"/>', rim: "M28 31 C28 14 38 7 50 7 C62 7 72 14 72 31" }
+    // 男生
+    short: { m: 1, d: "", ears: true, rim: "M33 24 C38 14 62 14 67 24" },
+    crew:  { m: 1, d: '<path d="M29 30 C29 14 40 7 50 7 C60 7 71 14 71 30 C66 22 58 19 50 19 C42 19 34 22 29 30 Z"/>', ears: true, rim: "M32 22 C38 11 62 11 68 22" },
+    cap:   { m: 1, d: '<path d="M27 32 C27 14 38 6 50 6 C62 6 73 14 73 32 Z"/><path d="M45 32 L55 32 L54 36 L46 36 Z"/>', ears: true, rim: "M30 22 C36 9 64 9 70 22" },
+    // 女生
+    long:  { m: 0, d: '<path d="M30 30 C28 52 30 72 22 94 C34 100 66 100 78 94 C70 72 72 52 70 30 C69 16 61 8 50 8 C39 8 31 16 30 30 Z"/>', rim: "M33 20 C38 10 62 10 67 20" },
+    wave:  { m: 0, d: '<path d="M29 30 C25 50 31 62 25 76 C22 86 28 96 36 96 C44 100 56 100 64 96 C72 96 78 86 75 76 C69 62 75 50 71 30 C70 16 61 7 50 7 C39 7 30 16 29 30 Z"/>', rim: "M32 20 C38 9 62 9 68 20" },
+    bob:   { m: 0, d: '<path d="M28 32 C27 48 29 58 31 64 C40 67 60 67 69 64 C71 58 73 48 72 32 C71 17 62 8 50 8 C38 8 29 17 28 32 Z"/>', rim: "M32 20 C38 10 62 10 68 20" },
+    bun:   { m: 0, d: '<circle cx="50" cy="8" r="9"/>', rim: "M43 3 C46 -1 54 -1 57 3" },
+    tail:  { m: 0, d: '<path d="M46 24 C39 40 42 62 50 76 C58 62 61 40 54 24 Z"/><ellipse cx="50" cy="23" rx="6" ry="4"/>', rim: "M34 22 C39 13 61 13 66 22" }
   };
-  var STYLES = ["short", "short", "short", "long", "long", "bob", "bun", "tail", "curly", "cap"];
+  var MEN = ["short", "short", "crew", "crew", "cap"], WOMEN = ["long", "long", "wave", "bob", "bun", "tail"];
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
 
   function person(row, opt) {
-    var h = HAIR[opt.style];
-    var tilt = opt.tilt || 0, dy = opt.kid ? 26 : rnd(-3, 4), sc = opt.kid ? 0.78 : rnd(0.94, 1.06);
-    var g = '<g fill="url(#thBody' + row + ')" transform="translate(50 ' + (70 + dy) + ') rotate(' + tilt + ') scale(' + sc + ') translate(-50 -70)">' +
-      '<path d="' + HEAD + '"/>' + (h.ears === false ? "" : EARS) + h.d +
-      '<path class="rim" d="' + h.rim + '" fill="none" stroke="url(#thRim)" stroke-width="2.2" stroke-linecap="round"/>' +
+    var h = HAIR[opt.style], m = h.m;
+    var dy = opt.kid ? 26 : rnd(-2, 3) + (m ? -2 : 2), sc = opt.kid ? 0.76 : (m ? rnd(1.0, 1.07) : rnd(0.92, 0.98));
+    var g = '<g fill="url(#thBody' + row + ')" transform="translate(50 ' + (70 + dy) + ') rotate(' + opt.tilt + ') scale(' + sc + ') translate(-50 -70)">' +
+      '<path d="' + bodyPath(m) + '"/>' + (h.ears ? EARS : "") + h.d +
+      '<path class="rim" d="' + h.rim + '" fill="none" stroke="url(#thRim)" stroke-width="1.6" stroke-linecap="round"/>' +
       "</g>";
-    // 戲院椅背（在人前面）
     var seat = '<path d="M4 140 L4 100 C4 92 10 88 18 88 L82 88 C90 88 96 92 96 100 L96 140 Z" fill="url(#thSeat' + row + ')"/>' +
       '<path d="M8 91 C10 89 14 89 18 89 L82 89 C86 89 90 89 92 91" stroke="rgba(255,255,255,.07)" stroke-width="1.4" fill="none"/>';
     return '<svg viewBox="0 -4 100 144" preserveAspectRatio="xMidYMax meet">' + (opt.empty ? "" : g) + seat + "</svg>";
@@ -45,8 +53,8 @@
     if (document.getElementById("thDefs")) return;
     var d = document.createElement("div");
     d.innerHTML = '<svg id="thDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
-      '<linearGradient id="thRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fc4ff" stop-opacity=".15"/><stop offset=".5" stop-color="#d8e8ff" stop-opacity=".85"/><stop offset="1" stop-color="#9fc4ff" stop-opacity=".15"/></linearGradient>' +
-      [["#2a1c24", "#140c11"], ["#1c1218", "#0b070a"], ["#100a0e", "#040203"]].map(function (c, i) {
+      '<linearGradient id="thRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fc4ff" stop-opacity="0"/><stop offset=".5" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset="1" stop-color="#9fc4ff" stop-opacity="0"/></linearGradient>' +
+      [["#3a2a34", "#1a1016"], ["#2e2029", "#120a0f"], ["#251a21", "#0a0609"]].map(function (c, i) {
         return '<linearGradient id="thBody' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".6" stop-color="' + c[1] + '"/></linearGradient>';
       }).join("") +
       [["#3a1520", "#1a080d"], ["#2a0e16", "#120508"], ["#1a070c", "#070204"]].map(function (c, i) {
@@ -71,22 +79,26 @@
       row.style.top = r.y + "%";
       var w = W / r.per, n = Math.ceil(r.per) + 2;
       row.style.marginLeft = (ri % 2 ? -w / 2 : 0) + "px";
-      var prevLean = 0;
-      for (var i = 0; i < n; i++) {
-        var s = document.createElement("div");
-        var empty = Math.random() < 0.07;
-        var kid = !empty && Math.random() < 0.08;
-        // 偶爾一對靠在一起（右邊的人往左靠）
-        var tilt = prevLean ? -rnd(6, 10) : rnd(-4, 4);
-        prevLean = !empty && !kid && Math.random() < 0.1 ? 1 : 0;
-        if (prevLean) tilt = rnd(6, 10);
-        s.className = "seat" + (empty ? "" : (Math.random() < 0.5 ? " sway" : "") + (Math.random() < 0.3 ? " bob" : ""));
-        s.style.width = w + "px";
-        s.style.setProperty("--d", rnd(5, 9).toFixed(1) + "s");
-        s.style.setProperty("--dl", (-rnd(0, 6)).toFixed(1) + "s");
-        s.style.setProperty("--a", rnd(0.6, 1.6).toFixed(1) + "deg");
-        s.innerHTML = person(ri, { empty: empty, kid: kid, tilt: tilt.toFixed(1), style: STYLES[(Math.random() * STYLES.length) | 0] });
-        row.appendChild(s);
+      // 一對一對地排：每對一男一女（順序隨機），對與對之間留一點空隙
+      for (var i = 0; i < n; i += 2) {
+        var emptyPair = Math.random() < 0.06;
+        var manLeft = Math.random() < 0.5;
+        var lean = !emptyPair && Math.random() < 0.4;   // 兩個人頭靠在一起
+        var kidPair = !emptyPair && !lean && Math.random() < 0.08;
+        for (var j = 0; j < 2; j++) {
+          var s = document.createElement("div");
+          var isMan = (j === 0) === manLeft;
+          var kid = kidPair && j === 1;
+          var tilt = lean ? (j === 0 ? rnd(7, 11) : -rnd(7, 11)) : rnd(-3, 3);
+          s.className = "seat" + (emptyPair ? "" : (Math.random() < 0.5 ? " sway" : "") + (Math.random() < 0.3 ? " bob" : ""));
+          s.style.width = w + "px";
+          if (j === 1) s.style.marginRight = (w * 0.12) + "px";
+          s.style.setProperty("--d", rnd(5, 9).toFixed(1) + "s");
+          s.style.setProperty("--dl", (-rnd(0, 6)).toFixed(1) + "s");
+          s.style.setProperty("--a", (lean ? rnd(0.3, 0.7) : rnd(0.6, 1.6)).toFixed(1) + "deg");
+          s.innerHTML = person(ri, { empty: emptyPair, kid: kid, tilt: tilt.toFixed(1), style: kid ? pick(MEN.concat(WOMEN)) : pick(isMan ? MEN : WOMEN) });
+          row.appendChild(s);
+        }
       }
       aud.appendChild(row);
     });
