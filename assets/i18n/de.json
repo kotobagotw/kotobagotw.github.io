@@ -413,7 +413,7 @@
  "sp.p2": "Quellen und Lizenzen für Wörter, Kanji und weitere Daten findest du in der App unter „Ich › Quellen &amp; Lizenzen“.",
  "sp.title": "Support & FAQ | Kotoba Go",
  "sp.desc": "Anleitung, häufige Fragen und Kontaktmöglichkeiten für Kotoba Go.",
- "pv.meta": "Kotoba Go · Gültig ab: 23. Dezember 2026",
+ "pv.meta": "Kotoba Go · Gültig ab: 16. Dezember 2026",
  "pv.callout": "<strong>Kurz gesagt:</strong> Die App benötigt kein Konto. Sie erhebt, übermittelt oder verkauft keinerlei personenbezogene Daten und enthält weder Werbung noch Tracking. Ihre Lerndaten bleiben ausschließlich auf Ihrem eigenen Gerät.",
  "pv.p1": "Kotoba Go (im Folgenden „die App“) wird von 黃金堂 (Huang Chin Tang) (im Folgenden „der Entwickler“) entwickelt und bereitgestellt. Diese Richtlinie erläutert, wie die App und diese Website mit Ihren Daten umgehen.",
  "pv.p2": "Die App hat keine Kontoregistrierung und erfordert keine Anmeldung. Der Entwickler betreibt keinen Server, der Ihre Daten empfängt, und erhebt, speichert, verkauft oder teilt keine personenbezogenen Daten, einschließlich Namen, E-Mail-Adressen, Standort, Kontakte, Fotos, Gerätekennungen oder Nutzungsverlauf.",
@@ -435,7 +435,7 @@
  "pv.li11": "<strong>Zu Fotos hinzufügen</strong>: um Zertifikate in Ihrer Fotomediathek zu speichern. Die App kann nur Fotos hinzufügen und keine Fotos in Ihrer Mediathek lesen.",
  "pv.p8": "Wenn Sie selbst einen Ergebnisbericht, ein Zertifikat, einen Duell-Einladungscode oder eine Sicherungsdatei teilen, wird der Inhalt über das Teilen-Menü von iOS an die App oder den Kontakt gesendet, die bzw. den Sie auswählen. Ob und mit wem Sie teilen, entscheiden allein Sie; der Entwickler erhält keine Kopie.",
  "pv.p9": "Die App eignet sich für Japanischlernende jeden Alters. Sie erhebt von niemandem personenbezogene Daten und daher auch keine personenbezogenen Daten von Kindern unter 13 Jahren. Eltern mit Fragen können sich gerne an uns wenden.",
- "pv.p10": "Diese Website ist eine statische Website. Sie verwendet keine Cookies, lädt keine Werbung und keine externen Schriften und hat keine Formulare, die Daten erfassen. Die gewählte Anzeigesprache wird nur in deinem eigenen Browser gespeichert. Um Besucher- und Videoaufrufzahlen anzuzeigen, sendet dein Browser beim Öffnen einer Seite oder Abspielen eines Videos eine „+1“-Anfrage an den externen Zähldienst Abacus (abacus.jasoncameron.dev). Die Anfrage erhöht nur einen Zähler und enthält keine personenbezogenen Daten; wie jede Website erhält der Dienst jedoch Verbindungsdaten wie deine IP-Adresse.",
+ "pv.p10": "Diese Website ist eine statische Website. Sie verwendet keine Cookies, lädt keine Analyse-Tools, keine Werbung und keine externen Schriftarten und hat keine Formulare, mit denen Ihre Daten erhoben werden. Die von Ihnen gewählte Anzeigesprache wird nur in Ihrem eigenen Browser gespeichert.",
  "pv.p11": "Der Hosting-Anbieter dieser Website kann zu Sicherheits- und Betriebszwecken automatisch technische Informationen wie IP-Adressen protokollieren. Diese Protokolle werden vom Hosting-Anbieter gemäß seiner eigenen Datenschutzrichtlinie verarbeitet; der Entwickler verwendet sie nicht, um Sie zu identifizieren.",
  "pv.p12": "Die Seite „Quellen &amp; Lizenzen“ in der App und diese Website enthalten Links zu externen Websites. Beim Anklicken wird die jeweilige Website geöffnet. Deren Datenschutzpraktiken fallen nicht unter diese Richtlinie; bitte beachten Sie die Datenschutzrichtlinie der jeweiligen Website.",
  "pv.p13": "Je nach den Gesetzen Ihres Wohnorts (zum Beispiel dem taiwanischen Gesetz zum Schutz personenbezogener Daten, der EU-Datenschutz-Grundverordnung (DSGVO) oder dem kalifornischen CCPA) haben Sie möglicherweise Rechte auf Auskunft, Berichtigung oder Löschung personenbezogener Daten. Da der Entwickler keine Ihrer personenbezogenen Daten besitzt, können Sie alle Daten direkt auf Ihrem eigenen Gerät einsehen, ändern oder löschen.",
@@ -578,7 +578,5 @@
  "vd.player": "Videoplayer",
  "vd.close": "Schließen",
  "vd.prev": "Zurück",
- "vd.next": "Weiter",
- "ft.views": "{n} Besuche insgesamt",
- "vd.views": "{n} Aufrufe"
+ "vd.next": "Weiter"
 }

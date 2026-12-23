@@ -413,7 +413,7 @@
  "sp.p2": "Untuk sumber dan lisensi data kata, kanji, dan lainnya, lihat Saya › Sumber &amp; lisensi di dalam App.",
  "sp.title": "Dukungan dan Tanya Jawab | Kotoba Go",
  "sp.desc": "Panduan penggunaan Kotoba Go, tanya jawab umum, dan cara menghubungi kami.",
- "pv.meta": "Kotoba Go · Tanggal berlaku: 23 Desember 2026",
+ "pv.meta": "Kotoba Go · Tanggal berlaku: 16 Desember 2026",
  "pv.callout": "<strong>Ringkasan:</strong> Aplikasi ini tidak memerlukan akun. Aplikasi ini tidak mengumpulkan, mengirimkan, atau menjual data pribadi apa pun, serta tidak memiliki iklan maupun pelacakan. Catatan belajar Anda hanya tersimpan di perangkat Anda sendiri.",
  "pv.p1": "Kotoba Go (selanjutnya disebut \"Aplikasi\") dikembangkan dan disediakan oleh 黃金堂 (Huang Chin Tang) (selanjutnya disebut \"Pengembang\"). Kebijakan ini menjelaskan cara Aplikasi dan situs web ini memperlakukan data Anda.",
  "pv.p2": "Aplikasi ini tidak memiliki pendaftaran akun dan tidak memerlukan login. Pengembang tidak mengoperasikan server apa pun untuk menerima data Anda, dan tidak mengumpulkan, menyimpan, menjual, atau membagikan data pribadi Anda, termasuk nama, alamat email, lokasi, kontak, foto, pengenal perangkat, atau riwayat penggunaan.",
@@ -435,7 +435,7 @@
  "pv.li11": "<strong>Tambahkan ke Foto</strong>: digunakan untuk menyimpan sertifikat kelulusan ke perpustakaan foto Anda. Aplikasi hanya dapat menambahkan foto dan tidak dapat membaca foto apa pun di perpustakaan foto Anda.",
  "pv.p8": "Saat Anda memilih untuk membagikan rapor nilai, sertifikat kelulusan, kode undangan duel, atau file cadangan, konten tersebut dikirim melalui lembar berbagi iOS ke aplikasi atau kontak yang Anda pilih. Apakah akan berbagi dan dengan siapa sepenuhnya merupakan keputusan Anda, dan Pengembang tidak menerima salinannya.",
  "pv.p9": "Aplikasi ini cocok digunakan oleh pembelajar bahasa Jepang dari segala usia. Aplikasi ini tidak mengumpulkan data pribadi siapa pun, sehingga juga tidak mengumpulkan data pribadi anak di bawah usia 13 tahun. Orang tua yang memiliki pertanyaan dipersilakan menghubungi kami.",
- "pv.p10": "Situs web ini adalah situs statis. Tidak memakai cookie, tidak memuat iklan atau font eksternal, dan tidak memiliki formulir pengumpul data. Bahasa tampilan yang kamu pilih hanya disimpan di browsermu sendiri. Untuk menampilkan jumlah kunjungan dan tayangan video, browser mengirim satu permintaan \"+1\" ke layanan penghitung pihak ketiga Abacus (abacus.jasoncameron.dev) saat kamu membuka halaman atau memutar video. Permintaan ini hanya menambah hitungan dan tidak membawa data pribadi, tetapi seperti situs web pada umumnya, layanan tersebut menerima informasi koneksi seperti alamat IP-mu.",
+ "pv.p10": "Situs web ini adalah situs statis. Situs ini tidak menggunakan cookie, tidak memuat analitik, iklan, atau font eksternal apa pun, dan tidak memiliki formulir yang mengumpulkan data Anda. Bahasa tampilan yang Anda pilih hanya diingat di browser Anda sendiri.",
  "pv.p11": "Penyedia hosting situs web ini mungkin secara otomatis mencatat informasi teknis seperti alamat IP untuk keperluan keamanan dan operasional. Catatan tersebut diproses oleh penyedia hosting sesuai kebijakan privasinya sendiri, dan Pengembang tidak menggunakannya untuk mengidentifikasi Anda.",
  "pv.p12": "Halaman \"Sumber &amp; lisensi\" di Aplikasi dan situs web ini berisi tautan ke situs web eksternal. Mengetuknya akan membuka situs tersebut. Praktik privasi situs-situs tersebut berada di luar cakupan kebijakan ini; silakan baca kebijakan privasi masing-masing situs.",
  "pv.p13": "Bergantung pada hukum di wilayah tempat Anda tinggal (misalnya Undang-Undang Perlindungan Data Pribadi Taiwan, GDPR Uni Eropa, atau CCPA California, Amerika Serikat), Anda mungkin memiliki hak untuk mengakses, memperbaiki, atau menghapus data pribadi. Karena Pengembang tidak menyimpan data pribadi Anda sama sekali, Anda dapat langsung melihat, mengubah, atau menghapus semua data di perangkat Anda sendiri.",
@@ -578,7 +578,5 @@
  "vd.player": "Pemutar video",
  "vd.close": "Tutup",
  "vd.prev": "Sebelumnya",
- "vd.next": "Berikutnya",
- "ft.views": "Total {n} kunjungan",
- "vd.views": "{n} kali ditonton"
+ "vd.next": "Berikutnya"
 }

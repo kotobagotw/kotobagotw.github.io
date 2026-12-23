@@ -413,7 +413,7 @@
  "sp.p2": "Pour les sources et licences des mots, kanji et autres données, consultez « Moi › Sources et licences » dans l’App.",
  "sp.title": "Assistance et FAQ | Kotoba Go",
  "sp.desc": "Mode d’emploi, questions fréquentes et coordonnées de contact de Kotoba Go.",
- "pv.meta": "Kotoba Go · Date d’entrée en vigueur : 23 décembre 2026",
+ "pv.meta": "Kotoba Go · Date d’entrée en vigueur : 16 décembre 2026",
  "pv.callout": "<strong>En bref :</strong> l’App ne nécessite aucun compte. Elle ne collecte, ne transmet et ne vend aucune donnée personnelle, et ne contient ni publicité ni suivi. Vos données d’apprentissage restent uniquement sur votre propre appareil.",
  "pv.p1": "Kotoba Go (ci-après « l’App ») est développée et fournie par 黃金堂 (Huang Chin Tang) (ci-après « le développeur »). La présente politique explique comment l’App et ce site web traitent vos données.",
  "pv.p2": "L’App ne comporte ni création de compte ni connexion. Le développeur n’exploite aucun serveur recevant vos données et ne collecte, ne stocke, ne vend ni ne partage aucune donnée personnelle, y compris les noms, adresses e-mail, localisation, contacts, photos, identifiants d’appareil ou historique d’utilisation.",
@@ -435,7 +435,7 @@
  "pv.li11": "<strong>Ajout à Photos</strong> : utilisé pour enregistrer les certificats de réussite dans votre photothèque. L’App peut uniquement ajouter des photos et ne peut lire aucune photo de votre photothèque.",
  "pv.p8": "Lorsque vous choisissez de partager un relevé de notes, un certificat de réussite, un code d’invitation à un duel ou un fichier de sauvegarde, celui-ci est envoyé via le menu Partager d’iOS à l’app ou au contact que vous choisissez. Partager ou non, et avec qui, relève entièrement de votre décision ; le développeur ne reçoit jamais de copie.",
  "pv.p9": "L’App convient aux apprenants du japonais de tous âges. Elle ne collecte aucune donnée personnelle de qui que ce soit et, par conséquent, aucune donnée personnelle d’enfants de moins de 13 ans. Les parents ayant des questions sont invités à nous contacter.",
- "pv.p10": "Ce site est un site statique. Il n'utilise pas de cookies, ne charge ni publicité ni police externe et ne comporte aucun formulaire de collecte de données. La langue d'affichage choisie est enregistrée uniquement dans votre navigateur. Pour afficher le nombre de visites et de vues des vidéos, votre navigateur envoie une requête « +1 » au service de comptage tiers Abacus (abacus.jasoncameron.dev) lorsque vous ouvrez une page ou lancez une vidéo. Cette requête ne fait qu'incrémenter un compteur et ne contient aucune donnée personnelle, mais comme tout site web, ce service reçoit des informations de connexion telles que votre adresse IP.",
+ "pv.p10": "Ce site web est un site statique. Il n’utilise aucun cookie, ne charge aucun outil d’analyse, aucune publicité ni aucune police externe, et ne comporte aucun formulaire collectant vos données. La langue d’affichage que vous choisissez est mémorisée uniquement dans votre propre navigateur.",
  "pv.p11": "L’hébergeur de ce site peut enregistrer automatiquement, à des fins de sécurité et d’exploitation, des informations techniques telles que les adresses IP. Ces journaux sont traités par l’hébergeur conformément à sa propre politique de confidentialité, et le développeur ne les utilise pas pour vous identifier.",
  "pv.p12": "La page « Sources et licences » de l’App et ce site web contiennent des liens vers des sites externes. Un clic ouvre le site concerné. Les pratiques de ces sites en matière de confidentialité ne sont pas couvertes par la présente politique ; veuillez consulter la politique de confidentialité de chaque site.",
  "pv.p13": "Selon la législation de votre lieu de résidence (par exemple la loi taïwanaise sur la protection des données personnelles, le RGPD de l’UE ou le CCPA de Californie), vous pouvez disposer de droits d’accès, de rectification ou d’effacement de vos données personnelles. Le développeur ne détenant aucune de vos données personnelles, vous pouvez consulter, modifier ou supprimer toutes vos données directement sur votre propre appareil.",
@@ -578,7 +578,5 @@
  "vd.player": "Lecteur vidéo",
  "vd.close": "Fermer",
  "vd.prev": "Précédent",
- "vd.next": "Suivant",
- "ft.views": "{n} visites au total",
- "vd.views": "{n} vues"
+ "vd.next": "Suivant"
 }

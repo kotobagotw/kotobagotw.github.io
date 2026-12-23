@@ -413,7 +413,7 @@
  "sp.p2": "Para as fontes e licenças dos dados de palavras, kanji e outros, veja Eu › Fontes e licenças no App.",
  "sp.title": "Suporte e perguntas frequentes | Kotoba Go",
  "sp.desc": "Como usar o Kotoba Go, perguntas frequentes e formas de contato.",
- "pv.meta": "Kotoba Go · Data de vigência: 23 de dezembro de 2026",
+ "pv.meta": "Kotoba Go · Data de vigência: 16 de dezembro de 2026",
  "pv.callout": "<strong>Resumo:</strong> O App não exige conta. Ele não coleta, não transmite e não vende nenhum dado pessoal, e não tem anúncios nem rastreamento. Seus registros de estudo ficam apenas no seu próprio dispositivo.",
  "pv.p1": "O Kotoba Go (“o App”) é desenvolvido e fornecido por 黃金堂 (Huang Chin Tang) (“o desenvolvedor”). Esta política explica como o App e este site tratam os seus dados.",
  "pv.p2": "O App não tem cadastro de conta nem exige login. O desenvolvedor não mantém nenhum servidor para receber seus dados e não coleta, armazena, vende nem compartilha seus dados pessoais, incluindo nome, e-mail, localização, contatos, fotos, identificadores do dispositivo ou histórico de uso.",
@@ -435,7 +435,7 @@
  "pv.li11": "<strong>Adicionar a Fotos</strong>: usado para salvar certificados na sua fototeca. O App só pode adicionar fotos e não pode ler nenhuma foto da sua fototeca.",
  "pv.p8": "Quando você decide compartilhar um boletim, um certificado, um código de convite de duelo ou um arquivo de backup, o conteúdo é enviado pelo menu Compartilhar do iOS ao app ou contato que você escolher. Compartilhar ou não, e com quem, depende inteiramente de você, e o desenvolvedor não recebe nenhuma cópia.",
  "pv.p9": "O App é adequado para estudantes de japonês de todas as idades. O App não coleta dados pessoais de ninguém e, portanto, também não coleta dados pessoais de crianças menores de 13 anos. Pais ou responsáveis com dúvidas podem entrar em contato conosco.",
- "pv.p10": "Este site é estático. Não usa cookies, não carrega anúncios nem fontes externas e não tem formulários que coletem seus dados. O idioma de exibição escolhido fica salvo apenas no seu navegador. Para mostrar o número de visitas e de visualizações dos vídeos, seu navegador envia uma solicitação \"+1\" ao serviço de contagem externo Abacus (abacus.jasoncameron.dev) quando você abre uma página ou reproduz um vídeo. A solicitação apenas soma ao contador e não contém dados pessoais, mas, como qualquer site, o serviço recebe dados de conexão como seu endereço IP.",
+ "pv.p10": "Este site é estático. Não usa cookies, não carrega ferramentas de análise, anúncios nem fontes externas e não tem formulários que coletem seus dados. O idioma de exibição que você escolhe fica salvo apenas no seu próprio navegador.",
  "pv.p11": "O provedor de hospedagem deste site pode registrar automaticamente informações técnicas, como endereços IP, para fins de segurança e operação. Esses registros são tratados pelo provedor de hospedagem de acordo com a política de privacidade dele, e o desenvolvedor não os usa para identificar você.",
  "pv.p12": "A página “Fontes e licenças” do App e este site contêm links para sites externos. Ao tocar em um deles, o site correspondente será aberto. As práticas de privacidade desses sites não são abrangidas por esta política; consulte a política de privacidade de cada site.",
  "pv.p13": "Dependendo das leis do local onde você mora (por exemplo, a Lei de Proteção de Dados Pessoais de Taiwan, o GDPR da União Europeia ou a CCPA da Califórnia, nos EUA), você pode ter direitos de acessar, corrigir ou excluir dados pessoais. Como o desenvolvedor não possui nenhum dado pessoal seu, você pode visualizar, alterar ou excluir todos os dados diretamente no seu próprio dispositivo.",
@@ -578,7 +578,5 @@
  "vd.player": "Player de vídeo",
  "vd.close": "Fechar",
  "vd.prev": "Anterior",
- "vd.next": "Próximo",
- "ft.views": "{n} visitas no total",
- "vd.views": "{n} visualizações"
+ "vd.next": "Próximo"
 }

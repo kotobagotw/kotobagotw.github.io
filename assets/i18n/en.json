@@ -413,7 +413,7 @@
  "sp.p2": "For data sources and licenses for words, kanji and more, see Me › Sources &amp; licenses in the App.",
  "sp.title": "Support & FAQ | Kotoba Go",
  "sp.desc": "How to use Kotoba Go, frequently asked questions and how to contact us.",
- "pv.meta": "Kotoba Go · Effective date: December 23, 2026",
+ "pv.meta": "Kotoba Go · Effective date: December 16, 2026",
  "pv.callout": "<strong>In short:</strong> The App needs no account. It does not collect, transmit or sell any personal data, and has no ads or tracking. Your learning records stay on your own device.",
  "pv.p1": "Kotoba Go (\"the App\") is developed and provided by Huang Chin Tang (\"the developer\"). This policy explains how the App and this website handle your data.",
  "pv.p2": "The App has no account registration or sign-in. The developer runs no server that receives your data, and does not collect, store, sell or share any personal data, including names, email addresses, location, contacts, photos, device identifiers or usage history.",
@@ -435,7 +435,7 @@
  "pv.li11": "<strong>Add to Photos</strong>: used to save certificates to your photo library. The App can only add photos and cannot read any photo in your library.",
  "pv.p8": "When you choose to share a score report, certificate, duel invite code or backup file, it is sent through the iOS share sheet to the app or contact you pick. Whether and with whom you share is entirely up to you, and the developer never receives a copy.",
  "pv.p9": "The App is suitable for Japanese learners of all ages. It collects no personal data from anyone, and therefore none from children under 13. Parents with questions are welcome to contact us.",
- "pv.p10": "This website is a static site. It uses no cookies, loads no ads or external fonts, and has no forms that collect your data. The display language you choose is stored only in your own browser. To show visit and video view counts, your browser sends one \"+1\" request to the third-party counter service Abacus (abacus.jasoncameron.dev) when you open a page or play a video. The request only adds to a count and carries no personal data, but like any website the service receives connection details such as your IP address.",
+ "pv.p10": "This website is a static site. It uses no cookies, loads no analytics, ads or external fonts, and has no forms that collect your data. The display language you choose is remembered only in your own browser.",
  "pv.p11": "The website's hosting provider may automatically log technical information such as IP addresses for security and operations. Those logs are handled by the hosting provider under its own privacy policy, and the developer does not use them to identify you.",
  "pv.p12": "The Sources &amp; licenses page in the App and this website contain links to external websites. Their privacy practices are not covered by this policy; please refer to each site's own privacy policy.",
  "pv.p13": "Depending on where you live (for example under Taiwan's Personal Data Protection Act, the EU GDPR or the California CCPA), you may have rights to access, correct or delete personal data. Because the developer holds none of your personal data, you can view, change or delete all of it directly on your own device.",
@@ -578,7 +578,5 @@
  "vd.player": "Video player",
  "vd.close": "Close",
  "vd.prev": "Previous",
- "vd.next": "Next",
- "ft.views": "{n} visits so far",
- "vd.views": "{n} views"
+ "vd.next": "Next"
 }
