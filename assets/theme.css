@@ -49,9 +49,9 @@ body.th{background:#07050c}
 
 /* 布幕 */
 /* 每邊一片布幕由多條布褶組成：開演時內側先動、往外層層收攏，下襬擺一下再停住 */
-.curtain{position:absolute;top:-6%;bottom:-6%;width:22%;z-index:3;pointer-events:none}
-.curtain.left{left:-6%}
-.curtain.right{right:-6%}
+.curtain{position:absolute;top:-4%;bottom:-6%;width:56%;z-index:3;pointer-events:none}
+.curtain.left{left:-4%}
+.curtain.right{right:-4%}
 .fold{position:absolute;top:0;bottom:0;width:calc(100% / var(--n) * 1.7);transform-origin:50% 0;
   background:
     linear-gradient(180deg,rgba(0,0,0,.45),transparent 14%,transparent 82%,rgba(0,0,0,.55)),
@@ -65,8 +65,8 @@ body.th{background:#07050c}
 .fold{animation:th-idle var(--t,6s) ease-in-out var(--dl,0s) infinite}
 @keyframes th-idle{50%{transform:skewX(var(--s,.6deg))}}
 /* 開演 */
-.cin.playing .curtain.left .fold{animation:th-open-l 2.6s cubic-bezier(.45,0,.2,1) var(--od) both}
-.cin.playing .curtain.right .fold{animation:th-open-r 2.6s cubic-bezier(.45,0,.2,1) var(--od) both}
+.cin.playing .curtain.left .fold{animation:th-open-l 3s cubic-bezier(.45,0,.2,1) var(--od) both}
+.cin.playing .curtain.right .fold{animation:th-open-r 3s cubic-bezier(.45,0,.2,1) var(--od) both}
 @keyframes th-open-l{
   0%{transform:translateX(0) skewX(0)}
   55%{transform:translateX(calc(var(--x) * 1.03)) skewX(5deg)}
@@ -80,8 +80,8 @@ body.th{background:#07050c}
   90%{transform:translateX(calc(var(--x) * -1)) skewX(-.8deg)}
   100%{transform:translateX(calc(var(--x) * -1)) skewX(0)}}
 /* 收攏後綁上金色繫帶 */
-.tie{position:absolute;top:60%;height:3.2%;width:46%;opacity:0;z-index:2;border-radius:3px;
-  background:linear-gradient(#ffe9a8,#c8922f 60%,#8a5a12);box-shadow:0 3px 8px rgba(0,0,0,.55);transition:opacity .5s 2.3s}
+.tie{position:absolute;top:60%;height:3.2%;width:19%;opacity:0;z-index:2;border-radius:3px;
+  background:linear-gradient(#ffe9a8,#c8922f 60%,#8a5a12);box-shadow:0 3px 8px rgba(0,0,0,.55);transition:opacity .5s 2.8s}
 .curtain.left .tie{left:-4%}
 .curtain.right .tie{right:-4%}
 .cin.playing .tie{opacity:1}
@@ -120,3 +120,10 @@ body.th{background:#07050c}
   .ticket{padding:12px 22px 12px 16px}
   .tri{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}
 }
+/* 開演按鈕浮在合起來的布幕上 */
+.ticket{z-index:6;transition:opacity .4s,transform .4s}
+.cin.playing .ticket{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+/* 兩片布幕在中間交會的陰影 */
+.screen-frame::after{content:"";position:absolute;left:50%;top:-4%;bottom:-6%;width:6%;transform:translateX(-50%);z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.45),transparent);transition:opacity .3s}
+.cin.playing .screen-frame::after{opacity:0}
