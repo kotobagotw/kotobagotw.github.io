@@ -66,14 +66,23 @@ body.th{background:#07050c}
 /* 觀眾 */
 .audience{position:relative;z-index:4;margin:10px -16px 0;pointer-events:none;overflow:hidden}
 .aud-art{display:block;width:min(100%,600px);height:auto;margin:0 auto;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect;
-  filter:brightness(.92);transition:filter 1.5s}
-.cin.dark .aud-art{filter:brightness(.72) saturate(.95)}
+  -webkit-mask-image:radial-gradient(ellipse 70% 140% at 50% 100%,#000 75%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:radial-gradient(ellipse 70% 140% at 50% 100%,#000 75%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);mask-composite:intersect;
+  filter:brightness(.95);transition:filter 1.5s}
+.cin.dark .aud-art{filter:brightness(.85)}
 /* 下方 */
 .below{position:relative;z-index:5;text-align:center;padding:18px 16px 0;background:linear-gradient(transparent,#07050c 40%)}
 .hint{color:#bfb39a;font-size:14px}
-.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.acts{position:relative;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.side{display:contents}
+/* 寬螢幕：按鈕擺在螢幕左右兩側的布幕上 */
+@media (min-width:1360px){
+  .acts{position:static;margin:0}
+  .side{display:flex;flex-direction:column;align-items:stretch;gap:12px;position:absolute;top:307px;transform:translateY(-50%);width:150px;z-index:7}
+  .side-l{left:calc(50% - 500px - 26px - 150px)}
+  .side-r{left:calc(50% + 500px + 26px)}
+  .side .act{text-align:center;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55);backdrop-filter:blur(4px);background:rgba(10,6,10,.55)}
+  .side .act.yt{background:linear-gradient(135deg,#ff2d2d,#9c0b16)}
+}
 .act{font:inherit;font-size:14px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;
   color:#f5d27a;background:rgba(255,255,255,.06);border:1px solid rgba(245,196,81,.4)}
 .act:hover{background:rgba(245,196,81,.15)}
