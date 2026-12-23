@@ -59,8 +59,12 @@ body.th{background:#07050c}
 
 /* 觀眾 */
 .audience{position:relative;z-index:4;margin:10px -16px 0;pointer-events:none;overflow:hidden}
-.aud-art{display:block;width:min(100%,600px);height:auto;margin:0 auto;
-  -webkit-mask-image:radial-gradient(ellipse 70% 140% at 50% 100%,#000 75%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:radial-gradient(ellipse 70% 140% at 50% 100%,#000 75%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);mask-composite:intersect;
+/* 外層：四角、兩側和下緣淡入暗處 */
+.aud-frame{width:min(100%,600px);margin:0 auto;
+  -webkit-mask-image:radial-gradient(ellipse 70% 140% at 50% 100%,#000 75%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:radial-gradient(ellipse 70% 140% at 50% 100%,#000 75%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);mask-composite:intersect}
+/* 內層：插畫裡原本的電影螢幕拿掉（露出網頁的布幕），只留男生伸進去的頭 */
+.aud-art{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 8%,#000 13%),radial-gradient(ellipse 9.5% 13% at 63.5% 16%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 8%,#000 13%),radial-gradient(ellipse 9.5% 13% at 63.5% 16%,#000 82%,transparent 100%);
   filter:brightness(.95);transition:filter 1.5s}
 .cin.dark .aud-art{filter:brightness(.85)}
 /* 下方 */
