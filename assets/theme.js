@@ -91,6 +91,21 @@
       aud.appendChild(row);
     });
   }
+  // 布幕的布褶：k=0 在最外側。收攏後全部擠到外側約 40% 的寬度
+  function curtains() {
+    var N = 10;
+    document.querySelectorAll(".curtain").forEach(function (c) {
+      c.style.setProperty("--n", N);
+      var html = "";
+      for (var k = 0; k < N; k++) {
+        // 每條布褶要往外移的距離（以自己的寬度為單位）
+        var x = -(k * 0.6 / 1.7) * 100;
+        html += '<div class="fold" style="--k:' + k + ";--x:" + x.toFixed(1) + "%;--od:" + ((N - 1 - k) * 0.045).toFixed(3) + "s;--t:" + rnd(5, 8).toFixed(1) + "s;--dl:" + (-rnd(0, 6)).toFixed(1) + "s;--s:" + rnd(.3, .9).toFixed(2) + 'deg"></div>';
+      }
+      c.innerHTML = html + '<div class="tie"></div>';
+    });
+  }
+  curtains();
   build();
   var t;
   addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 200); });
