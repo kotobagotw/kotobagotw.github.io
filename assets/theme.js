@@ -12,14 +12,17 @@
   function rnd(a, b) { return a + Math.random() * (b - a); }
   // 從後面看的觀眾，一男一女坐成一對。男生肩膀寬、短髮或棒球帽；女生肩膀窄、長髮／鮑伯頭／包包頭／馬尾。
   // 前面擋著戲院椅背；螢幕的光只在頭頂留下一道細細的亮邊。
-  function bodyPath(m) {
-    var sw = m ? 44 : 35, hx = m ? 21 : 18.5, neck = m ? 9 : 6.5, ny = m ? 69 : 70;
-    var L = 50 - hx, R = 50 + hx;
+  // 頭和身體分開畫，靠過去時只有頭在脖子處歪過去，身體還坐在椅子上
+  function headPath(m) {
+    var hx = m ? 21 : 18.5, neck = m ? 9 : 6.5, L = 50 - hx, R = 50 + hx;
     return "M50 10 C" + (50 + hx * .62) + " 10 " + R + " 19 " + R + " 33 C" + R + " 42 " + (R - 2) + " 49 " + (R - 5) + " 54 " +
-      "C" + (R - 7) + " 58 " + (50 + neck + 2) + " 61 " + (50 + neck) + " 63 L" + (50 + neck) + " " + ny + " " +
-      "C" + (50 + neck + 10) + " " + (ny + 2) + " " + (50 + sw - 6) + " " + (ny + 5) + " " + (50 + sw) + " " + (ny + 14) + " L" + (50 + sw + 3) + " 140 " +
-      "L" + (50 - sw - 3) + " 140 L" + (50 - sw) + " " + (ny + 14) + " C" + (50 - sw + 6) + " " + (ny + 5) + " " + (50 - neck - 10) + " " + (ny + 2) + " " + (50 - neck) + " " + ny + " " +
-      "L" + (50 - neck) + " 63 C" + (50 - neck - 2) + " 61 " + (L + 7) + " 58 " + (L + 5) + " 54 C" + (L + 2) + " 49 " + L + " 42 " + L + " 33 C" + L + " 19 " + (50 - hx * .62) + " 10 50 10 Z";
+      "C" + (R - 7) + " 58 " + (50 + neck + 2) + " 61 " + (50 + neck) + " 64 L" + (50 - neck) + " 64 " +
+      "C" + (50 - neck - 2) + " 61 " + (L + 7) + " 58 " + (L + 5) + " 54 C" + (L + 2) + " 49 " + L + " 42 " + L + " 33 C" + L + " 19 " + (50 - hx * .62) + " 10 50 10 Z";
+  }
+  function torsoPath(m) {
+    var sw = m ? 44 : 35, neck = m ? 9 : 6.5, ny = m ? 69 : 70;
+    return "M" + (50 + neck) + " 58 L" + (50 + neck) + " " + ny + " C" + (50 + neck + 10) + " " + (ny + 2) + " " + (50 + sw - 6) + " " + (ny + 5) + " " + (50 + sw) + " " + (ny + 14) +
+      " L" + (50 + sw + 3) + " 140 L" + (50 - sw - 3) + " 140 L" + (50 - sw) + " " + (ny + 14) + " C" + (50 - sw + 6) + " " + (ny + 5) + " " + (50 - neck - 10) + " " + (ny + 2) + " " + (50 - neck) + " " + ny + " L" + (50 - neck) + " 58 Z";
   }
   var EARS = '<ellipse cx="29" cy="39" rx="2.4" ry="5"/><ellipse cx="71" cy="39" rx="2.4" ry="5"/>';
   var HAIR = {
@@ -40,10 +43,14 @@
   function person(row, opt) {
     var h = HAIR[opt.style], m = h.m;
     var dy = opt.kid ? 26 : rnd(-2, 3) + (m ? -2 : 2), sc = opt.kid ? 0.76 : (m ? rnd(1.0, 1.07) : rnd(0.92, 0.98));
-    var g = '<g fill="url(#thBody' + row + ')" transform="translate(50 ' + (70 + dy) + ') rotate(' + opt.tilt + ') scale(' + sc + ') translate(-50 -70)">' +
-      '<path d="' + bodyPath(m) + '"/>' + (h.ears ? EARS : "") + h.d +
+    var lean = opt.lean || 0, shift = opt.shift || 0;
+    // 身體：只跟著微微偏一點；頭：以脖子 (50,64) 為支點歪向伴侶
+    var g = '<g fill="url(#thBody' + row + ')" transform="translate(50 ' + (70 + dy) + ') scale(' + sc + ') translate(-50 -70)">' +
+      '<path d="' + torsoPath(m) + '" transform="rotate(' + (lean * 0.15 + opt.tilt * 0.3).toFixed(1) + ' 50 120) translate(' + (shift * 0.25).toFixed(1) + ' 0)"/>' +
+      '<g transform="translate(' + shift + ' ' + (opt.drop || 0) + ') rotate(' + (lean || opt.tilt) + ' 50 64)">' +
+      '<path d="' + headPath(m) + '"/>' + (h.ears ? EARS : "") + h.d +
       '<path class="rim" d="' + h.rim + '" fill="none" stroke="url(#thRim)" stroke-width="1.6" stroke-linecap="round"/>' +
-      "</g>";
+      "</g></g>";
     var seat = '<path d="M4 140 L4 100 C4 92 10 88 18 88 L82 88 C90 88 96 92 96 100 L96 140 Z" fill="url(#thSeat' + row + ')"/>' +
       '<path d="M8 91 C10 89 14 89 18 89 L82 89 C86 89 90 89 92 91" stroke="rgba(255,255,255,.07)" stroke-width="1.4" fill="none"/>';
     return '<svg viewBox="0 -4 100 144" preserveAspectRatio="xMidYMax meet">' + (opt.empty ? "" : g) + seat + "</svg>";
@@ -83,20 +90,26 @@
       for (var i = 0; i < n; i += 2) {
         var emptyPair = Math.random() < 0.06;
         var manLeft = Math.random() < 0.5;
-        var lean = !emptyPair && Math.random() < 0.4;   // 兩個人頭靠在一起
+        var lean = !emptyPair && Math.random() < 0.5;   // 女生把頭靠在男生肩上
         var kidPair = !emptyPair && !lean && Math.random() < 0.08;
         for (var j = 0; j < 2; j++) {
           var s = document.createElement("div");
           var isMan = (j === 0) === manLeft;
           var kid = kidPair && j === 1;
-          var tilt = lean ? (j === 0 ? rnd(7, 11) : -rnd(7, 11)) : rnd(-3, 3);
-          s.className = "seat" + (emptyPair ? "" : (Math.random() < 0.5 ? " sway" : "") + (Math.random() < 0.3 ? " bob" : ""));
+          var toward = j === 0 ? 1 : -1;            // 往伴侶那一側
+          var tilt = rnd(-3, 3), shift = 0, drop = 0;
+          var headLean = 0;
+          if (lean) {
+            if (isMan) { headLean = toward * rnd(10, 14); shift = toward * 6; }
+            else { headLean = toward * rnd(30, 36); shift = toward * 14; drop = 4; }
+          }
+          s.className = "seat" + (emptyPair || lean ? "" : (Math.random() < 0.5 ? " sway" : "") + (Math.random() < 0.3 ? " bob" : ""));
           s.style.width = w + "px";
           if (j === 1) s.style.marginRight = (w * 0.12) + "px";
           s.style.setProperty("--d", rnd(5, 9).toFixed(1) + "s");
           s.style.setProperty("--dl", (-rnd(0, 6)).toFixed(1) + "s");
           s.style.setProperty("--a", (lean ? rnd(0.3, 0.7) : rnd(0.6, 1.6)).toFixed(1) + "deg");
-          s.innerHTML = person(ri, { empty: emptyPair, kid: kid, tilt: tilt.toFixed(1), style: kid ? pick(MEN.concat(WOMEN)) : pick(isMan ? MEN : WOMEN) });
+          s.innerHTML = person(ri, { empty: emptyPair, kid: kid, tilt: tilt.toFixed(1), shift: shift, drop: drop, lean: headLean, style: kid ? pick(MEN.concat(WOMEN)) : pick(isMan ? MEN : (lean ? ["bun", "bob", "tail", "bun"] : WOMEN)) });
           row.appendChild(s);
         }
       }
