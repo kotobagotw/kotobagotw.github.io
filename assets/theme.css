@@ -79,7 +79,7 @@ body.th{background:#07050c}
 
 /* 觀眾 */
 .audience{position:relative;z-index:4;margin:10px -16px 0;pointer-events:none;overflow:hidden}
-.aud-art{display:block;width:min(100%,720px);height:auto;margin:0 auto;
+.aud-art{display:block;width:min(100%,600px);height:auto;margin:0 auto;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect;
   filter:brightness(.92);transition:filter 1.5s}
