@@ -13,7 +13,7 @@
   function build() {
     aud.innerHTML = '<img class="aud-art" src="assets/media/theme-couple.webp" ' +
       'srcset="assets/media/theme-couple-900.webp 900w, assets/media/theme-couple.webp 1800w" sizes="(max-width: 900px) 100vw, 1100px" ' +
-      'alt="" width="1800" height="715" decoding="async"><span class="aud-glow"></span>';
+      'alt="" width="1800" height="914" decoding="async"><span class="aud-glow"></span>';
     var dust = document.createElement("div");
     dust.className = "dust";
     for (var d = 0; d < 26; d++) {
