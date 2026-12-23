@@ -1,6 +1,6 @@
 // 主題曲：電影院。觀眾剪影、開演（燈暗＋布幕拉開＋載入 YouTube）
 (function () {
-  var VID = "hW9Sx47niRg";
+  var VID = "8yCvWfNsJt4";
   var cin = document.getElementById("cin");
   var screen = document.getElementById("screen");
   var play = document.getElementById("play");
