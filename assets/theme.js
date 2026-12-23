@@ -9,24 +9,11 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  // —— 觀眾席：月下老人紅線情侶的插畫，上緣淡入戲院的暗處；光束裡飄著灰塵 ——
+  // —— 觀眾席：月下老人紅線情侶的插畫 ——
   function build() {
     aud.innerHTML = '<img class="aud-art" src="assets/media/theme-couple.webp" ' +
       'srcset="assets/media/theme-couple-900.webp 900w, assets/media/theme-couple.webp 1800w" sizes="(max-width: 900px) 100vw, 1100px" ' +
       'alt="" width="1800" height="914" decoding="async"><span class="aud-glow"></span>';
-    var dust = document.createElement("div");
-    dust.className = "dust";
-    for (var d = 0; d < 26; d++) {
-      var p = document.createElement("i");
-      p.style.left = rnd(10, 90) + "%";
-      p.style.bottom = rnd(0, 60) + "%";
-      p.style.setProperty("--t", rnd(7, 14).toFixed(1) + "s");
-      p.style.setProperty("--dl", (-rnd(0, 14)).toFixed(1) + "s");
-      p.style.setProperty("--dx", rnd(-30, 30).toFixed(0) + "px");
-      p.style.transform = "scale(" + rnd(.5, 1.4).toFixed(2) + ")";
-      dust.appendChild(p);
-    }
-    aud.appendChild(dust);
   }
   // 布幕的布褶：k=0 在最外側。收好後整束布幕要完全落在螢幕外框的外面，不蓋到影片。
   // 單位都是「螢幕外框寬度的 %」：布幕寬 56、左邊從 -4 開始，所以外框左緣在布幕座標的 4。

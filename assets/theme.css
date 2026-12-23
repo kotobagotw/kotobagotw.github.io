@@ -7,12 +7,6 @@ body.th{background:#07050c}
 
 /* 放映廳 */
 .hall{position:relative;max-width:1180px;margin:0 auto;padding:26px 16px 0;perspective:1200px}
-.beam{position:absolute;left:50%;bottom:-40px;width:140%;height:120%;transform:translateX(-50%);z-index:2;pointer-events:none;
-  background:conic-gradient(from 180deg at 50% 100%,transparent 0 160deg,rgba(255,240,210,.0) 160deg,rgba(255,240,210,.10) 172deg,rgba(255,250,235,.16) 180deg,rgba(255,240,210,.10) 188deg,transparent 200deg);
-  -webkit-mask-image:linear-gradient(to top,#000 20%,transparent 62%);mask-image:linear-gradient(to top,#000 20%,transparent 62%);
-  opacity:0;transition:opacity 1.4s}
-.cin.playing .beam{opacity:1;animation:th-flicker 3.4s infinite}
-@keyframes th-flicker{0%,100%{opacity:1}47%{opacity:.82}50%{opacity:.95}73%{opacity:.86}}
 
 .stage{position:relative;z-index:1}
 .screen-frame{position:relative;width:min(100%,1000px);margin:0 auto;aspect-ratio:16/9;padding:1.4%;
@@ -113,20 +107,7 @@ body.th{background:#07050c}
 .cin.dark .stage::before{opacity:.45}
 .screen-frame{background:#050406;box-shadow:0 0 0 2px #1a1518,0 0 0 18px #09070a,0 30px 80px rgba(0,0,0,.8)}
 .cin.playing .screen-frame{box-shadow:0 0 0 2px #1a1518,0 0 0 18px #09070a,0 30px 80px rgba(0,0,0,.8),0 0 160px rgba(200,220,255,.22)}
-/* 電影院氛圍：螢幕光的顏色變化打在觀眾身上、光束裡的灰塵、小指上的紅線微微發光 */
-.audience::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity 1.5s;
-  background:radial-gradient(70% 60% at 50% 0%,rgba(120,160,255,.22),transparent 70%);mix-blend-mode:normal}
-.cin.playing .audience::before{opacity:1;animation:th-screenlight 9s ease-in-out infinite}
-@keyframes th-screenlight{
-  0%,100%{background:radial-gradient(70% 60% at 50% 0%,rgba(120,160,255,.20),transparent 70%)}
-  33%{background:radial-gradient(70% 60% at 45% 0%,rgba(255,170,120,.18),transparent 70%)}
-  66%{background:radial-gradient(70% 60% at 55% 0%,rgba(190,130,255,.18),transparent 70%)}}
-.dust{position:absolute;left:50%;bottom:0;width:30%;height:90%;transform:translateX(-50%);z-index:3;pointer-events:none;opacity:0;transition:opacity 2s;
-  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
-.cin.playing .dust{opacity:1}
-.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,245,225,.8);box-shadow:0 0 4px rgba(255,240,210,.8);
-  animation:th-dust var(--t) linear var(--dl) infinite}
-@keyframes th-dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}85%{opacity:.7}100%{transform:translate(var(--dx),-260px);opacity:0}}
+/* 小指上的紅線微微發光 */
 .aud-glow{position:absolute;left:47.6%;top:87%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:4;pointer-events:none;
   background:radial-gradient(circle,rgba(255,60,90,.55),rgba(255,60,90,0) 65%);mix-blend-mode:screen;animation:th-thread 2.6s ease-in-out infinite}
 @keyframes th-thread{50%{opacity:.35;transform:translate(-50%,-50%) scale(.85)}}
