@@ -56,64 +56,96 @@
     return '<svg viewBox="0 -4 100 144" preserveAspectRatio="xMidYMax meet">' + (opt.empty ? "" : g) + seat + "</svg>";
   }
 
-  // 主角情侶：觀眾席前方正中間。女生把頭靠在男生肩上，中間一桶爆米花，兩人小指之間一條發光的紅線
+  // 主角情侶（動漫風）：粗輪廓線、平塗加硬邊陰影、一撮一撮的頭髮和高光帶、看得到側臉。
+  // 男生在左（亂髮、帽 T），女生把頭靠在他肩上（棕色長捲髮、米色緞帶、米白毛衣），扶手上一桶爆米花，小指間一條紅線。
   function featuredCouple() {
-    var rim = 'fill="none" stroke="url(#thRim)" stroke-linecap="round"';
+    var O = ' stroke="#120b10" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+    var o = ' stroke="#120b10" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"';
+    var RIM = ' fill="none" stroke="#ffd3a1" stroke-width="2" stroke-linecap="round" opacity=".85"';
     return '<svg viewBox="0 0 400 260" class="hero-couple" aria-hidden="true">' +
       '<defs>' +
-        '<linearGradient id="hcHood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2a3c"/><stop offset=".55" stop-color="#14121d"/></linearGradient>' +
-        '<linearGradient id="hcSweater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8076"/><stop offset=".65" stop-color="#3a312b"/></linearGradient>' +
-        '<linearGradient id="hcPopShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(0,0,0,.45)"/><stop offset=".45" stop-color="rgba(0,0,0,.1)"/><stop offset="1" stop-color="rgba(0,0,0,.55)"/></linearGradient>' +
-        '<linearGradient id="hcHairB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3e29"/><stop offset=".7" stop-color="#2c180f"/></linearGradient>' +
-        '<radialGradient id="hcHairM" cx=".5" cy=".25" r=".8"><stop offset="0" stop-color="#2c2840"/><stop offset=".8" stop-color="#0e0c16"/></radialGradient>' +
-        '<linearGradient id="hcSeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1420"/><stop offset=".45" stop-color="#2a070e"/><stop offset="1" stop-color="#120306"/></linearGradient>' +
-        '<pattern id="hcStripe" width="10" height="20" patternUnits="userSpaceOnUse"><rect width="5" height="20" fill="#c22f3b"/><rect x="5" width="5" height="20" fill="#eee2cf"/></pattern>' +
+        '<pattern id="hcStripe" width="10" height="20" patternUnits="userSpaceOnUse"><rect width="5" height="20" fill="#d23744"/><rect x="5" width="5" height="20" fill="#f4ead8"/></pattern>' +
+        '<linearGradient id="hcSeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e2030"/><stop offset=".4" stop-color="#4a0c17"/><stop offset="1" stop-color="#1c0408"/></linearGradient>' +
         '<filter id="hcGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.4"/></filter>' +
       '</defs>' +
-      // —— 男生 ——
-      '<path d="M56 260 L60 188 C66 158 100 140 150 137 C200 139 230 156 240 182 L246 260 Z" fill="url(#hcHood)"/>' +
-      '<path d="M112 146 C122 130 178 130 188 146 C176 156 124 156 112 146 Z" fill="#1c1a29"/>' +
-      '<rect x="137" y="98" width="26" height="44" rx="10" fill="#16131f"/>' +
-      '<path d="M114 84 C106 60 114 34 134 26 C140 14 160 10 172 18 C188 18 200 34 196 54 L204 52 L196 66 C198 80 192 92 186 100 L180 92 L176 106 L168 94 L160 110 L152 96 L144 110 L138 94 L130 106 L126 92 L118 100 Z" fill="url(#hcHairM)"/>' +
-      '<ellipse cx="190" cy="84" rx="5" ry="10" fill="#1f1b2a"/>' +
-      '<path d="M118 52 C128 28 160 18 188 34" ' + rim + ' stroke-width="2.4"/>' +
-      '<path d="M196 150 C214 156 230 168 238 182" ' + rim + ' stroke-width="1.8"/>' +
-      // —— 女生（身體在右邊座位，米白毛衣）——
-      '<path d="M226 260 L228 206 C234 182 258 168 292 168 C326 168 346 182 352 206 L356 260 Z" fill="url(#hcSweater)"/>' +
-      '<path d="M244 184 C260 172 320 170 338 186" ' + rim + ' stroke-width="1.6"/>' +
-      // 脖子往男生那邊斜
-      '<path d="M286 174 L246 140" stroke="#2a1b15" stroke-width="18" stroke-linecap="round"/>' +
-      // 頭靠在男生肩上：後腦勺被頭髮蓋住
-      '<g transform="rotate(-32 230 122)">' +
-        '<ellipse cx="230" cy="120" rx="26" ry="31" fill="url(#hcHairB)"/>' +
-        '<path d="M206 110 C207 92 218 88 230 88 C243 88 254 93 254 110" ' + rim + ' stroke-width="2.2"/>' +
-        '<path d="M214 104 C218 116 216 132 220 146 M238 96 C244 112 242 130 246 148" stroke="rgba(255,200,160,.10)" stroke-width="1.4" fill="none"/>' +
+
+      // ===== 男生 =====
+      // 帽 T
+      '<path d="M50 260 L54 190 C60 158 96 142 150 139 C204 141 232 158 242 186 L248 260 Z" fill="#2f3556"' + O + '/>' +
+      '<path d="M54 196 C60 168 84 152 112 146 C96 170 92 210 98 260 L50 260 Z" fill="#1d2140"/>' +
+      '<path d="M150 150 C170 176 176 214 172 260" ' + o + ' opacity=".6"/>' +
+      // 帽子堆在脖子後面
+      '<path d="M104 150 C112 128 188 126 198 150 C190 166 112 168 104 150 Z" fill="#3a4168"' + O + '/>' +
+      '<path d="M112 152 C126 160 176 160 190 152" ' + o + '/>' +
+      '<path d="M206 146 C222 152 234 166 240 182"' + RIM + '/>' +
+      // 脖子、耳朵、下巴側臉
+      '<path d="M140 92 L162 92 L164 146 L138 146 Z" fill="#c4917f"' + O + '/>' +
+      '<path d="M140 100 L150 100 L150 146 L138 146 Z" fill="#8f5e57"/>' +
+      '<path d="M172 64 C192 66 198 92 190 108 C184 116 172 118 164 112 L166 80 Z" fill="#e9bba4"' + O + '/>' +
+      '<path d="M166 98 C172 108 180 112 188 110" ' + o + ' opacity=".5"/>' +
+      '<path d="M178 72 C188 70 192 82 188 94 C186 100 180 100 178 96 Z" fill="#dba792"' + O + '/>' +
+      '<path d="M182 80 C185 82 185 88 183 92" ' + o + '/>' +
+      // 頭髮：一撮一撮的亂髮
+      '<path d="M112 92 C102 62 114 30 140 20 C158 12 184 16 196 34 C206 48 206 64 198 76 L208 84 L192 84 L190 100 L180 86 L172 108 L162 92 L154 114 L146 94 L136 110 L132 92 L120 104 L122 88 Z" fill="#232843"' + O + '/>' +
+      '<path d="M112 92 C106 70 110 50 120 38 C116 60 122 80 132 92 L120 104 L122 88 Z" fill="#141729"/>' +
+      '<path d="M196 34 L212 30 L200 44 Z M140 20 L136 6 L152 16 Z M168 16 L176 2 L180 20 Z" fill="#232843"' + O + '/>' +
+      // 頭髮的高光帶
+      '<path d="M124 50 C134 34 160 26 186 36 L182 44 L176 38 L172 48 L164 38 L160 50 L152 40 L146 52 L140 42 L134 54 Z" fill="#59649a"/>' +
+      '<path d="M150 22 C140 40 138 60 142 76 M172 22 C178 44 176 64 170 82 M126 40 C122 56 124 74 130 86" ' + o + ' opacity=".7"/>' +
+      '<path d="M146 18 C168 12 190 22 198 38"' + RIM + '/>' +
+
+      // ===== 女生 =====
+      // 毛衣
+      '<path d="M226 260 L228 206 C234 182 258 168 292 168 C326 168 346 182 352 206 L356 260 Z" fill="#ece0cf"' + O + '/>' +
+      '<path d="M228 210 C232 190 244 178 260 172 C252 196 252 230 258 260 L226 260 Z" fill="#bfae98"/>' +
+      '<path d="M300 182 C298 206 304 232 300 258 M322 186 C318 210 326 234 322 258 M280 186 C276 210 282 236 278 258" stroke="#cbb9a2" stroke-width="2" fill="none" stroke-dasharray="3 3"/>' +
+      '<path d="M298 172 C320 172 340 182 348 200"' + RIM + '/>' +
+      // 脖子斜向男生
+      '<path d="M288 178 L240 154" stroke="#120b10" stroke-width="20" stroke-linecap="round"/>' +
+      '<path d="M288 178 L240 154" stroke="#e8b9a2" stroke-width="16" stroke-linecap="round"/>' +
+      // 頭靠在男生肩上
+      '<g transform="translate(-6 12) rotate(-28 232 122)">' +
+        // 側臉（臉頰、睫毛、腮紅）
+        '<path d="M244 100 C262 104 266 128 256 144 C250 150 240 150 236 146 Z" fill="#f6d2bd"' + O + '/>' +
+        '<path d="M250 116 L260 113 M252 119 L261 119" ' + o + ' stroke-width="1.8"/>' +
+        '<ellipse cx="253" cy="132" rx="5" ry="2.6" fill="#f29a9a" opacity=".7"/>' +
+        // 後腦勺的頭髮
+        '<path d="M206 122 C202 96 216 82 234 82 C252 82 264 94 260 110 C254 102 248 104 246 110 C242 122 248 134 240 148 C228 152 212 146 206 132 Z" fill="#9a5733"' + O + '/>' +
+        '<path d="M206 122 C204 108 208 98 216 90 C214 110 220 132 232 148 C220 150 210 144 206 132 Z" fill="#6e3a1f"/>' +
+        '<path d="M258 104 L266 124 L254 112 Z M250 96 L258 120 L246 106 Z" fill="#9a5733"' + O + '/>' +
+        // 高光帶
+        '<path d="M212 104 C218 90 236 86 252 92 L248 99 L243 94 L240 102 L234 94 L230 102 L225 96 L220 104 Z" fill="#d89262"/>' +
+        '<path d="M226 86 C220 104 222 124 230 142 M242 86 C238 104 240 124 244 140" ' + o + ' opacity=".6"/>' +
+        '<path d="M214 94 C226 82 246 82 258 96"' + RIM + '/>' +
       '</g>' +
-      // 低馬尾綁著米色緞帶，長捲髮順著重力垂在背上
-      '<path d="M244 140 C256 156 262 176 258 196 C254 214 264 232 262 260 L318 260 C312 238 318 220 308 202 C298 184 280 168 266 144 C258 138 250 136 244 140 Z" fill="url(#hcHairB)"/>' +
-      '<path d="M266 150 C280 170 296 186 306 206 M256 170 C262 190 258 212 268 236" stroke="rgba(255,200,160,.12)" stroke-width="1.3" fill="none"/>' +
-      '<path d="M266 146 C278 168 294 184 306 204" ' + rim + ' stroke-width="1.2" opacity=".55"/>' +
-      '<g class="hc-ribbon" transform="translate(254 148) rotate(-20)">' +
-        '<path d="M0 0 C-10 -10 -16 -2 -12 4 C-8 8 -3 4 0 0 Z M0 0 C10 -10 16 -2 12 4 C8 8 3 4 0 0 Z" fill="#eadbbd"/>' +
-        '<path d="M-2 2 L-7 16 L-3 15 L0 4 Z M2 2 L6 17 L9 14 L1 3 Z" fill="#dccaa6"/>' +
-        '<circle r="3" fill="#f6ebd2"/>' +
+      // 長捲髮順著背垂下
+      '<g transform="translate(-6 10)">' +
+      '<path d="M242 138 C258 152 266 172 260 192 C254 210 266 230 260 260 L322 260 C312 242 322 222 310 204 C298 186 282 168 268 142 C258 134 248 132 242 138 Z" fill="#9a5733"' + O + '/>' +
+      '<path d="M248 146 C262 166 262 186 258 204 C254 222 262 240 258 260 L276 260 C272 236 276 212 270 192 C266 172 260 156 248 146 Z" fill="#6e3a1f"/>' +
+      '<path d="M274 152 C288 172 300 190 306 210 C312 228 306 244 312 260 M266 176 C272 196 268 214 274 236" ' + o + ' opacity=".55"/>' +
+      '<path d="M282 160 C294 176 302 190 308 206" stroke="#d89262" stroke-width="3" fill="none" stroke-linecap="round"/>' +
       '</g>' +
-      // —— 椅背 ——
-      '<path d="M36 260 L36 220 C36 212 44 208 54 208 L226 208 C234 208 238 212 238 220 L238 260 Z" fill="url(#hcSeat)"/>' +
-      '<path d="M252 260 L252 220 C252 212 256 208 264 208 L372 208 C382 208 390 212 390 220 L390 260 Z" fill="url(#hcSeat)"/>' +
-      '<path d="M42 210 C46 209 50 209 54 209 L226 209 M264 209 L372 209 C376 209 380 209 384 210" stroke="rgba(255,255,255,.1)" stroke-width="2" fill="none"/>' +
-      // 中間的扶手和杯架，爆米花放在上面
-      '<rect x="236" y="214" width="18" height="46" rx="4" fill="#0e0507"/>' +
-      '<g class="hc-pop">' +
-        '<path d="M228 176 L262 176 L257 218 L233 218 Z" fill="url(#hcStripe)"/>' +
-        '<path d="M228 176 L262 176 L257 218 L233 218 Z" fill="url(#hcPopShade)"/>' +
-        '<circle cx="232" cy="173" r="5.6" fill="#e8cd8c"/><circle cx="240" cy="168" r="6.2" fill="#f3dda3"/><circle cx="249" cy="169" r="6" fill="#e2c27c"/><circle cx="257" cy="173" r="5.4" fill="#eed497"/><circle cx="245" cy="175" r="5.2" fill="#dab570"/><circle cx="236" cy="177" r="4" fill="#efd8a0"/><circle cx="254" cy="177" r="4" fill="#e6c886"/>' +
+      // 緞帶
+      '<g transform="translate(246 158) rotate(-20)">' +
+        '<path d="M0 0 C-11 -11 -18 -2 -13 4 C-9 9 -3 4 0 0 Z M0 0 C11 -11 18 -2 13 4 C9 9 3 4 0 0 Z" fill="#f3e6c6"' + O + '/>' +
+        '<path d="M-2 2 L-8 17 L-3 15 L0 4 Z M2 2 L7 18 L10 14 L1 3 Z" fill="#e2cfa6"' + o.replace('fill="none"', '') + '/>' +
+        '<circle r="3.2" fill="#fff4dc"' + O + '/>' +
       '</g>' +
-      // 兩人的手搭在扶手邊，小指之間繫著一條發光的紅線
-      '<ellipse cx="216" cy="212" rx="11" ry="6" fill="#1a1622"/>' +
-      '<ellipse cx="276" cy="212" rx="10" ry="5.5" fill="#3a302a"/>' +
-      '<path class="hc-thread" d="M224 213 C232 226 240 200 246 214 C252 228 262 204 268 213" stroke="#ff2f55" stroke-width="4" fill="none" filter="url(#hcGlow)"/>' +
-      '<path class="hc-thread" d="M224 213 C232 226 240 200 246 214 C252 228 262 204 268 213" stroke="#ffc2cd" stroke-width="1.2" fill="none"/>' +
+
+      // ===== 椅背、扶手 =====
+      '<path d="M36 260 L36 220 C36 212 44 208 54 208 L226 208 C234 208 238 212 238 220 L238 260 Z" fill="url(#hcSeat)"' + O + '/>' +
+      '<path d="M252 260 L252 220 C252 212 256 208 264 208 L372 208 C382 208 390 212 390 220 L390 260 Z" fill="url(#hcSeat)"' + O + '/>' +
+      '<path d="M46 213 L226 213 M264 213 L380 213" stroke="#c9465a" stroke-width="2" opacity=".6"/>' +
+      '<rect x="237" y="214" width="16" height="46" rx="4" fill="#12070a"/>' +
+      // 爆米花
+      '<path d="M228 176 L262 176 L257 220 L233 220 Z" fill="url(#hcStripe)"' + O + '/>' +
+      '<path d="M228 176 L234 176 L237 220 L233 220 Z" fill="rgba(0,0,0,.3)"/>' +
+      '<g' + O + '><circle cx="232" cy="172" r="5.6" fill="#f6dc96"/><circle cx="257" cy="172" r="5.4" fill="#f3d48a"/><circle cx="240" cy="166" r="6.2" fill="#fde9b4"/><circle cx="250" cy="167" r="6" fill="#f6dc96"/><circle cx="245" cy="174" r="5.2" fill="#fbe3a6"/></g>' +
+      // 手和紅線
+      '<path d="M204 212 C206 204 222 202 228 208 C230 214 222 218 212 218 C206 218 203 216 204 212 Z" fill="#c4917f"' + O + '/>' +
+      '<path d="M264 208 C270 202 284 204 288 210 C288 216 280 218 272 218 C266 218 262 214 264 208 Z" fill="#f6d2bd"' + O + '/>' +
+      '<path class="hc-thread" d="M226 212 C234 226 240 200 246 214 C252 228 260 204 266 212" stroke="#ff2f55" stroke-width="4" fill="none" filter="url(#hcGlow)"/>' +
+      '<path class="hc-thread" d="M226 212 C234 226 240 200 246 214 C252 228 260 204 266 212" stroke="#ffd0d8" stroke-width="1.3" fill="none"/>' +
       '</svg>';
   }
 
