@@ -91,16 +91,19 @@
       aud.appendChild(row);
     });
   }
-  // 布幕的布褶：k=0 在最外側。收攏後全部擠到外側約 40% 的寬度
+  // 布幕的布褶：k=0 在最外側。收好後整束布幕要完全落在螢幕外框的外面，不蓋到影片。
+  // 單位都是「螢幕外框寬度的 %」：布幕寬 56、左邊從 -4 開始，所以外框左緣在布幕座標的 4。
   function curtains() {
-    var N = 14, G = 0.16; // 收攏後只佔原本寬度的 16%
+    var N = 14, W = 56, FW = W / N * 1.7, EDGE = 4, STEP = 0.4;
     document.querySelectorAll(".curtain").forEach(function (c) {
       c.style.setProperty("--n", N);
       var html = "";
       for (var k = 0; k < N; k++) {
-        // 每條布褶要往外移的距離（以自己的寬度為單位）
-        var x = -(k * (1 - G) / 1.7) * 100;
-        html += '<div class="fold" style="--k:' + k + ";--x:" + x.toFixed(1) + "%;--od:" + ((N - 1 - k) * 0.04).toFixed(3) + "s;--t:" + rnd(5, 8).toFixed(1) + "s;--dl:" + (-rnd(0, 6)).toFixed(1) + "s;--s:" + rnd(.3, .9).toFixed(2) + 'deg"></div>';
+        var from = k * W / N;
+        var to = EDGE - FW - STEP * (N - 1 - k) - 0.6;
+        var x = (to - from) / FW * 100;
+        html += '<div class="fold" style="--k:' + k + ";--x:" + x.toFixed(1) + "%;--od:" + ((N - 1 - k) * 0.035).toFixed(3) + 's">' +
+          '<div class="cloth" style="--t:' + rnd(5, 8).toFixed(1) + "s;--dl:" + (-rnd(0, 6)).toFixed(1) + "s;--s:" + rnd(.3, .9).toFixed(2) + 'deg"></div></div>';
       }
       c.innerHTML = html + '<div class="tie"></div>';
     });
@@ -112,24 +115,24 @@
 
   // —— 開演 ——
   function start() {
-    if (cin.classList.contains("playing")) return;
-    cin.classList.add("dark", "playing");
-    setLabel(true);
-    var load = function () {
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-      f.title = (window.KG && KG.t("th.title")) || "Kotoba Go 主題曲";
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      screen.innerHTML = "";
-      screen.appendChild(f);
-    };
-    // 等布幕拉開一點再出畫面（使用者點擊的那一刻就建立 iframe，手機才允許自動播放）
-    load();
-    if (!reduce) setTimeout(function () {
-      var top = cin.querySelector(".stage").getBoundingClientRect().top + scrollY - 70;
-      if (Math.abs(scrollY - top) > 40) scrollTo({ top: top, behavior: "smooth" });
-    }, 200);
+    if (cin.classList.contains("playing") || cin.dataset.starting) return;
+    cin.dataset.starting = "1";
+    // 點擊的那一刻就建立 iframe（手機才允許自動播放），先藏在布幕後面
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    f.title = (window.KG && KG.t("th.title")) || "Kotoba Go 主題曲";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    screen.innerHTML = "";
+    screen.appendChild(f);
+    // 先把大螢幕捲到畫面中，捲完再拉開布幕（同時捲動和拉幕會卡）
+    var top = cin.querySelector(".stage").getBoundingClientRect().top + scrollY - 70;
+    var need = !reduce && Math.abs(scrollY - top) > 40;
+    if (need) scrollTo({ top: top, behavior: "smooth" });
+    setTimeout(function () {
+      cin.classList.add("dark", "playing");
+      setLabel(true);
+    }, need ? 550 : 30);
   }
   play.addEventListener("click", start);
 

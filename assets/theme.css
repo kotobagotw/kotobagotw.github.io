@@ -24,7 +24,7 @@ body.th{background:#07050c}
 .beam{position:absolute;left:50%;bottom:-40px;width:140%;height:120%;transform:translateX(-50%);z-index:2;pointer-events:none;
   background:conic-gradient(from 180deg at 50% 100%,transparent 0 160deg,rgba(255,240,210,.0) 160deg,rgba(255,240,210,.10) 172deg,rgba(255,250,235,.16) 180deg,rgba(255,240,210,.10) 188deg,transparent 200deg);
   -webkit-mask-image:linear-gradient(to top,#000 20%,transparent 62%);mask-image:linear-gradient(to top,#000 20%,transparent 62%);
-  mix-blend-mode:screen;opacity:0;transition:opacity 1.4s}
+  opacity:0;transition:opacity 1.4s}
 .cin.playing .beam{opacity:1;animation:th-flicker 3.4s infinite}
 @keyframes th-flicker{0%,100%{opacity:1}47%{opacity:.82}50%{opacity:.95}73%{opacity:.86}}
 
@@ -48,44 +48,37 @@ body.th{background:#07050c}
 .poster:focus-visible .ticket{outline:3px solid #fff;outline-offset:4px}
 
 /* 布幕 */
-/* 每邊一片布幕由多條布褶組成：開演時內側先動、往外層層收攏，下襬擺一下再停住 */
+/* 每邊一片布幕由多條布褶組成。外層 .fold 只負責平順地滑動（單一 transition，不分段），
+   內層 .cloth 負責布料的飄動與下襬擺盪，兩者分開才不會一頓一頓 */
 .curtain{position:absolute;top:-4%;bottom:-6%;width:56%;z-index:3;pointer-events:none}
 .curtain.left{left:-4%}
 .curtain.right{right:-4%}
-.fold{position:absolute;top:0;bottom:0;width:calc(100% / var(--n) * 1.7);transform-origin:50% 0;
+.fold{position:absolute;top:0;bottom:0;width:calc(100% / var(--n) * 1.7);will-change:transform;
+  transition:transform 2.8s cubic-bezier(.62,.04,.22,1) var(--od)}
+.curtain.left .fold{left:calc(100% / var(--n) * var(--k))}
+.curtain.right .fold{right:calc(100% / var(--n) * var(--k))}
+.cin.playing .curtain.left .fold{transform:translate3d(var(--x),0,0)}
+.cin.playing .curtain.right .fold{transform:translate3d(calc(var(--x) * -1),0,0)}
+.cloth{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;
   background:
     linear-gradient(180deg,rgba(0,0,0,.45),transparent 14%,transparent 82%,rgba(0,0,0,.55)),
     linear-gradient(90deg,#4a0711 0%,#8e1426 18%,#c9233b 42%,#e0374f 50%,#b81c33 62%,#7a0f1f 84%,#4a0711 100%);
-  border-radius:0 0 46% 46%/0 0 6% 6%;
-  box-shadow:-6px 0 14px rgba(0,0,0,.35);
-  will-change:transform}
-.curtain.left .fold{left:calc(100% / var(--n) * var(--k))}
-.curtain.right .fold{right:calc(100% / var(--n) * var(--k));box-shadow:6px 0 14px rgba(0,0,0,.35)}
-/* 待機：布輕輕飄 */
-.fold{animation:th-idle var(--t,6s) ease-in-out var(--dl,0s) infinite}
+  border-radius:0 0 46% 46%/0 0 6% 6%;box-shadow:-6px 0 14px rgba(0,0,0,.35);
+  animation:th-idle var(--t,6s) ease-in-out var(--dl,0s) infinite}
+.curtain.right .cloth{box-shadow:6px 0 14px rgba(0,0,0,.35)}
 @keyframes th-idle{50%{transform:skewX(var(--s,.6deg))}}
-/* 開演 */
-.cin.playing .curtain.left .fold{animation:th-open-l 3s cubic-bezier(.45,0,.2,1) var(--od) both}
-.cin.playing .curtain.right .fold{animation:th-open-r 3s cubic-bezier(.45,0,.2,1) var(--od) both}
-@keyframes th-open-l{
-  0%{transform:translateX(0) skewX(0)}
-  55%{transform:translateX(calc(var(--x) * 1.03)) skewX(5deg)}
-  75%{transform:translateX(var(--x)) skewX(-2deg)}
-  90%{transform:translateX(var(--x)) skewX(.8deg)}
-  100%{transform:translateX(var(--x)) skewX(0)}}
-@keyframes th-open-r{
-  0%{transform:translateX(0) skewX(0)}
-  55%{transform:translateX(calc(var(--x) * -1.03)) skewX(-5deg)}
-  75%{transform:translateX(calc(var(--x) * -1)) skewX(2deg)}
-  90%{transform:translateX(calc(var(--x) * -1)) skewX(-.8deg)}
-  100%{transform:translateX(calc(var(--x) * -1)) skewX(0)}}
+/* 拉動時下襬往後拖一點，停下來時輕輕回擺 */
+.cin.playing .curtain.left .cloth{animation:th-swing-l 3.6s ease-in-out var(--od) both}
+.cin.playing .curtain.right .cloth{animation:th-swing-r 3.6s ease-in-out var(--od) both}
+@keyframes th-swing-l{0%{transform:skewX(0)}35%{transform:skewX(3deg)}68%{transform:skewX(-1.2deg)}86%{transform:skewX(.4deg)}100%{transform:skewX(0)}}
+@keyframes th-swing-r{0%{transform:skewX(0)}35%{transform:skewX(-3deg)}68%{transform:skewX(1.2deg)}86%{transform:skewX(-.4deg)}100%{transform:skewX(0)}}
 /* 收攏後綁上金色繫帶 */
-.tie{position:absolute;top:60%;height:3.2%;width:19%;opacity:0;z-index:2;border-radius:3px;
+.tie{position:absolute;top:60%;height:3.2%;width:22%;opacity:0;z-index:2;border-radius:3px;
   background:linear-gradient(#ffe9a8,#c8922f 60%,#8a5a12);box-shadow:0 3px 8px rgba(0,0,0,.55);transition:opacity .5s 2.8s}
-.curtain.left .tie{left:-4%}
-.curtain.right .tie{right:-4%}
+.curtain.left .tie{left:-14%}
+.curtain.right .tie{right:-14%}
 .cin.playing .tie{opacity:1}
-@media (prefers-reduced-motion:reduce){.fold{animation:none!important}.cin.playing .curtain.left .fold{transform:translateX(var(--x))}.cin.playing .curtain.right .fold{transform:translateX(calc(var(--x) * -1))}}
+@media (prefers-reduced-motion:reduce){.fold{transition:none}.cloth{animation:none!important}}
 
 /* 觀眾 */
 .audience{position:relative;z-index:4;height:clamp(150px,26vw,300px);margin:-6px -16px 0;pointer-events:none}
