@@ -206,47 +206,6 @@
    }
   },
   {
-   "id": "tianling-zh15",
-   "src": "assets/ads/tianling-zh15.mp4",
-   "poster": "assets/ads/tianling-zh15.webp",
-   "duration": 15,
-   "color": "#9d0b0a",
-   "title": {
-    "zh-Hant": "天靈靈・地靈靈（中文版）",
-    "zh-Hans": "天灵灵・地灵灵（中文版）",
-    "en": "Spirits of Heaven and Earth (Mandarin)",
-    "ja": "天霊霊・地霊霊（中国語版）",
-    "ko": "천령령・지령령 (중국어판)",
-    "fr": "Esprits du ciel et de la terre (mandarin)",
-    "de": "Geister von Himmel und Erde (Mandarin)",
-    "es": "Espíritus del cielo y la tierra (mandarín)",
-    "it": "Spiriti del cielo e della terra (mandarino)",
-    "pt": "Espíritos do céu e da terra (mandarim)",
-    "ru": "Духи неба и земли (на китайском)",
-    "vi": "Thiên linh linh, địa linh linh (tiếng Hoa)",
-    "th": "เทียนหลิงหลิง ตี้หลิงหลิง (ภาษาจีนกลาง)",
-    "id": "Roh Langit dan Bumi (Mandarin)",
-    "ar": "أرواح السماء والأرض (بالصينية)"
-   },
-   "desc": {
-    "zh-Hant": "日、月、花、火、水，一隻隻字靈在法陣中現身，再被封進書裡。",
-    "zh-Hans": "日、月、花、火、水，一只只字灵在法阵中现身，再被封进书里。",
-    "en": "Sun, moon, flower, fire, water: one by one the word spirits appear in the circle and are sealed into the book.",
-    "ja": "日・月・花・火・水。字霊が次々と魔法陣に現れ、本の中に封印される。",
-    "ko": "해, 달, 꽃, 불, 물. 글자 정령이 하나씩 법진에 나타나 책 속에 봉인돼요.",
-    "fr": "Soleil, lune, fleur, feu, eau : les esprits-mots apparaissent un à un dans le cercle, puis sont scellés dans le livre.",
-    "de": "Sonne, Mond, Blume, Feuer, Wasser: Ein Wortgeist nach dem anderen erscheint im Kreis und wird ins Buch versiegelt.",
-    "es": "Sol, luna, flor, fuego, agua: los espíritus aparecen uno a uno en el círculo y quedan sellados en el libro.",
-    "it": "Sole, luna, fiore, fuoco, acqua: gli spiriti appaiono uno a uno nel cerchio e vengono sigillati nel libro.",
-    "pt": "Sol, lua, flor, fogo, água: os espíritos aparecem um a um no círculo e são selados no livro.",
-    "ru": "Солнце, луна, цветок, огонь, вода — духи слов один за другим появляются в круге и запечатываются в книгу.",
-    "vi": "Nhật, nguyệt, hoa, hỏa, thủy: từng tinh linh chữ hiện ra trong pháp trận rồi bị phong ấn vào sách.",
-    "th": "อาทิตย์ จันทร์ ดอกไม้ ไฟ น้ำ วิญญาณตัวอักษรปรากฏในวงเวททีละตัว แล้วถูกผนึกลงในหนังสือ",
-    "id": "Matahari, bulan, bunga, api, air: roh kata muncul satu per satu di lingkaran lalu disegel ke dalam buku.",
-    "ar": "شمس، قمر، زهرة، نار، ماء: تظهر أرواح الكلمات واحدةً تلو الأخرى في الدائرة ثم تُختم داخل الكتاب."
-   }
-  },
-  {
    "id": "yuelao15",
    "src": "assets/ads/yuelao15.mp4",
    "poster": "assets/ads/yuelao15.webp",
@@ -326,6 +285,47 @@
     "th": "พลิกหน้าหนังสือ วิญญาณตัวอักษรก็กระโดดออกมา แล้วเดินขึ้นบันไดซากุระทีละขั้น",
     "id": "Balik halaman, roh kata melompat keluar dan menaiki tangga bunga sakura satu per satu.",
     "ar": "اقلب الصفحة فتقفز أرواح الكلمات وتصعد درجًا من أزهار الكرز درجةً درجة."
+   }
+  },
+  {
+   "id": "tianling-zh15",
+   "src": "assets/ads/tianling-zh15.mp4",
+   "poster": "assets/ads/tianling-zh15.webp",
+   "duration": 15,
+   "color": "#7a1f3d",
+   "title": {
+    "zh-Hant": "天靈靈・地靈靈（台語版）",
+    "zh-Hans": "天灵灵・地灵灵（台语版）",
+    "en": "Spirits of Heaven and Earth (Taiwanese Hokkien)",
+    "ja": "天霊霊・地霊霊（台湾語版）",
+    "ko": "천령령・지령령 (대만어판)",
+    "fr": "Esprits du ciel et de la terre (hokkien taïwanais)",
+    "de": "Geister von Himmel und Erde (Taiwanisch)",
+    "es": "Espíritus del cielo y la tierra (hokkien taiwanés)",
+    "it": "Spiriti del cielo e della terra (hokkien taiwanese)",
+    "pt": "Espíritos do céu e da terra (hokkien taiwanês)",
+    "ru": "Духи неба и земли (тайваньский)",
+    "vi": "Thiên linh linh, địa linh linh (tiếng Đài)",
+    "th": "เทียนหลิงหลิง ตี้หลิงหลิง (ภาษาไต้หวัน)",
+    "id": "Roh Langit dan Bumi (Hokkien Taiwan)",
+    "ar": "أرواح السماء والأرض (التايوانية)"
+   },
+   "desc": {
+    "zh-Hant": "日、月、花、火、水，一隻隻字靈在法陣中現身，再被封進書裡。",
+    "zh-Hans": "日、月、花、火、水，一只只字灵在法阵中现身，再被封进书里。",
+    "en": "Sun, moon, flower, fire, water: one by one the word spirits appear in the circle and are sealed into the book.",
+    "ja": "日・月・花・火・水。字霊が次々と魔法陣に現れ、本の中に封印される。",
+    "ko": "해, 달, 꽃, 불, 물. 글자 정령이 하나씩 법진에 나타나 책 속에 봉인돼요.",
+    "fr": "Soleil, lune, fleur, feu, eau : les esprits-mots apparaissent un à un dans le cercle, puis sont scellés dans le livre.",
+    "de": "Sonne, Mond, Blume, Feuer, Wasser: Ein Wortgeist nach dem anderen erscheint im Kreis und wird ins Buch versiegelt.",
+    "es": "Sol, luna, flor, fuego, agua: los espíritus aparecen uno a uno en el círculo y quedan sellados en el libro.",
+    "it": "Sole, luna, fiore, fuoco, acqua: gli spiriti appaiono uno a uno nel cerchio e vengono sigillati nel libro.",
+    "pt": "Sol, lua, flor, fogo, água: os espíritos aparecem um a um no círculo e são selados no livro.",
+    "ru": "Солнце, луна, цветок, огонь, вода — духи слов один за другим появляются в круге и запечатываются в книгу.",
+    "vi": "Nhật, nguyệt, hoa, hỏa, thủy: từng tinh linh chữ hiện ra trong pháp trận rồi bị phong ấn vào sách.",
+    "th": "อาทิตย์ จันทร์ ดอกไม้ ไฟ น้ำ วิญญาณตัวอักษรปรากฏในวงเวททีละตัว แล้วถูกผนึกลงในหนังสือ",
+    "id": "Matahari, bulan, bunga, api, air: roh kata muncul satu per satu di lingkaran lalu disegel ke dalam buku.",
+    "ar": "شمس، قمر، زهرة، نار، ماء: تظهر أرواح الكلمات واحدةً تلو الأخرى في الدائرة ثم تُختم داخل الكتاب."
    }
   },
   {
