@@ -48,7 +48,7 @@ body.th{background:#07050c}
 .poster:focus-visible .ticket{outline:3px solid #fff;outline-offset:4px}
 
 /* 布幕 */
-.curtain{position:absolute;top:-4%;bottom:-6%;width:52%;z-index:3;pointer-events:none;
+.curtain{position:absolute;top:-6%;bottom:-6%;width:52%;z-index:3;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 80%,rgba(0,0,0,.5)),
     repeating-linear-gradient(90deg,#5e0a17 0,#a3162b 3.5%,#d42a42 5%,#a3162b 6.5%,#5e0a17 10%);
@@ -58,11 +58,8 @@ body.th{background:#07050c}
 /* 一開始半掩，開演後完全拉開 */
 .curtain.left{transform:translateX(-62%) scaleX(.9)}
 .curtain.right{transform:translateX(62%) scaleX(.9)}
-.cin.playing .curtain.left{transform:translateX(-96%) scaleX(.35)}
-.cin.playing .curtain.right{transform:translateX(96%) scaleX(.35)}
-.valance{position:absolute;left:-4%;right:-4%;top:-7%;height:12%;z-index:4;border-radius:0 0 50% 50%/0 0 100% 100%;
-  background:repeating-linear-gradient(90deg,#6d0c1b 0,#b81c33 2%,#6d0c1b 4%);
-  box-shadow:0 8px 20px rgba(0,0,0,.6),inset 0 -6px 0 #c8922f}
+.cin.playing .curtain.left{transform:translateX(-14%) scaleX(.16)}
+.cin.playing .curtain.right{transform:translateX(14%) scaleX(.16)}
 
 /* 觀眾 */
 .audience{position:relative;z-index:4;height:clamp(150px,26vw,300px);margin:-6px -16px 0;pointer-events:none}
@@ -96,3 +93,8 @@ body.th{background:#07050c}
   .tri{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}
 }
 @media (prefers-reduced-motion:reduce){.curtain{transition:none}}
+.curtain::after{content:"";position:absolute;left:0;right:0;top:58%;height:3.5%;opacity:0;transition:opacity .6s 1.6s;
+  background:linear-gradient(#ffe9a8,#c8922f 60%,#8a5a12);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.cin.playing .curtain::after{opacity:1}
+.curtain.left{border-radius:0 0 30% 0}
+.curtain.right{border-radius:0 0 0 30%}
