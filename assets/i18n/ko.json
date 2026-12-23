@@ -605,5 +605,19 @@
  "nav.social": "SNS",
  "soc.title": "Kotoba Go 팔로우",
  "soc.sub": "새 영상, 새 기능, 학습 팁을 가장 먼저.",
- "soc.all": "모든 공식 링크 →"
+ "soc.all": "모든 공식 링크 →",
+ "nav.theme": "주제가",
+ "lk.theme": "주제가",
+ "lk.themeSub": "극장 큰 스크린으로 보기",
+ "th.metaTitle": "Kotoba Go | 주제가",
+ "th.metaDesc": "Kotoba Go 공식 주제가를 모두와 함께 큰 스크린으로.",
+ "th.now": "NOW SHOWING ・ 상영 중",
+ "th.title": "Kotoba Go 주제가",
+ "th.play": "주제가 재생",
+ "th.playBtn": "상영 시작",
+ "th.hint": "「상영 시작」을 누르면 조명이 꺼지고 막이 열리며 재생됩니다.",
+ "th.lights": "불 켜기",
+ "th.lightsOff": "불 끄기",
+ "th.onYt": "YouTube에서 보기",
+ "th.sub": "채널 구독"
 }

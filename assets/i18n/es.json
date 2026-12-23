@@ -605,5 +605,19 @@
  "nav.social": "Redes",
  "soc.title": "Sigue a Kotoba Go",
  "soc.sub": "Nuevos vídeos, funciones y consejos, antes que nadie.",
- "soc.all": "Todos los enlaces oficiales →"
+ "soc.all": "Todos los enlaces oficiales →",
+ "nav.theme": "Tema",
+ "lk.theme": "Tema principal",
+ "lk.themeSub": "Míralo en la gran pantalla",
+ "th.metaTitle": "Kotoba Go | Tema principal",
+ "th.metaDesc": "El tema oficial de Kotoba Go, en la gran pantalla con todos.",
+ "th.now": "EN CARTELERA",
+ "th.title": "Tema de Kotoba Go",
+ "th.play": "Reproducir el tema",
+ "th.playBtn": "Función",
+ "th.hint": "Pulsa «Función»: se apagan las luces, se abre el telón y empieza.",
+ "th.lights": "Encender luces",
+ "th.lightsOff": "Apagar luces",
+ "th.onYt": "Ver en YouTube",
+ "th.sub": "Suscribirse"
 }

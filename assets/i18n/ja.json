@@ -605,5 +605,19 @@
  "nav.social": "SNS",
  "soc.title": "Kotoba Go をフォロー",
  "soc.sub": "新しい動画・新機能・学習のコツをいち早くお届け。",
- "soc.all": "公式リンク一覧 →"
+ "soc.all": "公式リンク一覧 →",
+ "nav.theme": "主題歌",
+ "lk.theme": "主題歌",
+ "lk.themeSub": "映画館の大スクリーンで見る",
+ "th.metaTitle": "Kotoba Go｜主題歌",
+ "th.metaDesc": "Kotoba Go 公式主題歌を、みんなと大スクリーンで。",
+ "th.now": "NOW SHOWING ・ 上映中",
+ "th.title": "Kotoba Go 主題歌",
+ "th.play": "主題歌を再生",
+ "th.playBtn": "開演",
+ "th.hint": "「開演」を押すと照明が落ち、幕が開いて上映が始まります。",
+ "th.lights": "明かりをつける",
+ "th.lightsOff": "明かりを消す",
+ "th.onYt": "YouTube で見る",
+ "th.sub": "チャンネル登録"
 }

@@ -605,5 +605,19 @@
  "nav.social": "Social",
  "soc.title": "Follow Kotoba Go",
  "soc.sub": "New videos, new features and study tips, first.",
- "soc.all": "All official links →"
+ "soc.all": "All official links →",
+ "nav.theme": "Theme song",
+ "lk.theme": "Theme song",
+ "lk.themeSub": "Watch it on the big cinema screen",
+ "th.metaTitle": "Kotoba Go | Theme song",
+ "th.metaDesc": "The official Kotoba Go theme song, on the big screen with everyone.",
+ "th.now": "NOW SHOWING",
+ "th.title": "Kotoba Go Theme Song",
+ "th.play": "Play the theme song",
+ "th.playBtn": "Showtime",
+ "th.hint": "Press Showtime: the lights dim, the curtains open and the film begins.",
+ "th.lights": "Lights on",
+ "th.lightsOff": "Lights off",
+ "th.onYt": "Watch on YouTube",
+ "th.sub": "Subscribe"
 }

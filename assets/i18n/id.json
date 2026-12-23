@@ -605,5 +605,19 @@
  "nav.social": "Sosial",
  "soc.title": "Ikuti Kotoba Go",
  "soc.sub": "Video, fitur, dan tips belajar terbaru lebih dulu.",
- "soc.all": "Semua tautan resmi →"
+ "soc.all": "Semua tautan resmi →",
+ "nav.theme": "Lagu tema",
+ "lk.theme": "Lagu tema",
+ "lk.themeSub": "Tonton di layar lebar bioskop",
+ "th.metaTitle": "Kotoba Go | Lagu tema",
+ "th.metaDesc": "Lagu tema resmi Kotoba Go di layar lebar bersama semua.",
+ "th.now": "SEDANG TAYANG",
+ "th.title": "Lagu Tema Kotoba Go",
+ "th.play": "Putar lagu tema",
+ "th.playBtn": "Mulai tayang",
+ "th.hint": "Tekan «Mulai tayang»: lampu meredup, tirai terbuka, film dimulai.",
+ "th.lights": "Nyalakan lampu",
+ "th.lightsOff": "Matikan lampu",
+ "th.onYt": "Tonton di YouTube",
+ "th.sub": "Berlangganan"
 }

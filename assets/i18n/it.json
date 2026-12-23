@@ -605,5 +605,19 @@
  "nav.social": "Social",
  "soc.title": "Segui Kotoba Go",
  "soc.sub": "Nuovi video, funzioni e consigli, per primo.",
- "soc.all": "Tutti i link ufficiali →"
+ "soc.all": "Tutti i link ufficiali →",
+ "nav.theme": "Sigla",
+ "lk.theme": "Sigla",
+ "lk.themeSub": "Guardala sul grande schermo",
+ "th.metaTitle": "Kotoba Go | Sigla",
+ "th.metaDesc": "La sigla ufficiale di Kotoba Go, sul grande schermo con tutti.",
+ "th.now": "ORA IN SALA",
+ "th.title": "Sigla di Kotoba Go",
+ "th.play": "Riproduci la sigla",
+ "th.playBtn": "Si va in scena",
+ "th.hint": "Premi «Si va in scena»: luci spente, sipario aperto, si parte.",
+ "th.lights": "Accendi",
+ "th.lightsOff": "Spegni",
+ "th.onYt": "Guarda su YouTube",
+ "th.sub": "Iscriviti"
 }

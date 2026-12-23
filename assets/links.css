@@ -138,3 +138,4 @@ body.lk{
 .lk-fnav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:26px;font-size:13px}
 .lk-fnav a{color:#d9cfb4;text-decoration:none}
 .lk-fnav a:hover{color:#f5d27a}
+.lk-theme{--c1:#8a1020;--c2:#3a0610;--glow:rgba(255,80,110,.5)}

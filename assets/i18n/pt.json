@@ -605,5 +605,19 @@
  "nav.social": "Redes",
  "soc.title": "Siga o Kotoba Go",
  "soc.sub": "Novos vídeos, recursos e dicas em primeira mão.",
- "soc.all": "Todos os links oficiais →"
+ "soc.all": "Todos os links oficiais →",
+ "nav.theme": "Tema",
+ "lk.theme": "Música-tema",
+ "lk.themeSub": "Assista na telona do cinema",
+ "th.metaTitle": "Kotoba Go | Música-tema",
+ "th.metaDesc": "A música-tema oficial do Kotoba Go, na telona com todo mundo.",
+ "th.now": "EM CARTAZ",
+ "th.title": "Tema do Kotoba Go",
+ "th.play": "Tocar a música-tema",
+ "th.playBtn": "Sessão",
+ "th.hint": "Toque em «Sessão»: as luzes apagam, a cortina abre e começa.",
+ "th.lights": "Acender luzes",
+ "th.lightsOff": "Apagar luzes",
+ "th.onYt": "Ver no YouTube",
+ "th.sub": "Inscrever-se"
 }

@@ -605,5 +605,19 @@
  "nav.social": "Mạng xã hội",
  "soc.title": "Theo dõi Kotoba Go",
  "soc.sub": "Video mới, tính năng mới và mẹo học sớm nhất.",
- "soc.all": "Tất cả liên kết chính thức →"
+ "soc.all": "Tất cả liên kết chính thức →",
+ "nav.theme": "Nhạc chủ đề",
+ "lk.theme": "Nhạc chủ đề",
+ "lk.themeSub": "Xem trên màn hình rạp chiếu phim",
+ "th.metaTitle": "Kotoba Go | Nhạc chủ đề",
+ "th.metaDesc": "Nhạc chủ đề chính thức của Kotoba Go trên màn hình lớn.",
+ "th.now": "ĐANG CHIẾU",
+ "th.title": "Nhạc chủ đề Kotoba Go",
+ "th.play": "Phát nhạc chủ đề",
+ "th.playBtn": "Bắt đầu chiếu",
+ "th.hint": "Nhấn «Bắt đầu chiếu»: đèn tắt, rèm mở và phim bắt đầu.",
+ "th.lights": "Bật đèn",
+ "th.lightsOff": "Tắt đèn",
+ "th.onYt": "Xem trên YouTube",
+ "th.sub": "Đăng ký kênh"
 }

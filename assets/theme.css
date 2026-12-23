@@ -1,0 +1,98 @@
+/* 主題曲：電影院 */
+body.th{background:#07050c}
+.cin{position:relative;min-height:100vh;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 18%,#3a1424 0,#14080f 55%,#07050c 100%);
+  transition:background 1.2s}
+.cin.dark{background:radial-gradient(80% 60% at 50% 18%,#1a0a12 0,#07040a 55%,#030205 100%)}
+
+/* 招牌 */
+.marquee{position:relative;z-index:3;max-width:640px;margin:22px 12px 0;padding:10px 20px 12px;text-align:center;
+  border-radius:16px;background:linear-gradient(#2a0d18,#170710);border:2px solid #c8922f;
+  box-shadow:0 0 0 4px #2a0d18,0 0 30px rgba(245,196,81,.35),inset 0 0 20px rgba(0,0,0,.6);transition:opacity 1s}
+.cin.dark .marquee{opacity:.35}
+.marquee .now{font-size:12px;letter-spacing:.3em;color:#ff8fa3;font-weight:800;text-shadow:0 0 8px #ff3b6b}
+.marquee h1{margin-top:2px;font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:.06em;
+  background:linear-gradient(100deg,#fff6d6,#f5c451 40%,#fff 50%,#f5c451 60%,#c8922f);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:lk-shine 5s linear infinite}
+.bulbs{height:10px;margin:4px 0;
+  background:radial-gradient(circle,#ffe9a8 0 2.6px,rgba(255,200,80,.25) 3.5px,transparent 5px) 0 50%/18px 10px repeat-x;
+  animation:th-bulb 1s steps(2) infinite}
+@keyframes th-bulb{50%{background-position:9px 50%}}
+
+/* 放映廳 */
+.hall{position:relative;max-width:1180px;margin:0 auto;padding:26px 16px 0;perspective:1200px}
+.beam{position:absolute;left:50%;bottom:-40px;width:140%;height:120%;transform:translateX(-50%);z-index:2;pointer-events:none;
+  background:conic-gradient(from 180deg at 50% 100%,transparent 0 160deg,rgba(255,240,210,.0) 160deg,rgba(255,240,210,.10) 172deg,rgba(255,250,235,.16) 180deg,rgba(255,240,210,.10) 188deg,transparent 200deg);
+  -webkit-mask-image:linear-gradient(to top,#000 20%,transparent 62%);mask-image:linear-gradient(to top,#000 20%,transparent 62%);
+  mix-blend-mode:screen;opacity:0;transition:opacity 1.4s}
+.cin.playing .beam{opacity:1;animation:th-flicker 3.4s infinite}
+@keyframes th-flicker{0%,100%{opacity:1}47%{opacity:.82}50%{opacity:.95}73%{opacity:.86}}
+
+.stage{position:relative;z-index:1}
+.screen-frame{position:relative;width:min(100%,1000px);margin:0 auto;aspect-ratio:16/9;padding:1.4%;
+  border-radius:10px;background:#0c0a0e;
+  box-shadow:0 0 0 2px #2a2228,0 30px 80px rgba(0,0,0,.8),0 0 120px rgba(255,220,180,.10);
+  transform:rotateX(4deg);transform-origin:50% 100%}
+.cin.playing .screen-frame{box-shadow:0 0 0 2px #2a2228,0 30px 80px rgba(0,0,0,.8),0 0 160px rgba(200,220,255,.28)}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px;background:#000}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000;display:block}
+.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(1.1);transition:filter .4s,transform 6s}
+.poster:hover img{filter:brightness(.85);transform:scale(1.04)}
+.ticket{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;
+  padding:16px 30px 16px 22px;border-radius:999px;color:#2a1a00;font-size:clamp(18px,2.6vw,26px);font-weight:900;letter-spacing:.1em;
+  background:linear-gradient(135deg,#ffe9a8,#f5c451 50%,#c8862a);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 6px rgba(245,196,81,.25),0 0 40px rgba(245,196,81,.55);
+  animation:th-pulse 2.2s ease-in-out infinite}
+@keyframes th-pulse{50%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 14px rgba(245,196,81,.12),0 0 60px rgba(245,196,81,.75)}}
+.tri{width:0;height:0;border-left:20px solid #8a1020;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.poster:focus-visible .ticket{outline:3px solid #fff;outline-offset:4px}
+
+/* 布幕 */
+.curtain{position:absolute;top:-4%;bottom:-6%;width:52%;z-index:3;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 80%,rgba(0,0,0,.5)),
+    repeating-linear-gradient(90deg,#5e0a17 0,#a3162b 3.5%,#d42a42 5%,#a3162b 6.5%,#5e0a17 10%);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6);transition:transform 2.2s cubic-bezier(.6,.05,.25,1)}
+.curtain.left{left:-2%;transform-origin:0 0;border-radius:0 0 40% 0}
+.curtain.right{right:-2%;transform-origin:100% 0;border-radius:0 0 0 40%}
+/* 一開始半掩，開演後完全拉開 */
+.curtain.left{transform:translateX(-62%) scaleX(.9)}
+.curtain.right{transform:translateX(62%) scaleX(.9)}
+.cin.playing .curtain.left{transform:translateX(-96%) scaleX(.35)}
+.cin.playing .curtain.right{transform:translateX(96%) scaleX(.35)}
+.valance{position:absolute;left:-4%;right:-4%;top:-7%;height:12%;z-index:4;border-radius:0 0 50% 50%/0 0 100% 100%;
+  background:repeating-linear-gradient(90deg,#6d0c1b 0,#b81c33 2%,#6d0c1b 4%);
+  box-shadow:0 8px 20px rgba(0,0,0,.6),inset 0 -6px 0 #c8922f}
+
+/* 觀眾 */
+.audience{position:relative;z-index:4;height:clamp(150px,26vw,300px);margin:-6px -16px 0;pointer-events:none}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.seat{position:relative;flex:0 0 auto;transform-origin:50% 100%}
+.seat svg{display:block;width:100%;height:auto}
+.seat.sway{animation:th-sway var(--d,5s) ease-in-out var(--dl,0s) infinite}
+@keyframes th-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(var(--a,1.5deg))}60%{transform:rotate(calc(var(--a,1.5deg) * -1))}}
+.cin.playing .seat.bob{animation:th-bob .9s ease-in-out var(--dl,0s) infinite}
+@keyframes th-bob{50%{transform:translateY(3px) rotate(var(--a,1deg))}}
+/* 螢幕的光打在觀眾頭上 */
+.seat .rim{opacity:0;transition:opacity 1.4s}
+.cin.playing .seat .rim{opacity:1}
+
+/* 下方 */
+.below{position:relative;z-index:5;text-align:center;padding:18px 16px 0;background:linear-gradient(transparent,#07050c 40%)}
+.hint{color:#bfb39a;font-size:14px}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.act{font:inherit;font-size:14px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;
+  color:#f5d27a;background:rgba(255,255,255,.06);border:1px solid rgba(245,196,81,.4)}
+.act:hover{background:rgba(245,196,81,.15)}
+.act.yt{background:linear-gradient(135deg,#ff2d2d,#9c0b16);color:#fff;border-color:transparent}
+.cin .lk-fnav{position:relative;z-index:5}
+.cin .lk-foot{position:relative;z-index:5;padding-bottom:28px}
+
+@media (min-width:664px){.marquee{margin:22px auto 0}}
+@media (max-width:600px){
+  .hall{padding-top:18px}
+  .screen-frame{transform:none}
+  .ticket{padding:12px 22px 12px 16px}
+  .tri{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}
+}
+@media (prefers-reduced-motion:reduce){.curtain{transition:none}}
