@@ -99,6 +99,16 @@
   // 進頁面約一秒後自動拉開布幕、開始播放
   setTimeout(start, 1000);
 
+  // 往下捲離開電影院時，影片縮成右下角的小視窗繼續播；捲回來再放回大螢幕（iframe 不搬家，不會重新載入）
+  var stageEl = cin.querySelector(".stage");
+  if ("IntersectionObserver" in window && stageEl) {
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      var away = e.intersectionRatio < 0.35 && e.boundingClientRect.top < 0;
+      cin.classList.toggle("mini", away && cin.classList.contains("playing"));
+    }, { threshold: [0, 0.35, 0.6] }).observe(stageEl);
+  }
+
   // —— 歌詞 ——
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function ruby(t) {
@@ -128,11 +138,11 @@
       secs.forEach(function (x) { io.observe(x); });
     } else secs.forEach(function (x) { x.classList.add("in"); });
   }
-  // 卡拉 OK：有 TH_TIMES 才會跟著亮；字幕顯示在大螢幕下方
+  // 卡拉 OK：有 TH_TIMES 才會跟著亮；字幕顯示在大螢幕下方，一次一行（只放日文翻譯和假名）
   var T = window.TH_TIMES, sub = document.getElementById("sub"), cur = -1;
   function lineHtml(ln) {
     if (ln.brand) return '<span class="sb">' + esc(ln.o) + "</span>";
-    return (ln.o ? '<span class="so">' + esc(ln.o) + "</span>" : "") + '<span class="sj" lang="ja">' + ruby(ln.j) + "</span>";
+    return '<span class="sj" lang="ja">' + ruby(ln.j) + "</span>";
   }
   function tick() {
     if (T && T.length && cin.classList.contains("playing")) {
