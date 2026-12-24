@@ -4,7 +4,6 @@
   var cin = document.getElementById("cin");
   var screen = document.getElementById("screen");
   var play = document.getElementById("play");
-  var lights = document.getElementById("lights");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -53,16 +52,8 @@
     if (need) scrollTo({ top: top, behavior: "smooth" });
     setTimeout(function () {
       cin.classList.add("dark", "playing");
-      setLabel(true);
     }, need ? 550 : 30);
   }
   play.addEventListener("click", start);
 
-  // 燈暗時按鈕寫「開燈」，燈亮時寫「關燈」；換語言時也跟著狀態
-  function setLabel(dark) {
-    var k = dark ? "th.lights" : "th.lightsOff";
-    lights.setAttribute("data-i", k);
-    lights.textContent = (window.KG && KG.t(k)) || (dark ? "開燈" : "關燈");
-  }
-  lights.addEventListener("click", function () { setLabel(cin.classList.toggle("dark")); });
 })();

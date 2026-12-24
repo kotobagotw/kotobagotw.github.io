@@ -55,25 +55,6 @@ body.th{background:#07050c}
 @keyframes th-swing-r{0%{transform:skewX(0)}35%{transform:skewX(-1.8deg)}68%{transform:skewX(.7deg)}86%{transform:skewX(-.25deg)}100%{transform:skewX(0)}}
 @media (prefers-reduced-motion:reduce){.fold{transition:none}.cloth{animation:none!important}}
 
-/* 下方 */
-.acts{position:relative;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
-.side{display:contents}
-/* 寬一點的螢幕：按鈕擺在最後一排情侶的兩旁（關燈在左邊，YouTube、訂閱在右邊） */
-@media (min-width:860px){
-  .acts{position:static;margin:0}
-  .side{display:flex;flex-direction:column;align-items:stretch;gap:10px;position:absolute;top:80%;transform:translateY(-50%);width:20%;z-index:7}
-  .side-l{right:67%}
-  .side-r{left:69%}
-  .side .act{text-align:center;padding:11px 12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.55);backdrop-filter:blur(4px);background:rgba(10,6,14,.65)}
-  .side .act.yt{background:linear-gradient(135deg,#ff2d2d,#9c0b16)}
-}
-
-
-.act{font:inherit;font-size:14px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;
-  color:#f5d27a;background:rgba(255,255,255,.06);border:1px solid rgba(245,196,81,.4)}
-.act:hover{background:rgba(245,196,81,.15)}
-.act.yt{background:linear-gradient(135deg,#ff2d2d,#9c0b16);color:#fff;border-color:transparent}
-
 /* 開演按鈕浮在合起來的布幕上 */
 .ticket{z-index:6;transition:opacity .4s,transform .4s}
 .cin.playing .ticket{opacity:0;transform:translate(-50%,-50%) scale(.8)}
