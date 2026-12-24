@@ -7,12 +7,12 @@ body.th{background:#07050c}
 
 /* 放映廳：整間電影院是一張插畫，影片放在插畫裡的大螢幕上 */
 .hall{position:relative;max-width:1000px;margin:0 auto;padding:16px 16px 0}
-.theatre{position:relative;width:min(100%,calc((100vh - 110px) * 1.307));margin:0 auto}
+.theatre{position:relative;width:min(100%,calc((100vh - 110px) * 1.232));margin:0 auto}
 .pic{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)}
 .th-bg{display:block;width:100%;height:auto;filter:brightness(1);transition:filter 1.5s}
 .cin.dark .th-bg{filter:brightness(.72)}
 /* 插畫裡大螢幕的位置（以插畫寬高的 % 表示） */
-.stage{position:absolute;left:22.69%;top:13.07%;width:54.4%;height:31.71%;overflow:hidden;background:#000;z-index:1}
+.stage{position:absolute;left:13.4%;top:10.34%;width:72.9%;height:40.02%;overflow:hidden;background:#000;z-index:1}
 .screen{position:absolute;inset:0;overflow:hidden;background:#000}
 .screen iframe{position:absolute;top:0;bottom:0;left:50%;height:100%;width:auto;aspect-ratio:16/9;transform:translateX(-50%);border:0}
 .poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:transparent;display:block;z-index:5}
@@ -60,15 +60,16 @@ body.th{background:#07050c}
 .hint{color:#bfb39a;font-size:14px}
 .acts{position:relative;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
 .side{display:contents}
-/* 寬一點的螢幕：按鈕擺在插畫裡大螢幕的左右兩側 */
+/* 寬一點的螢幕：按鈕擺在最後一排情侶的兩旁（關燈在左邊，YouTube、訂閱在右邊） */
 @media (min-width:860px){
   .acts{position:static;margin:0}
-  .side{display:flex;flex-direction:column;align-items:stretch;gap:10px;position:absolute;top:28.9%;transform:translateY(-50%);width:16%;z-index:7}
-  .side-l{left:3.5%}
-  .side-r{right:3.5%}
-  .side .act{text-align:center;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.55);backdrop-filter:blur(4px);background:rgba(10,6,14,.6)}
+  .side{display:flex;flex-direction:column;align-items:stretch;gap:10px;position:absolute;top:80%;transform:translateY(-50%);width:20%;z-index:7}
+  .side-l{right:67%}
+  .side-r{left:69%}
+  .side .act{text-align:center;padding:11px 12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.55);backdrop-filter:blur(4px);background:rgba(10,6,14,.65)}
   .side .act.yt{background:linear-gradient(135deg,#ff2d2d,#9c0b16)}
 }
+
 
 .act{font:inherit;font-size:14px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;
   color:#f5d27a;background:rgba(255,255,255,.06);border:1px solid rgba(245,196,81,.4)}
