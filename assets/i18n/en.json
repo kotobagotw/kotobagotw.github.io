@@ -632,5 +632,6 @@
  "th.tkHallL": "Hall",
  "th.tkPull": "Pull down to tear the stub",
  "th.tkScan": "Scan the QR code to get Kotoba Go",
- "th.tkGet": "Download on the App Store"
+ "th.tkGet": "Download on the App Store",
+ "th.sound": "Sound on/off"
 }

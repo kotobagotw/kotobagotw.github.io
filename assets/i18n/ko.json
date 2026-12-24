@@ -632,5 +632,6 @@
  "th.tkHallL": "상영관",
  "th.tkPull": "아래로 당겨 표를 찢으세요",
  "th.tkScan": "QR 코드를 스캔해 Kotoba Go 다운로드",
- "th.tkGet": "App Store에서 다운로드"
+ "th.tkGet": "App Store에서 다운로드",
+ "th.sound": "소리 켜기/끄기"
 }

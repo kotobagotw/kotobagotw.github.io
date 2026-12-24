@@ -632,5 +632,6 @@
  "th.tkHallL": "โรง",
  "th.tkPull": "ดึงลงเพื่อฉีกตั๋ว",
  "th.tkScan": "สแกน QR code เพื่อดาวน์โหลด Kotoba Go",
- "th.tkGet": "ดาวน์โหลดบน App Store"
+ "th.tkGet": "ดาวน์โหลดบน App Store",
+ "th.sound": "เปิด/ปิดเสียง"
 }

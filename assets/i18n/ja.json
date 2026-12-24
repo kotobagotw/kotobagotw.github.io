@@ -632,5 +632,6 @@
  "th.tkHallL": "シアター",
  "th.tkPull": "下に引いて半券をちぎる",
  "th.tkScan": "QRコードを読み取って Kotoba Go をダウンロード",
- "th.tkGet": "App Store でダウンロード"
+ "th.tkGet": "App Store でダウンロード",
+ "th.sound": "サウンドのオン・オフ"
 }

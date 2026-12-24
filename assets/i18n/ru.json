@@ -632,5 +632,6 @@
  "th.tkHallL": "Зал",
  "th.tkPull": "Потяните вниз, чтобы оторвать корешок",
  "th.tkScan": "Отсканируйте QR-код, чтобы скачать Kotoba Go",
- "th.tkGet": "Загрузите в App Store"
+ "th.tkGet": "Загрузите в App Store",
+ "th.sound": "Звук вкл./выкл."
 }

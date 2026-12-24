@@ -632,5 +632,6 @@
  "th.tkHallL": "Sala",
  "th.tkPull": "Tira hacia abajo para cortar el talón",
  "th.tkScan": "Escanea el código QR para descargar Kotoba Go",
- "th.tkGet": "Descargar en el App Store"
+ "th.tkGet": "Descargar en el App Store",
+ "th.sound": "Sonido sí/no"
 }

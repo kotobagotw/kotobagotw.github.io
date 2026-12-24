@@ -632,5 +632,6 @@
  "th.tkHallL": "القاعة",
  "th.tkPull": "اسحب للأسفل لقطع التذكرة",
  "th.tkScan": "امسح رمز QR لتنزيل Kotoba Go",
- "th.tkGet": "حمّله من App Store"
+ "th.tkGet": "حمّله من App Store",
+ "th.sound": "تشغيل/إيقاف الصوت"
 }

@@ -56,7 +56,8 @@
     return playT0 ? (performance.now() - playT0) / 1000 : 0;
   };
   function unmuteOnTap() {
-    function go() {
+    function go(e) {
+      if (e && e.target && e.target.closest && e.target.closest("#snd")) return; // 聲音開關自己處理
       cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); muted = false;
       ["pointerdown", "keydown", "touchend"].forEach(function (t) { removeEventListener(t, go, true); });
     }
@@ -91,6 +92,16 @@
     }, 30);
   }
   play.addEventListener("click", start);
+  // 聲音開關：🔊 有聲音／🔇 靜音
+  var snd = document.getElementById("snd");
+  function sndShow() { if (snd) { snd.classList.toggle("off", muted); snd.setAttribute("aria-pressed", muted ? "true" : "false"); } }
+  if (snd) snd.addEventListener("click", function () {
+    if (!frame) { start(); return; }
+    if (muted) { cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); muted = false; }
+    else { cmd("mute"); muted = true; }
+    sndShow();
+  });
+  setInterval(sndShow, 500);
   // 整個電影院剛好填滿導覽列以下的畫面
   var hdr = document.querySelector(".lk-top");
   function fit() { document.documentElement.style.setProperty("--hdr", (hdr ? hdr.offsetHeight : 0) + "px"); }

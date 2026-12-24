@@ -205,3 +205,9 @@ body.th{background:#07050c}
 .sj rt{font-size:.48em}
 .sl{padding:8px 20px}
 .cin.mini .sj{white-space:nowrap}
+/* 聲音開關 */
+.react-sep{width:1px;margin:8px 2px;background:rgba(255,255,255,.18)}
+.snd .snd-off{display:none}
+.snd.off .snd-on{display:none}.snd.off .snd-off{display:inline}
+.snd.off{background:rgba(255,45,85,.28);box-shadow:0 0 0 1px rgba(255,45,85,.6);animation:sndPulse 1.6s ease-in-out infinite}
+@keyframes sndPulse{50%{box-shadow:0 0 0 1px rgba(255,45,85,.6),0 0 16px rgba(255,45,85,.7)}}

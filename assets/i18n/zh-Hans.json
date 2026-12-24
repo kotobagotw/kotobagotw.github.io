@@ -632,5 +632,6 @@
  "th.tkHallL": "影厅",
  "th.tkPull": "往下拉，撕开票根",
  "th.tkScan": "扫描二维码，下载 Kotoba Go",
- "th.tkGet": "在 App Store 下载"
+ "th.tkGet": "在 App Store 下载",
+ "th.sound": "声音开关"
 }
