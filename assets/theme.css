@@ -96,7 +96,7 @@ body.th{background:#07050c}
 @keyframes pop{40%{transform:scale(1.35) rotate(-8deg)}100%{transform:none}}
 
 /* —— 字幕（有歌詞時間時，出現在大螢幕下方） —— */
-.sub{position:absolute;left:5%;right:5%;top:52.5%;z-index:7;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.sub{position:absolute;left:5%;right:5%;top:63%;z-index:7;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
 .sub.show{opacity:1}
 .sl{display:inline-flex;flex-direction:column;gap:2px;padding:6px 16px;border-radius:12px;background:rgba(0,0,0,.45);animation:slIn .45s ease-out}
 @keyframes slIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
