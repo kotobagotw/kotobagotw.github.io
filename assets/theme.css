@@ -5,27 +5,25 @@ body.th{background:#07050c}
   transition:background 1.2s}
 .cin.dark{background:radial-gradient(80% 60% at 50% 18%,#1a0a12 0,#07040a 55%,#030205 100%)}
 
-/* 放映廳 */
-.hall{position:relative;max-width:1180px;margin:0 auto;padding:26px 16px 0;perspective:1200px}
-
-.stage{position:relative;z-index:1}
-.screen-frame{position:relative;width:min(100%,1000px);margin:0 auto;aspect-ratio:16/9;padding:1.4%;
-  border-radius:10px;background:#0c0a0e;
-  box-shadow:0 0 0 2px #2a2228,0 30px 80px rgba(0,0,0,.8),0 0 120px rgba(255,220,180,.10);
-  transform:rotateX(4deg);transform-origin:50% 100%}
-.cin.playing .screen-frame{box-shadow:0 0 0 2px #2a2228,0 30px 80px rgba(0,0,0,.8),0 0 160px rgba(200,220,255,.28)}
-.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px;background:#000}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000;display:block}
-.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(1.1);transition:filter .4s,transform 6s}
-.poster:hover img{filter:brightness(.85);transform:scale(1.04)}
-.ticket{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;
-  padding:16px 30px 16px 22px;border-radius:999px;color:#2a1a00;font-size:clamp(18px,2.6vw,26px);font-weight:900;letter-spacing:.1em;
+/* 放映廳：整間電影院是一張插畫，影片放在插畫裡的大螢幕上 */
+.hall{position:relative;max-width:1000px;margin:0 auto;padding:16px 16px 0}
+.theatre{position:relative;width:min(100%,calc((100vh - 110px) * 1.307));margin:0 auto}
+.pic{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.th-bg{display:block;width:100%;height:auto;filter:brightness(1);transition:filter 1.5s}
+.cin.dark .th-bg{filter:brightness(.72)}
+/* 插畫裡大螢幕的位置（以插畫寬高的 % 表示） */
+.stage{position:absolute;left:22.69%;top:13.07%;width:54.4%;height:31.71%;overflow:hidden;background:#000;z-index:1}
+.screen{position:absolute;inset:0;overflow:hidden;background:#000}
+.screen iframe{position:absolute;top:0;bottom:0;left:50%;height:100%;width:auto;aspect-ratio:16/9;transform:translateX(-50%);border:0}
+.poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:transparent;display:block;z-index:5}
+.ticket{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;
+  padding:12px 24px 12px 18px;border-radius:999px;color:#2a1a00;font-size:clamp(14px,2.2vw,24px);font-weight:900;letter-spacing:.1em;
   background:linear-gradient(135deg,#ffe9a8,#f5c451 50%,#c8862a);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 6px rgba(245,196,81,.25),0 0 40px rgba(245,196,81,.55);
   animation:th-pulse 2.2s ease-in-out infinite}
 @keyframes th-pulse{50%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 14px rgba(245,196,81,.12),0 0 60px rgba(245,196,81,.75)}}
-.tri{width:0;height:0;border-left:20px solid #8a1020;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.tri{width:0;height:0;border-left:18px solid #8a1020;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .poster:focus-visible .ticket{outline:3px solid #fff;outline-offset:4px}
+@media (max-width:600px){.ticket{padding:8px 16px 8px 12px;gap:7px}.tri{border-left-width:12px;border-top-width:7px;border-bottom-width:7px}}
 
 /* 布幕 */
 /* 每邊一片布幕由多條布褶組成。外層 .fold 只負責平順地滑動（單一 transition，不分段），
@@ -57,27 +55,21 @@ body.th{background:#07050c}
 @keyframes th-swing-r{0%{transform:skewX(0)}35%{transform:skewX(-1.8deg)}68%{transform:skewX(.7deg)}86%{transform:skewX(-.25deg)}100%{transform:skewX(0)}}
 @media (prefers-reduced-motion:reduce){.fold{transition:none}.cloth{animation:none!important}}
 
-/* 觀眾 */
-.audience{position:relative;z-index:4;margin:10px -16px 0;pointer-events:none;overflow:hidden}
-/* 插畫已去背（只留情侶和前排座位），外層再把左右和下緣淡入暗處 */
-.aud-frame{width:min(100%,600px);margin:0 auto;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,#000 86%,transparent 100%);mask-composite:intersect}
-.aud-art{display:block;width:100%;height:auto;filter:brightness(.95);transition:filter 1.5s}
-.cin.dark .aud-art{filter:brightness(.85)}
 /* 下方 */
 .below{position:relative;z-index:5;text-align:center;padding:18px 16px 0;background:linear-gradient(transparent,#07050c 40%)}
 .hint{color:#bfb39a;font-size:14px}
 .acts{position:relative;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
 .side{display:contents}
-/* 寬螢幕：按鈕擺在螢幕左右兩側的布幕上 */
-@media (min-width:1360px){
+/* 寬一點的螢幕：按鈕擺在插畫裡大螢幕的左右兩側 */
+@media (min-width:860px){
   .acts{position:static;margin:0}
-  .side{display:flex;flex-direction:column;align-items:stretch;gap:12px;position:absolute;top:307px;transform:translateY(-50%);width:150px;z-index:7}
-  .side-l{left:calc(50% - 500px - 26px - 150px)}
-  .side-r{left:calc(50% + 500px + 26px)}
-  .side .act{text-align:center;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55);backdrop-filter:blur(4px);background:rgba(10,6,10,.55)}
+  .side{display:flex;flex-direction:column;align-items:stretch;gap:10px;position:absolute;top:28.9%;transform:translateY(-50%);width:16%;z-index:7}
+  .side-l{left:3.5%}
+  .side-r{right:3.5%}
+  .side .act{text-align:center;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.55);backdrop-filter:blur(4px);background:rgba(10,6,14,.6)}
   .side .act.yt{background:linear-gradient(135deg,#ff2d2d,#9c0b16)}
 }
+
 .act{font:inherit;font-size:14px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;
   color:#f5d27a;background:rgba(255,255,255,.06);border:1px solid rgba(245,196,81,.4)}
 .act:hover{background:rgba(245,196,81,.15)}
@@ -85,33 +77,12 @@ body.th{background:#07050c}
 .cin .lk-fnav{position:relative;z-index:5}
 .cin .lk-foot{position:relative;z-index:5;padding-bottom:28px}
 
-@media (max-width:600px){
-  .hall{padding-top:18px}
-  .screen-frame{transform:none}
-  .ticket{padding:12px 22px 12px 16px}
-  .tri{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}
-}
 /* 開演按鈕浮在合起來的布幕上 */
 .ticket{z-index:6;transition:opacity .4s,transform .4s}
 .cin.playing .ticket{opacity:0;transform:translate(-50%,-50%) scale(.8)}
 /* 兩片布幕在中間交會的陰影 */
-.screen-frame::after{content:"";position:absolute;left:50%;top:-4%;bottom:-6%;width:6%;transform:translateX(-50%);z-index:4;pointer-events:none;
+.stage::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6%;transform:translateX(-50%);z-index:4;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(0,0,0,.45),transparent);transition:opacity .3s}
-.cin.playing .screen-frame::after{opacity:0}
-/* 螢幕所在的黑牆與天花板投射燈 */
-.stage::before{content:"";position:absolute;left:50%;top:-26%;width:150%;height:24%;transform:translateX(-50%);z-index:0;pointer-events:none;
-  background:radial-gradient(4px 4px at 10% 70%,#fff3d6,transparent),radial-gradient(4px 4px at 22% 74%,#fff3d6,transparent),radial-gradient(4px 4px at 34% 77%,#fff3d6,transparent),
-    radial-gradient(4px 4px at 66% 77%,#fff3d6,transparent),radial-gradient(4px 4px at 78% 74%,#fff3d6,transparent),radial-gradient(4px 4px at 90% 70%,#fff3d6,transparent),
-    radial-gradient(40px 18px at 10% 72%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 22% 76%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 34% 79%,rgba(255,220,170,.25),transparent),
-    radial-gradient(40px 18px at 66% 79%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 78% 76%,rgba(255,220,170,.25),transparent),radial-gradient(40px 18px at 90% 72%,rgba(255,220,170,.25),transparent);
-  transition:opacity 1.2s}
-.cin.dark .stage::before{opacity:.45}
-.screen-frame{background:#050406;box-shadow:0 0 0 2px #1a1518,0 0 0 18px #09070a,0 30px 80px rgba(0,0,0,.8)}
-.cin.playing .screen-frame{box-shadow:0 0 0 2px #1a1518,0 0 0 18px #09070a,0 30px 80px rgba(0,0,0,.8),0 0 160px rgba(200,220,255,.22)}
-/* 小指上的紅線微微發光 */
-.aud-glow{position:absolute;left:47.6%;top:88%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:4;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,60,90,.55),rgba(255,60,90,0) 65%);mix-blend-mode:screen;animation:th-thread 2.6s ease-in-out infinite}
-@keyframes th-thread{50%{opacity:.35;transform:translate(-50%,-50%) scale(.85)}}
-@media (prefers-reduced-motion:reduce){.aud-glow{animation:none}}
+.cin.playing .stage::after{opacity:0}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

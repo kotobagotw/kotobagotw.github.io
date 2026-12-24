@@ -1,20 +1,13 @@
-// 主題曲：電影院。觀眾席插畫、開演（燈暗＋布幕拉開＋載入 YouTube）
+// 主題曲：電影院插畫，開演（燈暗＋布幕拉開＋載入 YouTube）
 (function () {
   var VID = "8yCvWfNsJt4";
   var cin = document.getElementById("cin");
   var screen = document.getElementById("screen");
   var play = document.getElementById("play");
   var lights = document.getElementById("lights");
-  var aud = document.getElementById("audience");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  // —— 觀眾席：月下老人紅線情侶的插畫 ——
-  function build() {
-    aud.innerHTML = '<div class="aud-frame"><img class="aud-art" src="assets/media/theme-couple.webp" ' +
-      'srcset="assets/media/theme-couple-900.webp 900w, assets/media/theme-couple.webp 1800w" sizes="(max-width: 900px) 100vw, 1100px" ' +
-      'alt="" width="1800" height="940" decoding="async"></div><span class="aud-glow"></span>';
-  }
   // 布幕的布褶：k=0 在最外側。收好後整束布幕要完全落在螢幕外框的外面，不蓋到影片。
   // 單位都是「螢幕外框寬度的 %」：布幕寬 56、左邊從 -4 開始，所以外框左緣在布幕座標的 4。
   function curtains() {
@@ -41,7 +34,6 @@
     });
   }
   curtains();
-  build();
 
   // —— 開演 ——
   function start() {
