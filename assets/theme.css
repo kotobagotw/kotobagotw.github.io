@@ -1,14 +1,25 @@
 /* 主題曲：電影院 */
 body.th{background:#07050c}
-.cin{position:relative;min-height:100vh;overflow:hidden;
+.cin{position:relative;overflow:hidden;
   background:radial-gradient(80% 60% at 50% 18%,#3a1424 0,#14080f 55%,#07050c 100%);
   transition:background 1.2s}
 .cin.dark{background:radial-gradient(80% 60% at 50% 18%,#1a0a12 0,#07040a 55%,#030205 100%)}
 
 /* 放映廳：整間電影院是一張插畫，影片放在插畫裡的大螢幕上 */
-.hall{position:relative;max-width:1000px;margin:0 auto;padding:16px 16px 32px}
-.theatre{position:relative;width:min(100%,calc((100vh - 110px) * 1.232));margin:0 auto}
-.pic{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+/* 整個畫面（導覽列以下）都是電影院：插畫依高度放到最大，兩旁用同一張插畫模糊放大補滿 */
+.hall{position:relative;height:calc(100vh - var(--hdr,64px));height:calc(100dvh - var(--hdr,64px));min-height:240px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;background:#05060c}
+.hall::before{content:"";position:absolute;inset:-40px;background:url(media/theme-cinema-800.webp) center/cover;
+  filter:blur(28px) brightness(.45) saturate(1.1);transform:scale(1.1);transition:filter 1.5s}
+.cin.dark .hall::before{filter:blur(28px) brightness(.3) saturate(1.1)}
+.theatre{position:relative;z-index:1;width:min(100%,calc((100vh - var(--hdr,64px)) * 1.232));width:min(100%,calc((100dvh - var(--hdr,64px)) * 1.232))}
+.pic{position:relative;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%)}
+/* 直向（手機）：放大到大螢幕剛好佔滿畫面寬度，左右多出來的牆面裁掉，上下淡入 */
+@media (max-aspect-ratio:1232/1000){
+  .theatre{flex:none;width:min(136vw,calc((100dvh - var(--hdr,64px)) * 1.232))}
+  .pic{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
+}
 .th-bg{display:block;width:100%;height:auto;filter:brightness(1);transition:filter 1.5s}
 .cin.dark .th-bg{filter:brightness(.72)}
 /* 插畫裡大螢幕的位置（以插畫寬高的 % 表示） */

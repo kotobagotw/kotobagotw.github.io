@@ -35,25 +35,28 @@
   curtains();
 
   // —— 開演 ——
-  function start() {
+  function start(auto) {
     if (cin.classList.contains("playing") || cin.dataset.starting) return;
     cin.dataset.starting = "1";
-    // 點擊的那一刻就建立 iframe（手機才允許自動播放），先藏在布幕後面
+    // 建立 iframe，先藏在布幕後面。進頁面自動開演時瀏覽器只允許靜音自動播放，按喇叭即可開聲音
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    f.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1" + (auto === true ? "&mute=1" : "");
     f.title = (window.KG && KG.t("th.title")) || "Kotoba Go 主題曲";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     screen.innerHTML = "";
     screen.appendChild(f);
-    // 先把大螢幕捲到畫面中，捲完再拉開布幕（同時捲動和拉幕會卡）
-    var top = cin.querySelector(".stage").getBoundingClientRect().top + scrollY - 70;
-    var need = !reduce && Math.abs(scrollY - top) > 40;
-    if (need) scrollTo({ top: top, behavior: "smooth" });
     setTimeout(function () {
       cin.classList.add("dark", "playing");
-    }, need ? 550 : 30);
+    }, 30);
   }
   play.addEventListener("click", start);
+  // 整個電影院剛好填滿導覽列以下的畫面
+  var hdr = document.querySelector(".lk-top");
+  function fit() { document.documentElement.style.setProperty("--hdr", (hdr ? hdr.offsetHeight : 0) + "px"); }
+  fit();
+  addEventListener("resize", fit);
+  // 進頁面約一秒後自動拉開布幕、開始播放
+  setTimeout(function () { start(true); }, 1000);
 
 })();
