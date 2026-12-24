@@ -619,5 +619,18 @@
  "th.lights": "Encender luces",
  "th.lightsOff": "Apagar luces",
  "th.onYt": "Ver en YouTube",
- "th.sub": "Suscribirse"
+ "th.sub": "Suscribirse",
+ "th.react": "Animar",
+ "th.lyrTitle": "Letra",
+ "th.lyrSub": "15 idiomas en una canción: cada verso con traducción al japonés y furigana.",
+ "th.tkTitle": "Estreno de la canción de Kotoba Go",
+ "th.tkSong": "Canción",
+ "th.tkPremiere": "Estreno",
+ "th.tkSeatL": "Asiento",
+ "th.tkSeat": "Última fila · Asiento de pareja",
+ "th.tkDateL": "Fecha",
+ "th.tkHallL": "Sala",
+ "th.tkPull": "Tira hacia abajo para cortar el talón",
+ "th.tkScan": "Escanea el código QR para descargar Kotoba Go",
+ "th.tkGet": "Descargar en el App Store"
 }

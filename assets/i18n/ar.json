@@ -619,5 +619,18 @@
  "th.lights": "تشغيل الأضواء",
  "th.lightsOff": "إطفاء الأضواء",
  "th.onYt": "شاهد على يوتيوب",
- "th.sub": "اشترك"
+ "th.sub": "اشترك",
+ "th.react": "تشجيع",
+ "th.lyrTitle": "كلمات الأغنية",
+ "th.lyrSub": "أغنية بـ 15 لغة: كل سطر مع ترجمة يابانية وفوريغانا.",
+ "th.tkTitle": "العرض الأول لأغنية Kotoba Go",
+ "th.tkSong": "الأغنية",
+ "th.tkPremiere": "العرض الأول",
+ "th.tkSeatL": "المقعد",
+ "th.tkSeat": "الصف الأخير · مقعد الأزواج",
+ "th.tkDateL": "التاريخ",
+ "th.tkHallL": "القاعة",
+ "th.tkPull": "اسحب للأسفل لقطع التذكرة",
+ "th.tkScan": "امسح رمز QR لتنزيل Kotoba Go",
+ "th.tkGet": "حمّله من App Store"
 }

@@ -619,5 +619,18 @@
  "th.lights": "Bật đèn",
  "th.lightsOff": "Tắt đèn",
  "th.onYt": "Xem trên YouTube",
- "th.sub": "Đăng ký kênh"
+ "th.sub": "Đăng ký kênh",
+ "th.react": "Cổ vũ",
+ "th.lyrTitle": "Lời bài hát",
+ "th.lyrSub": "15 ngôn ngữ trong một bài hát: mỗi câu đều có bản dịch tiếng Nhật và furigana.",
+ "th.tkTitle": "Buổi công chiếu bài hát Kotoba Go",
+ "th.tkSong": "Bài hát chủ đề",
+ "th.tkPremiere": "Công chiếu",
+ "th.tkSeatL": "Ghế",
+ "th.tkSeat": "Hàng cuối · Ghế đôi",
+ "th.tkDateL": "Ngày",
+ "th.tkHallL": "Phòng chiếu",
+ "th.tkPull": "Kéo xuống để xé cuống vé",
+ "th.tkScan": "Quét mã QR để tải Kotoba Go",
+ "th.tkGet": "Tải về trên App Store"
 }

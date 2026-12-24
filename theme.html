@@ -55,11 +55,56 @@
         <div class="curtain left" aria-hidden="true"></div>
         <div class="curtain right" aria-hidden="true"></div>
       </div>
+      <div class="fly" id="fly" aria-hidden="true"></div>
+      <div class="sub" id="sub" aria-live="off"></div>
       </div>
+    </div>
+    <div class="react" id="react" role="group" aria-label="應援" data-i-attr="aria-label:th.react">
+      <button type="button" data-e="0" aria-label="❤️">❤️</button>
+      <button type="button" data-e="1" aria-label="👏">👏</button>
+      <button type="button" data-e="2" aria-label="😭">😭</button>
+      <button type="button" data-e="3" aria-label="🍿">🍿</button>
     </div>
   </div>
 
+  <section class="lyr" id="lyr" aria-labelledby="lyr-h">
+    <header class="lyr-head">
+      <p class="lyr-kicker">LYRICS</p>
+      <h2 id="lyr-h" data-i="th.lyrTitle">歌詞</h2>
+      <p class="lyr-lead" data-i="th.lyrSub">全曲 15 種語言，每一句都附上日文翻譯和假名。</p>
+    </header>
+    <div class="lyr-body" id="lyr-body"></div>
+  </section>
+
+  <section class="tk-zone" aria-labelledby="tk-h">
+    <h2 class="sr-only" id="tk-h" data-i="th.tkTitle">Kotoba Go 主題曲 首映場</h2>
+    <div class="tk" id="tk">
+      <div class="tk-main">
+        <p class="tk-admit">ADMIT TWO ・ 入場券</p>
+        <p class="tk-name">Kotoba Go</p>
+        <p class="tk-show"><span data-i="th.tkSong">主題曲</span> <b data-i="th.tkPremiere">首映場</b></p>
+        <dl class="tk-meta">
+          <div><dt data-i="th.tkSeatL">座位</dt><dd data-i="th.tkSeat">最後一排・情侶座</dd></div>
+          <div><dt data-i="th.tkDateL">日期</dt><dd id="tk-date">2026.12.24</dd></div>
+          <div><dt data-i="th.tkHallL">影廳</dt><dd>KOTOBA</dd></div>
+        </dl>
+      </div>
+      <button type="button" class="tk-stub" id="tk-stub">
+        <span class="tk-no">No. 0001</span>
+        <span class="tk-pull"><span class="tk-arrow" aria-hidden="true">↓</span> <span data-i="th.tkPull">往下拉，撕開票根</span></span>
+      </button>
+      <div class="tk-gift" id="tk-gift" hidden>
+        <img src="assets/media/appstore-qr.svg" alt="App Store QR code" width="132" height="132">
+        <div>
+          <p class="tk-gift-t" data-i="th.tkScan">掃描 QR code，下載 Kotoba Go</p>
+          <a class="tk-get" href="https://apps.apple.com/app/id6850523882" target="_blank" rel="noopener" data-i="th.tkGet">在 App Store 下載</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
+<script src="assets/theme-lyrics.js"></script>
 <script src="assets/theme.js"></script>
 </body>
 </html>

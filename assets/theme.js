@@ -35,19 +35,59 @@
   curtains();
 
   // —— 開演 ——
-  function start(auto) {
+  // 布幕拉開預設有聲音。瀏覽器若擋下有聲自動播放，改成先靜音播放，觀眾在頁面任何地方點一下就開聲音。
+  var YT = "https://www.youtube-nocookie.com";
+  var frame = null, ytTime = 0, ytState = -1, ytAt = 0, playT0 = 0, muted = false, gotInfo = false;
+  function cmd(func, args) {
+    if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), YT);
+  }
+  addEventListener("message", function (e) {
+    if (e.origin !== YT || !frame || e.source !== frame.contentWindow) return;
+    var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (!d || !d.info) return;
+    gotInfo = true;
+    if (typeof d.info.currentTime === "number") { ytTime = d.info.currentTime; ytAt = performance.now(); }
+    if (typeof d.info.playerState === "number") ytState = d.info.playerState;
+    if (typeof d.info.muted === "boolean") muted = d.info.muted;
+  });
+  // 目前播放秒數（YouTube 回報的時間，加上回報後經過的時間）
+  window.thNow = function () {
+    if (gotInfo) return ytTime + (ytState === 1 ? (performance.now() - ytAt) / 1000 : 0);
+    return playT0 ? (performance.now() - playT0) / 1000 : 0;
+  };
+  function unmuteOnTap() {
+    function go() {
+      cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); muted = false;
+      ["pointerdown", "keydown", "touchend"].forEach(function (t) { removeEventListener(t, go, true); });
+    }
+    ["pointerdown", "keydown", "touchend"].forEach(function (t) { addEventListener(t, go, true); });
+  }
+  function start() {
     if (cin.classList.contains("playing") || cin.dataset.starting) return;
     cin.dataset.starting = "1";
-    // 建立 iframe，先藏在布幕後面。進頁面自動開演時瀏覽器只允許靜音自動播放，按喇叭即可開聲音
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1" + (auto === true ? "&mute=1" : "");
+    f.src = YT + "/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
     f.title = (window.KG && KG.t("th.title")) || "Kotoba Go 主題曲";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
+    f.addEventListener("load", function () {
+      // 請 YouTube 回報播放時間與狀態
+      var n = 0, iv = setInterval(function () {
+        if (gotInfo || ++n > 20) return clearInterval(iv);
+        f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "th", channel: "widget" }), YT);
+      }, 250);
+      // 2.5 秒後還沒在播放 → 有聲自動播放被擋下：靜音播放，點一下開聲音
+      setTimeout(function () {
+        if (ytState !== 1) { cmd("mute"); cmd("playVideo"); muted = true; unmuteOnTap(); }
+      }, 2500);
+    });
+    frame = f;
     screen.innerHTML = "";
     screen.appendChild(f);
+    playT0 = performance.now();
     setTimeout(function () {
       cin.classList.add("dark", "playing");
+      document.dispatchEvent(new Event("th:playing"));
     }, 30);
   }
   play.addEventListener("click", start);
@@ -57,6 +97,159 @@
   fit();
   addEventListener("resize", fit);
   // 進頁面約一秒後自動拉開布幕、開始播放
-  setTimeout(function () { start(true); }, 1000);
+  setTimeout(start, 1000);
 
+  // —— 歌詞 ——
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function ruby(t) {
+    return esc(t).replace(/\[([^|\]]+)\|([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>");
+  }
+  var LY = window.TH_LYRICS || [], flat = [];
+  var body = document.getElementById("lyr-body");
+  if (body) {
+    var html = "";
+    LY.forEach(function (sec, si) {
+      html += '<div class="ls' + (sec.inst ? " inst" : "") + '"><p class="ls-h"><b>' + esc(sec.sec) + "</b>" + (sec.lang ? "<span>" + esc(sec.lang) + "</span>" : "") + '</p><ol class="ls-l">';
+      sec.lines.forEach(function (ln) {
+        var i = flat.length; flat.push(ln);
+        var o = ln.o ? '<span class="lo"' + (sec.rtl ? ' dir="rtl"' : "") + ">" + esc(ln.o) + "</span>" : "";
+        var cls = ln.brand ? "ll brand" : "ll" + (ln.j && !ln.o ? " jp" : "");
+        html += '<li class="' + cls + '" data-n="' + i + '">' + (ln.brand ? '<span class="lb">' + esc(ln.o) + "</span>" : o + '<span class="lj" lang="ja">' + ruby(ln.j) + "</span>") + "</li>";
+      });
+      html += "</ol></div>";
+    });
+    body.innerHTML = html;
+    // 捲到時一段一段浮現
+    var secs = body.querySelectorAll(".ls");
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -10% 0px" });
+      secs.forEach(function (x) { io.observe(x); });
+    } else secs.forEach(function (x) { x.classList.add("in"); });
+  }
+  // 卡拉 OK：有 TH_TIMES 才會跟著亮；字幕顯示在大螢幕下方
+  var T = window.TH_TIMES, sub = document.getElementById("sub"), cur = -1;
+  function lineHtml(ln) {
+    if (ln.brand) return '<span class="sb">' + esc(ln.o) + "</span>";
+    return (ln.o ? '<span class="so">' + esc(ln.o) + "</span>" : "") + '<span class="sj" lang="ja">' + ruby(ln.j) + "</span>";
+  }
+  function tick() {
+    if (T && T.length && cin.classList.contains("playing")) {
+      var t = thNow(), n = -1;
+      for (var i = 0; i < T.length && i < flat.length; i++) if (T[i] != null && T[i] <= t) n = i;
+      if (n !== cur) {
+        var old = body && body.querySelector(".ll.on"); if (old) old.classList.remove("on");
+        cur = n;
+        if (n >= 0) {
+          var el = body && body.querySelector('.ll[data-n="' + n + '"]'); if (el) el.classList.add("on");
+          sub.innerHTML = '<div class="sl">' + lineHtml(flat[n]) + "</div>";
+          sub.classList.add("show");
+        } else sub.classList.remove("show");
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // —— 歌詞時間錄製（theme.html?sync）：邊聽邊按「下一句」或空白鍵 ——
+  if (/[?&]sync\b/.test(location.search)) {
+    var rec = [], box = document.createElement("div");
+    box.className = "sync";
+    box.innerHTML = '<p class="sy-next"></p><div class="sy-btns"><button type="button" class="sy-undo">↶</button><button type="button" class="sy-go">下一句 ▶ (Space)</button></div><textarea readonly rows="3"></textarea><button type="button" class="sy-copy">複製</button>';
+    document.body.appendChild(box);
+    var nx = box.querySelector(".sy-next"), ta = box.querySelector("textarea");
+    function upd() {
+      var ln = flat[rec.length];
+      nx.innerHTML = ln ? (rec.length + 1) + "/" + flat.length + "　" + esc(ln.o || "") + "　" + esc((ln.j || "").replace(/\[([^|\]]+)\|[^\]]+\]/g, "$1")) : "完成！把下面的內容複製給我";
+      ta.value = "window.TH_TIMES = [" + rec.join(",") + "];";
+    }
+    function mark() { if (rec.length < flat.length) { rec.push(thNow().toFixed(2)); upd(); } }
+    box.querySelector(".sy-go").addEventListener("click", function (e) { e.stopPropagation(); mark(); });
+    box.querySelector(".sy-undo").addEventListener("click", function (e) { e.stopPropagation(); rec.pop(); upd(); });
+    box.querySelector(".sy-copy").addEventListener("click", function () { ta.select(); try { navigator.clipboard.writeText(ta.value); } catch (x) { document.execCommand("copy"); } });
+    addEventListener("keydown", function (e) { if (e.code === "Space") { e.preventDefault(); mark(); } });
+    upd();
+  }
+
+  // —— 觀眾彈幕：表情＋日文應援從觀眾席飄上大螢幕 ——
+  var E = [
+    ["❤️", ["大好き！", "尊い…", "キュン♡", "推せる！"]],
+    ["👏", ["最高！", "ブラボー！", "すごい！", "神曲！"]],
+    ["😭", ["泣ける…", "エモい…", "涙が止まらない", "沁みる…"]],
+    ["🍿", ["いい曲！", "もう一回！", "鳥肌立った", "コトバゴー！"]]
+  ];
+  var fly = document.getElementById("fly");
+  function shoot(k, mine) {
+    if (!fly) return;
+    var e = E[k], el = document.createElement("span");
+    el.className = "fx" + (mine ? " mine" : "");
+    el.innerHTML = '<i>' + e[0] + "</i><b lang=\"ja\">" + e[1][Math.floor(Math.random() * e[1].length)] + "</b>";
+    el.style.left = rnd(8, 82).toFixed(1) + "%";
+    el.style.setProperty("--dx", rnd(-40, 40).toFixed(0) + "px");
+    el.style.setProperty("--d", (reduce ? 2.5 : rnd(4.2, 6)).toFixed(2) + "s");
+    fly.appendChild(el);
+    el.addEventListener("animationend", function () { el.remove(); });
+  }
+  document.querySelectorAll("#react button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      shoot(+b.dataset.e, true);
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+    });
+  });
+  // 開演後平常也有人在送應援
+  document.addEventListener("th:playing", function () {
+    (function loop() {
+      if (!document.hidden && fly.childElementCount < 6) shoot(Math.floor(Math.random() * 4), false);
+      setTimeout(loop, rnd(1800, 4200));
+    })();
+  });
+
+  // —— 撕票根：往下拉撕開，掉出 App Store QR code ——
+  var tk = document.getElementById("tk"), stub = document.getElementById("tk-stub"), gift = document.getElementById("tk-gift");
+  var d = new Date(), dd = document.getElementById("tk-date");
+  if (dd) dd.textContent = d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+  var ac = null;
+  function tearSound() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var len = 0.42, sr = ac.sampleRate, buf = ac.createBuffer(1, sr * len, sr), ch = buf.getChannelData(0);
+      // 紙張撕開：一連串細碎的噪音脈衝，越撕越快
+      for (var i = 0; i < ch.length; i++) {
+        var p = i / ch.length, grain = Math.random() < 0.18 + p * 0.5 ? 1 : 0.15;
+        ch[i] = (Math.random() * 2 - 1) * grain * Math.pow(1 - p, 0.6);
+      }
+      var src = ac.createBufferSource(); src.buffer = buf;
+      var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 0.7;
+      var g = ac.createGain(); g.gain.value = 0.55;
+      src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start();
+    } catch (x) {}
+  }
+  function tear() {
+    if (tk.classList.contains("torn")) return;
+    tearSound();
+    if (navigator.vibrate) navigator.vibrate(30);
+    tk.classList.add("torn");
+    stub.style.transform = "";
+    gift.hidden = false;
+    stub.setAttribute("aria-hidden", "true");
+    stub.tabIndex = -1;
+  }
+  if (stub) {
+    var y0 = null, moved = 0;
+    stub.addEventListener("pointerdown", function (e) { if (tk.classList.contains("torn")) return; y0 = e.clientY; moved = 0; stub.setPointerCapture(e.pointerId); tk.classList.add("pulling"); });
+    stub.addEventListener("pointermove", function (e) {
+      if (y0 == null) return;
+      moved = Math.max(0, e.clientY - y0);
+      var r = Math.min(moved, 140);
+      stub.style.transform = "translateY(" + (r * 0.55).toFixed(1) + "px) rotate(" + (r * 0.04).toFixed(2) + "deg)";
+      tk.style.setProperty("--pull", (r / 140).toFixed(2));
+      if (moved > 110) { y0 = null; tk.classList.remove("pulling"); tear(); }
+    });
+    function end() { if (y0 == null) return; y0 = null; tk.classList.remove("pulling"); stub.style.transform = ""; tk.style.setProperty("--pull", 0); }
+    stub.addEventListener("pointerup", function () { var m = moved; end(); if (m < 6) tear(); });
+    stub.addEventListener("pointercancel", end);
+    stub.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tear(); } });
+    stub.style.touchAction = "none";
+  }
 })();

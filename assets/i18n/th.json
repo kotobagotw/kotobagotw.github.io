@@ -619,5 +619,18 @@
  "th.lights": "เปิดไฟ",
  "th.lightsOff": "ปิดไฟ",
  "th.onYt": "ดูบน YouTube",
- "th.sub": "ติดตามช่อง"
+ "th.sub": "ติดตามช่อง",
+ "th.react": "เชียร์",
+ "th.lyrTitle": "เนื้อเพลง",
+ "th.lyrSub": "เพลงเดียว 15 ภาษา ทุกบรรทัดมีคำแปลภาษาญี่ปุ่นและฟุริงานะ",
+ "th.tkTitle": "รอบปฐมทัศน์เพลงธีม Kotoba Go",
+ "th.tkSong": "เพลงธีม",
+ "th.tkPremiere": "รอบปฐมทัศน์",
+ "th.tkSeatL": "ที่นั่ง",
+ "th.tkSeat": "แถวสุดท้าย · ที่นั่งคู่รัก",
+ "th.tkDateL": "วันที่",
+ "th.tkHallL": "โรง",
+ "th.tkPull": "ดึงลงเพื่อฉีกตั๋ว",
+ "th.tkScan": "สแกน QR code เพื่อดาวน์โหลด Kotoba Go",
+ "th.tkGet": "ดาวน์โหลดบน App Store"
 }

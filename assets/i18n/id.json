@@ -619,5 +619,18 @@
  "th.lights": "Nyalakan lampu",
  "th.lightsOff": "Matikan lampu",
  "th.onYt": "Tonton di YouTube",
- "th.sub": "Berlangganan"
+ "th.sub": "Berlangganan",
+ "th.react": "Sorak",
+ "th.lyrTitle": "Lirik",
+ "th.lyrSub": "15 bahasa dalam satu lagu: setiap baris dengan terjemahan Jepang dan furigana.",
+ "th.tkTitle": "Pemutaran perdana lagu Kotoba Go",
+ "th.tkSong": "Lagu tema",
+ "th.tkPremiere": "Perdana",
+ "th.tkSeatL": "Kursi",
+ "th.tkSeat": "Baris terakhir · Kursi pasangan",
+ "th.tkDateL": "Tanggal",
+ "th.tkHallL": "Studio",
+ "th.tkPull": "Tarik ke bawah untuk menyobek tiket",
+ "th.tkScan": "Pindai kode QR untuk mengunduh Kotoba Go",
+ "th.tkGet": "Unduh di App Store"
 }

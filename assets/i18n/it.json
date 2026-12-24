@@ -619,5 +619,18 @@
  "th.lights": "Accendi",
  "th.lightsOff": "Spegni",
  "th.onYt": "Guarda su YouTube",
- "th.sub": "Iscriviti"
+ "th.sub": "Iscriviti",
+ "th.react": "Tifa",
+ "th.lyrTitle": "Testo",
+ "th.lyrSub": "15 lingue in una canzone: ogni verso con traduzione giapponese e furigana.",
+ "th.tkTitle": "Anteprima della canzone di Kotoba Go",
+ "th.tkSong": "Sigla",
+ "th.tkPremiere": "Anteprima",
+ "th.tkSeatL": "Posto",
+ "th.tkSeat": "Ultima fila · Posto di coppia",
+ "th.tkDateL": "Data",
+ "th.tkHallL": "Sala",
+ "th.tkPull": "Tira giù per strappare il tagliando",
+ "th.tkScan": "Scansiona il QR code per scaricare Kotoba Go",
+ "th.tkGet": "Scarica su App Store"
 }

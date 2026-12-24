@@ -619,5 +619,18 @@
  "th.lights": "明かりをつける",
  "th.lightsOff": "明かりを消す",
  "th.onYt": "YouTube で見る",
- "th.sub": "チャンネル登録"
+ "th.sub": "チャンネル登録",
+ "th.react": "応援",
+ "th.lyrTitle": "歌詞",
+ "th.lyrSub": "15か国語の歌。すべての行に日本語訳とふりがな付き。",
+ "th.tkTitle": "Kotoba Go 主題歌 プレミア上映",
+ "th.tkSong": "主題歌",
+ "th.tkPremiere": "プレミア上映",
+ "th.tkSeatL": "座席",
+ "th.tkSeat": "最後列・カップルシート",
+ "th.tkDateL": "日付",
+ "th.tkHallL": "シアター",
+ "th.tkPull": "下に引いて半券をちぎる",
+ "th.tkScan": "QRコードを読み取って Kotoba Go をダウンロード",
+ "th.tkGet": "App Store でダウンロード"
 }

@@ -619,5 +619,18 @@
  "th.lights": "Lights on",
  "th.lightsOff": "Lights off",
  "th.onYt": "Watch on YouTube",
- "th.sub": "Subscribe"
+ "th.sub": "Subscribe",
+ "th.react": "Cheer",
+ "th.lyrTitle": "Lyrics",
+ "th.lyrSub": "15 languages in one song: every line comes with a Japanese translation and furigana.",
+ "th.tkTitle": "Kotoba Go Theme Song Premiere",
+ "th.tkSong": "Theme song",
+ "th.tkPremiere": "Premiere",
+ "th.tkSeatL": "Seat",
+ "th.tkSeat": "Last row · Couple seat",
+ "th.tkDateL": "Date",
+ "th.tkHallL": "Hall",
+ "th.tkPull": "Pull down to tear the stub",
+ "th.tkScan": "Scan the QR code to get Kotoba Go",
+ "th.tkGet": "Download on the App Store"
 }

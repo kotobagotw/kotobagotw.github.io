@@ -619,5 +619,18 @@
  "th.lights": "开灯",
  "th.lightsOff": "关灯",
  "th.onYt": "在 YouTube 观看",
- "th.sub": "订阅频道"
+ "th.sub": "订阅频道",
+ "th.react": "应援",
+ "th.lyrTitle": "歌词",
+ "th.lyrSub": "全曲 15 种语言，每一句都附上日文翻译和假名。",
+ "th.tkTitle": "Kotoba Go 主题曲 首映场",
+ "th.tkSong": "主题曲",
+ "th.tkPremiere": "首映场",
+ "th.tkSeatL": "座位",
+ "th.tkSeat": "最后一排・情侣座",
+ "th.tkDateL": "日期",
+ "th.tkHallL": "影厅",
+ "th.tkPull": "往下拉，撕开票根",
+ "th.tkScan": "扫描二维码，下载 Kotoba Go",
+ "th.tkGet": "在 App Store 下载"
 }

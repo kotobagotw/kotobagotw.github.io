@@ -619,5 +619,18 @@
  "th.lights": "불 켜기",
  "th.lightsOff": "불 끄기",
  "th.onYt": "YouTube에서 보기",
- "th.sub": "채널 구독"
+ "th.sub": "채널 구독",
+ "th.react": "응원",
+ "th.lyrTitle": "가사",
+ "th.lyrSub": "15개 언어로 된 노래, 모든 줄에 일본어 번역과 후리가나를 달았습니다.",
+ "th.tkTitle": "Kotoba Go 주제가 시사회",
+ "th.tkSong": "주제가",
+ "th.tkPremiere": "시사회",
+ "th.tkSeatL": "좌석",
+ "th.tkSeat": "맨 뒷줄 · 커플석",
+ "th.tkDateL": "날짜",
+ "th.tkHallL": "상영관",
+ "th.tkPull": "아래로 당겨 표를 찢으세요",
+ "th.tkScan": "QR 코드를 스캔해 Kotoba Go 다운로드",
+ "th.tkGet": "App Store에서 다운로드"
 }

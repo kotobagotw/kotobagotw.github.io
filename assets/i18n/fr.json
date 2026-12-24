@@ -619,5 +619,18 @@
  "th.lights": "Allumer",
  "th.lightsOff": "Éteindre",
  "th.onYt": "Voir sur YouTube",
- "th.sub": "S’abonner"
+ "th.sub": "S’abonner",
+ "th.react": "Encourager",
+ "th.lyrTitle": "Paroles",
+ "th.lyrSub": "15 langues dans une chanson : chaque ligne avec sa traduction japonaise et ses furigana.",
+ "th.tkTitle": "Avant-première de la chanson Kotoba Go",
+ "th.tkSong": "Chanson thème",
+ "th.tkPremiere": "Avant-première",
+ "th.tkSeatL": "Place",
+ "th.tkSeat": "Dernier rang · Siège duo",
+ "th.tkDateL": "Date",
+ "th.tkHallL": "Salle",
+ "th.tkPull": "Tirez vers le bas pour déchirer le talon",
+ "th.tkScan": "Scannez le QR code pour obtenir Kotoba Go",
+ "th.tkGet": "Télécharger dans l’App Store"
 }
