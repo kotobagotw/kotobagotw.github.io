@@ -6,7 +6,7 @@ body.th{background:#07050c}
 .cin.dark{background:radial-gradient(80% 60% at 50% 18%,#1a0a12 0,#07040a 55%,#030205 100%)}
 
 /* 放映廳：整間電影院是一張插畫，影片放在插畫裡的大螢幕上 */
-.hall{position:relative;max-width:1000px;margin:0 auto;padding:16px 16px 0}
+.hall{position:relative;max-width:1000px;margin:0 auto;padding:16px 16px 32px}
 .theatre{position:relative;width:min(100%,calc((100vh - 110px) * 1.232));margin:0 auto}
 .pic{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)}
 .th-bg{display:block;width:100%;height:auto;filter:brightness(1);transition:filter 1.5s}
@@ -56,8 +56,6 @@ body.th{background:#07050c}
 @media (prefers-reduced-motion:reduce){.fold{transition:none}.cloth{animation:none!important}}
 
 /* 下方 */
-.below{position:relative;z-index:5;text-align:center;padding:18px 16px 0;background:linear-gradient(transparent,#07050c 40%)}
-.hint{color:#bfb39a;font-size:14px}
 .acts{position:relative;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
 .side{display:contents}
 /* 寬一點的螢幕：按鈕擺在最後一排情侶的兩旁（關燈在左邊，YouTube、訂閱在右邊） */
@@ -75,8 +73,6 @@ body.th{background:#07050c}
   color:#f5d27a;background:rgba(255,255,255,.06);border:1px solid rgba(245,196,81,.4)}
 .act:hover{background:rgba(245,196,81,.15)}
 .act.yt{background:linear-gradient(135deg,#ff2d2d,#9c0b16);color:#fff;border-color:transparent}
-.cin .lk-fnav{position:relative;z-index:5}
-.cin .lk-foot{position:relative;z-index:5;padding-bottom:28px}
 
 /* 開演按鈕浮在合起來的布幕上 */
 .ticket{z-index:6;transition:opacity .4s,transform .4s}
