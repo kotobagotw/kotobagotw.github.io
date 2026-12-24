@@ -13,7 +13,7 @@
   function build() {
     aud.innerHTML = '<div class="aud-frame"><img class="aud-art" src="assets/media/theme-couple.webp" ' +
       'srcset="assets/media/theme-couple-900.webp 900w, assets/media/theme-couple.webp 1800w" sizes="(max-width: 900px) 100vw, 1100px" ' +
-      'alt="" width="1800" height="914" decoding="async"></div><span class="aud-glow"></span>';
+      'alt="" width="1800" height="940" decoding="async"></div><span class="aud-glow"></span>';
   }
   // 布幕的布褶：k=0 在最外側。收好後整束布幕要完全落在螢幕外框的外面，不蓋到影片。
   // 單位都是「螢幕外框寬度的 %」：布幕寬 56、左邊從 -4 開始，所以外框左緣在布幕座標的 4。
