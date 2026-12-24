@@ -198,3 +198,10 @@ body.th{background:#07050c}
 .cin.mini .sl{max-width:100%}
 .sj{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
 @media (max-width:600px){.cin.mini .sj{font-size:13px}}
+/* 字幕放大；很長的句子在窄螢幕上自動換行，不會被切掉（小視窗仍維持一行） */
+.sub{left:3%;right:3%}
+.sj,.sb{font-size:clamp(19px,3.1vw,38px)}
+.sj{white-space:normal;line-height:1.75}
+.sj rt{font-size:.48em}
+.sl{padding:8px 20px}
+.cin.mini .sj{white-space:nowrap}
