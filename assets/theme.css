@@ -228,8 +228,8 @@ body.th{background:#07050c}
 .side-new{position:absolute;top:2px;right:2px;padding:2px 7px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .side-t{font-size:12.5px;line-height:1.35;letter-spacing:.02em;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* 兩旁空白夠寬：電影牆直排在左右空白的正中央，太多張時可以上下捲 */
-.hall.wide-sides .wall{top:50%;transform:translateY(-50%);width:min(230px,calc(var(--gap) - 40px));max-height:calc(100% - 48px);overflow-y:auto;
-  padding:6px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,214,140,.4) transparent}
+.hall.wide-sides .wall{top:50%;transform:translateY(-50%);width:min(230px,calc(var(--gap) - 76px));max-height:calc(100% - 24px);overflow-y:auto;
+  padding:22px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,214,140,.4) transparent}
 .hall.wide-sides .wall-l{left:calc(var(--gap) / 2);translate:-50% 0}
 .hall.wide-sides .wall-r{right:calc(var(--gap) / 2);translate:50% 0}
 /* 空白不夠（手機、直立平板）：每面牆只留第一張，縮成插畫下方左右兩角的小海報（其他影片按 🎬） */
