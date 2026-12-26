@@ -260,3 +260,8 @@ body.th{background:#07050c}
 .more-t{font-size:clamp(9px,1.05vw,13px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:600px){.more-card{flex-basis:46%}}
 .cin.mini .more{display:none}
+
+/* 電影牆／片單：片名不是中文時，下方加一行中文片名 */
+.side-zh{font-size:11px;line-height:1.3;color:rgba(255,214,140,.85);text-align:center;margin-top:-3px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.hall:not(.wide-sides) .side-zh{font-size:9.5px}
+.more-zh{font-size:clamp(8px,.95vw,12px);line-height:1.25;color:rgba(255,214,140,.85);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}

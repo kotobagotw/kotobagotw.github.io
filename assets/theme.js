@@ -94,14 +94,14 @@
   }
   play.addEventListener("click", start);
   // —— 電影牆：Kotoba Go 頻道的影片（新的放最上面）——
-  // 有新影片時，把 [影片 ID, 片名] 加在最前面就好；最新一支會掛 NEW。
+  // 有新影片時，把 [影片 ID, 片名, 中文片名（片名不是中文時才填）] 加在最前面就好；最新一支會掛 NEW。
   // 第 1、3、5… 支放左牆，第 2、4、6… 支放右牆。點一下就在大螢幕播（字幕只配主題曲，換片時先藏起來）。
   var VIDEOS = [
     ["StqDy-cch04", "神仙弁財天大戰VS漢字靈 日語檢定 JLPT學習遊戲"],
     ["8yCvWfNsJt4", "紅線牽心 月老連連看 15 語文主題曲"],
-    ["3gIKcX1tO48", "KotobaGO Kagura Motion PCM"],
+    ["3gIKcX1tO48", "KotobaGO Kagura Motion PCM", "KotobaGO 神樂舞動態影片"],
     ["SkE9Ps3pU00", "月老連線APP連連看"],
-    ["hW9Sx47niRg", "月下老人の赤い糸（月老的紅線 The Red Thread Of Fate）"],
+    ["hW9Sx47niRg", "月下老人の赤い糸（月老的紅線 The Red Thread Of Fate）", "月下老人的紅線"],
     ["13udmhF42bA", "一個一個抓到手"]
   ];
   var MAIN = VID;
@@ -116,8 +116,10 @@
     if (!w) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "side"; b.dataset.vid = v[0]; b.title = v[1];
-    b.innerHTML = thumb(v[0], "side-pic") + (i === 0 ? '<span class="side-new">NEW</span>' : "") + '<b class="side-t"></b>';
+    b.innerHTML = thumb(v[0], "side-pic") + (i === 0 ? '<span class="side-new">NEW</span>' : "") + '<b class="side-t"></b>' +
+      (v[2] ? '<span class="side-zh" lang="zh-Hant"></span>' : "");
     b.querySelector(".side-t").textContent = v[1];
+    if (v[2]) { b.querySelector(".side-zh").textContent = v[2]; b.title = v[1] + "\n" + v[2]; }
     b.addEventListener("click", function () { pick(v[0]); });
     w.appendChild(b);
   });
@@ -151,8 +153,9 @@
     VIDEOS.filter(function (v) { return v[0] !== VID; }).forEach(function (v) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "more-card"; b.title = v[1];
-      b.innerHTML = thumb(v[0], "more-pic") + '<span class="more-t"></span>';
+      b.innerHTML = thumb(v[0], "more-pic") + '<span class="more-t"></span>' + (v[2] ? '<span class="more-zh" lang="zh-Hant"></span>' : "");
       b.querySelector(".more-t").textContent = v[1];
+      if (v[2]) b.querySelector(".more-zh").textContent = v[2];
       b.addEventListener("click", function () { pick(v[0]); });
       moreRow.appendChild(b);
     });
