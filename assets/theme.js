@@ -99,7 +99,7 @@
   var VIDEOS = [
     ["StqDy-cch04", "神仙弁財天大戰VS漢字靈 日語檢定 JLPT學習遊戲"],
     ["8yCvWfNsJt4", "紅線牽心 月老連連看 15 語文主題曲"],
-    ["3gIKcX1tO48", "KotobaGO Kagura Motion PCM", "KotobaGO 神樂舞動態影片"],
+    ["3gIKcX1tO48", "KotobaGO Kagura Motion PCM", "KotobaGO 神樂劇曲宣傳片"],
     ["SkE9Ps3pU00", "月老連線APP連連看"],
     ["hW9Sx47niRg", "月下老人の赤い糸（月老的紅線 The Red Thread Of Fate）", "月下老人的紅線"],
     ["13udmhF42bA", "一個一個抓到手"]
