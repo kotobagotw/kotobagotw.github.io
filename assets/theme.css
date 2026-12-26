@@ -225,7 +225,7 @@ body.th{background:#07050c}
   border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
 .side.on .side-tri{display:none}
 .side-tag{font-size:10px;letter-spacing:.18em;color:rgba(255,214,140,.8)}
-.side-t{font-size:15px;letter-spacing:.06em}
+.side-t{font-size:13px;line-height:1.35;letter-spacing:.03em;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* 兩旁空白夠寬：直立海報放在左右空白的正中央 */
 .hall.wide-sides .side{top:50%;width:min(240px,calc(var(--gap) - 40px));transform:translateY(-50%)}
 .hall.wide-sides .side:hover,.hall.wide-sides .side:focus-visible{transform:translateY(calc(-50% - 3px)) scale(1.03)}
@@ -236,7 +236,7 @@ body.th{background:#07050c}
 .hall:not(.wide-sides) .side-l{left:10px}
 .hall:not(.wide-sides) .side-r{right:10px}
 .hall:not(.wide-sides) .side-tag{display:none}
-.hall:not(.wide-sides) .side-t{font-size:12px}
+.hall:not(.wide-sides) .side-t{font-size:10.5px;-webkit-line-clamp:2}
 .cin.mini .side{display:none}
 /* 換成加映影片時，主題曲字幕先藏起來 */
 .cin.alt .sub{display:none}
