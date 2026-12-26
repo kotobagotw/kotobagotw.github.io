@@ -13,12 +13,13 @@ body.th{background:#07050c}
   filter:blur(28px) brightness(.45) saturate(1.1);transform:scale(1.1);transition:filter 1.5s}
 .cin.dark .hall::before{filter:blur(28px) brightness(.3) saturate(1.1)}
 .theatre{position:relative;z-index:1;width:min(100%,calc((100vh - var(--hdr,64px)) * 1.232));width:min(100%,calc((100dvh - var(--hdr,64px)) * 1.232))}
-.pic{position:relative;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%)}
+/* 邊緣淡出只套在插畫圖片上：Safari 會把「被遮罩容器裡的影片」畫偏、切掉，所以影片所在的容器不能有 mask */
+.pic{position:relative;overflow:hidden}
+.th-bg{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%)}
 /* 直向（手機）：放大到大螢幕剛好佔滿畫面寬度，左右多出來的牆面裁掉，上下淡入 */
 @media (max-aspect-ratio:1232/1000){
   .theatre{flex:none;width:min(136vw,calc((100dvh - var(--hdr,64px)) * 1.232))}
-  .pic{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .th-bg{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
 }
 .th-bg{display:block;width:100%;height:auto;filter:brightness(1);transition:filter 1.5s}
 .cin.dark .th-bg{filter:brightness(.72)}
@@ -186,7 +187,7 @@ body.th{background:#07050c}
 @media (prefers-reduced-motion:reduce){.ls{opacity:1;transform:none}.tk-arrow,.lyr-body::before,.ll.brand .lb{animation:none}}
 
 /* —— 往下捲時，影片縮成小視窗固定在右下角繼續播放 —— */
-.cin.mini .pic{-webkit-mask-image:none;mask-image:none}
+.cin.mini .th-bg{-webkit-mask-image:none;mask-image:none}
 .cin.mini .screen{position:fixed;inset:auto;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:min(380px,54vw);aspect-ratio:16/9;z-index:40;
   border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 18px 50px rgba(0,0,0,.75),0 0 30px rgba(255,45,85,.25);animation:miniIn .35s cubic-bezier(.2,.8,.3,1)}
 @keyframes miniIn{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
