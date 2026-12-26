@@ -13,9 +13,9 @@
 <meta property="og:url" content="https://kotobagotw.github.io/theme.html">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/links.css?v=20261226c">
-<link rel="stylesheet" href="assets/theme.css?v=20261226c">
-<script src="assets/i18n.js?v=20261226c"></script>
+<link rel="stylesheet" href="assets/links.css?v=20261226e">
+<link rel="stylesheet" href="assets/theme.css?v=20261226e">
+<script src="assets/i18n.js?v=20261226e"></script>
 <meta name="apple-itunes-app" content="app-id=6850523882">
 </head>
 <body class="lk th">
@@ -52,6 +52,11 @@
             </span>
           </button>
         </div>
+        <!-- 推薦片單：影片播完（或按「更多影片」）時蓋在大螢幕上，點一下直接在大螢幕播 -->
+        <div class="more" id="more" hidden>
+          <div class="more-top"><b class="more-h" data-i="th.moreTitle">接著看</b><button type="button" class="more-x" id="more-x" aria-label="關閉" data-i-attr="aria-label:th.moreClose">✕</button></div>
+          <div class="more-row" id="more-row"></div>
+        </div>
         <div class="curtain left" aria-hidden="true"></div>
         <div class="curtain right" aria-hidden="true"></div>
       </div>
@@ -59,23 +64,16 @@
       <div class="sub" id="sub" aria-live="off"></div>
       </div>
     </div>
-    <!-- 電影院兩旁的海報：點一下在大螢幕換片播放 -->
-    <button type="button" class="side side-l" data-vid="StqDy-cch04" title="神仙弁財天大戰VS漢字靈 日語檢定 JLPT學習遊戲" aria-label="播放加映影片" data-i-attr="aria-label:th.sideAltPlay">
-      <span class="side-pic"><img src="https://i.ytimg.com/vi/StqDy-cch04/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.style.visibility='hidden'"><span class="side-tri" aria-hidden="true"></span></span>
-      <span class="side-tag">NOW SHOWING</span>
-      <b class="side-t">神仙弁財天大戰VS漢字靈 日語檢定 JLPT學習遊戲</b>
-    </button>
-    <button type="button" class="side side-r on" data-vid="8yCvWfNsJt4" title="紅線牽心 月老連連看 15 語文主題曲" aria-label="播放主題曲" data-i-attr="aria-label:th.play">
-      <span class="side-pic"><img src="https://i.ytimg.com/vi/8yCvWfNsJt4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.style.visibility='hidden'"><span class="side-tri" aria-hidden="true"></span></span>
-      <span class="side-tag">THEME SONG</span>
-      <b class="side-t">紅線牽心 月老連連看 15 語文主題曲</b>
-    </button>
+    <!-- 電影牆：電影院兩旁的頻道影片（theme.js 依 VIDEOS 產生，新的在最上面），點一下在大螢幕播 -->
+    <div class="wall wall-l" id="wall-l" role="group" aria-label="電影牆" data-i-attr="aria-label:th.wall"></div>
+    <div class="wall wall-r" id="wall-r" role="group" aria-label="電影牆" data-i-attr="aria-label:th.wall"></div>
     <div class="react" id="react" role="group" aria-label="應援" data-i-attr="aria-label:th.react">
       <button type="button" data-e="0" aria-label="❤️">❤️</button>
       <button type="button" data-e="1" aria-label="👏">👏</button>
       <button type="button" data-e="2" aria-label="😭">😭</button>
       <button type="button" data-e="3" aria-label="🍿">🍿</button>
       <span class="react-sep" aria-hidden="true"></span>
+      <button type="button" class="more-btn" id="more-btn" aria-label="更多影片" data-i-attr="aria-label:th.more">🎬</button>
       <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="聲音開關" data-i-attr="aria-label:th.sound"><span class="snd-on">🔊</span><span class="snd-off">🔇</span></button>
     </div>
   </div>
@@ -117,7 +115,7 @@
   </section>
 
 </main>
-<script src="assets/theme-lyrics.js?v=20261226c"></script>
-<script src="assets/theme.js?v=20261226c"></script>
+<script src="assets/theme-lyrics.js?v=20261226e"></script>
+<script src="assets/theme.js?v=20261226e"></script>
 </body>
 </html>

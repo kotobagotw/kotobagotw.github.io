@@ -69,8 +69,7 @@
     var f = document.createElement("iframe");
     f.src = YT + "/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
     // 播放器的無障礙名稱＝正在播的影片片名（兩旁海報上的片名）
-    var vt = document.querySelector('.side[data-vid="' + VID + '"] .side-t');
-    f.title = (vt && vt.textContent) || (window.KG && KG.t("th.title")) || "Kotoba Go";
+    f.title = titleOf(VID) || (window.KG && KG.t("th.title")) || "Kotoba Go";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.addEventListener("load", function () {
@@ -94,17 +93,46 @@
     }, 30);
   }
   play.addEventListener("click", start);
-  // —— 兩旁海報：點一下在大螢幕換片（字幕只配主題曲，換成別支影片時先藏起來）——
+  // —— 電影牆：Kotoba Go 頻道的影片（新的放最上面）——
+  // 有新影片時，把 [影片 ID, 片名] 加在最前面就好；最新一支會掛 NEW。
+  // 第 1、3、5… 支放左牆，第 2、4、6… 支放右牆。點一下就在大螢幕播（字幕只配主題曲，換片時先藏起來）。
+  var VIDEOS = [
+    ["StqDy-cch04", "神仙弁財天大戰VS漢字靈 日語檢定 JLPT學習遊戲"],
+    ["8yCvWfNsJt4", "紅線牽心 月老連連看 15 語文主題曲"],
+    ["3gIKcX1tO48", "KotobaGO Kagura Motion PCM"],
+    ["SkE9Ps3pU00", "月老連線APP連連看"],
+    ["hW9Sx47niRg", "月下老人の赤い糸（月老的紅線 The Red Thread Of Fate）"],
+    ["13udmhF42bA", "一個一個抓到手"]
+  ];
   var MAIN = VID;
+  function titleOf(id) { var t = VIDEOS.filter(function (v) { return v[0] === id; })[0]; return t ? t[1] : ""; }
+  function thumb(id, cls) {
+    return '<span class="' + cls + '"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + id +
+      '/mqdefault.jpg" onerror="this.style.visibility=\'hidden\'"><span class="side-tri" aria-hidden="true"></span></span>';
+  }
+  var walls = [document.getElementById("wall-l"), document.getElementById("wall-r")];
+  VIDEOS.forEach(function (v, i) {
+    var w = walls[i % 2];
+    if (!w) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "side"; b.dataset.vid = v[0]; b.title = v[1];
+    b.innerHTML = thumb(v[0], "side-pic") + (i === 0 ? '<span class="side-new">NEW</span>' : "") + '<b class="side-t"></b>';
+    b.querySelector(".side-t").textContent = v[1];
+    b.addEventListener("click", function () { pick(v[0]); });
+    w.appendChild(b);
+  });
   var sides = document.querySelectorAll(".side");
+  function markOn(id) { sides.forEach(function (b) { b.classList.toggle("on", b.dataset.vid === id); }); }
+  markOn(VID);
+  // 任何一支影片都在大螢幕播
   function pick(id) {
-    sides.forEach(function (b) { b.classList.toggle("on", b.dataset.vid === id); });
+    hideMore();
+    markOn(id);
     cin.classList.toggle("alt", id !== MAIN);
     if (frame && id !== VID) {
       VID = id;
       cmd("loadVideoById", [id]);
-      var vt2 = document.querySelector('.side[data-vid="' + id + '"] .side-t');
-      if (vt2) frame.title = vt2.textContent;
+      frame.title = titleOf(id) || frame.title;
       ytTime = 0; ytAt = performance.now(); playT0 = performance.now(); gotInfo = false;
       if (muted) { cmd("unMute"); cmd("setVolume", [100]); muted = false; }
     } else if (!frame) {
@@ -114,7 +142,32 @@
     var top = document.getElementById("cin");
     if (top && top.getBoundingClientRect().top < -40) top.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   }
-  sides.forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.vid); }); });
+  // —— 推薦片單：YouTube 自己的推薦點了會跳去 YouTube，所以影片播完時改蓋上我們的片單（也可按 🎬 打開）——
+  var more = document.getElementById("more"), moreRow = document.getElementById("more-row");
+  var moreBtn = document.getElementById("more-btn"), moreX = document.getElementById("more-x");
+  function showMore() {
+    if (!more) return;
+    moreRow.innerHTML = "";
+    VIDEOS.filter(function (v) { return v[0] !== VID; }).forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "more-card"; b.title = v[1];
+      b.innerHTML = thumb(v[0], "more-pic") + '<span class="more-t"></span>';
+      b.querySelector(".more-t").textContent = v[1];
+      b.addEventListener("click", function () { pick(v[0]); });
+      moreRow.appendChild(b);
+    });
+    more.hidden = false;
+  }
+  function hideMore() { if (more) more.hidden = true; }
+  if (moreBtn) moreBtn.addEventListener("click", function () { if (more && !more.hidden) hideMore(); else showMore(); });
+  if (moreX) moreX.addEventListener("click", hideMore);
+  // 影片播完（狀態 0）→ 蓋上片單
+  var lastState = -1;
+  setInterval(function () {
+    if (ytState === lastState) return;
+    lastState = ytState;
+    if (ytState === 0) showMore();
+  }, 400);
   // 聲音開關：🔊 有聲音／🔇 靜音
   var snd = document.getElementById("snd");
   function sndShow() { if (snd) { snd.classList.toggle("off", muted); snd.setAttribute("aria-pressed", muted ? "true" : "false"); } }
@@ -130,7 +183,7 @@
   var hallEl = document.querySelector(".hall"), theatreEl = document.querySelector(".theatre");
   function fit() {
     document.documentElement.style.setProperty("--hdr", (hdr ? hdr.offsetHeight : 0) + "px");
-    // 兩旁空白夠寬（≥150px）時海報放在電影院左右；不夠時縮成插畫下方兩角的小海報
+    // 兩旁空白夠寬（≥150px）時電影牆放在電影院左右；不夠時只留各牆第一張，縮成插畫下方兩角的小海報
     if (hallEl && theatreEl) {
       var gap = (hallEl.clientWidth - theatreEl.offsetWidth) / 2;
       hallEl.classList.toggle("wide-sides", gap >= 150);
@@ -244,7 +297,7 @@
     fly.appendChild(el);
     el.addEventListener("animationend", function () { el.remove(); });
   }
-  document.querySelectorAll("#react button").forEach(function (b) {
+  document.querySelectorAll("#react button[data-e]").forEach(function (b) {
     b.addEventListener("click", function () {
       shoot(+b.dataset.e, true);
       b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");

@@ -641,6 +641,8 @@
  "pv.p8b": "Kauf, kostenloser Probezeitraum und Verlängerung von Premium werden vom App Store (iOS-Version) bzw. von Google Play (Android-Version) abgewickelt. Die App fragt dort nur Ihren Kaufstatus ab und erhält weder Ihre Zahlungsinformationen noch Ihre Kontodaten; diese werden gemäß der Datenschutzrichtlinie von Apple bzw. Google verarbeitet.",
  "pv.p8c": "In der iOS-Version lädt der „Geisterinnerungs-Atlas“ Kartenbilder der Region des jeweiligen Levels von Apple Karten herunter; die App ermittelt oder überträgt Ihren Standort nicht. Ohne Internet wird die integrierte Offline-Karte verwendet. Die Android-Version verwendet immer die Offline-Karte.",
  "pv.p13b": "Abo kündigen: unter iOS in „Einstellungen › Apple Account › Abos“, unter Android in Google Play unter „Zahlungen und Abos“. Durch das Löschen der App wird das Abo nicht automatisch gekündigt.",
- "th.sideAlt": "Vorfilm",
- "th.sideAltPlay": "Bonusvideo abspielen"
+ "th.moreTitle": "Als Nächstes",
+ "th.moreClose": "Schließen",
+ "th.more": "Weitere Videos",
+ "th.wall": "Filmwand"
 }

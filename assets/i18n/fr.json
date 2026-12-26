@@ -641,6 +641,8 @@
  "pv.p8b": "L’achat de Premium, l’essai gratuit et les renouvellements sont gérés par l’App Store (version iOS) ou Google Play (version Android). L’App les interroge uniquement sur l’état de vos achats et ne reçoit ni vos informations de paiement ni les données de votre compte ; ces données sont traitées conformément à la politique de confidentialité d’Apple ou de Google.",
  "pv.p8c": "Dans la version iOS, l’« Atlas des Mémoires spirituelles » télécharge depuis Plans d’Apple les images cartographiques de la région de chaque niveau ; l’App n’obtient ni ne transmet votre position. Sans connexion, elle utilise la carte hors ligne intégrée. La version Android utilise toujours la carte hors ligne.",
  "pv.p13b": "Résilier un abonnement : sur iOS, allez dans « Réglages › Compte Apple › Abonnements » ; sur Android, allez dans « Paiements et abonnements » de Google Play. La suppression de l’App ne résilie pas automatiquement l’abonnement.",
- "th.sideAlt": "En bonus",
- "th.sideAltPlay": "Lire la vidéo bonus"
+ "th.moreTitle": "À suivre",
+ "th.moreClose": "Fermer",
+ "th.more": "Plus de vidéos",
+ "th.wall": "Mur de vidéos"
 }

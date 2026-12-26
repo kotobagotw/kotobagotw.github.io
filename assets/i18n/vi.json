@@ -641,6 +641,8 @@
  "pv.p8b": "Việc mua, dùng thử miễn phí và gia hạn Premium do App Store (phiên bản iOS) hoặc Google Play (phiên bản Android) xử lý. Ứng dụng chỉ truy vấn trạng thái mua hàng của bạn từ các nền tảng này, không nhận được thông tin thanh toán hay dữ liệu tài khoản của bạn; dữ liệu liên quan được xử lý theo chính sách quyền riêng tư của Apple hoặc Google.",
  "pv.p8c": "“Tinh đồ Linh Ức” trên phiên bản iOS tải hình ảnh bản đồ của khu vực có màn chơi từ Apple Bản đồ; Ứng dụng không lấy hoặc gửi vị trí của bạn. Khi không có mạng, Ứng dụng sẽ dùng bản đồ ngoại tuyến tích hợp sẵn. Phiên bản Android luôn dùng bản đồ ngoại tuyến.",
  "pv.p13b": "Hủy gói đăng ký: trên phiên bản iOS, vào “Cài đặt › Tài khoản Apple › Đăng ký”; trên phiên bản Android, vào mục “Thanh toán và gói đăng ký” trong Google Play. Xóa Ứng dụng sẽ không tự động hủy gói đăng ký.",
- "th.sideAlt": "Chiếu thêm",
- "th.sideAltPlay": "Phát video chiếu thêm"
+ "th.moreTitle": "Xem tiếp",
+ "th.moreClose": "Đóng",
+ "th.more": "Thêm video",
+ "th.wall": "Tường video"
 }

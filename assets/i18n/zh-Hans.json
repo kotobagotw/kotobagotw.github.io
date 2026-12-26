@@ -641,6 +641,8 @@
  "pv.p8b": "Premium 的购买、免费试用与续订由 App Store（iOS 版）或 Google Play（Android 版）处理。本 App 只向它们查询你的购买状态，收不到你的付款信息或账户数据，相关数据依 Apple 或 Google 的隐私权政策处理。",
  "pv.p8c": "iOS 版的「灵忆星图」会向 Apple 地图下载关卡所在地区的地图图片，本 App 不会获取或发送你的位置；没有网络时改用内置的离线地图。Android 版一律使用离线地图。",
  "pv.p13b": "取消订阅：iOS 版请到「设置 › Apple 账户 › 订阅」，Android 版请到 Google Play 的「付款和订阅」。删除本 App 不会自动取消订阅。",
- "th.sideAlt": "加映",
- "th.sideAltPlay": "播放加映影片"
+ "th.moreTitle": "接着看",
+ "th.moreClose": "关闭",
+ "th.more": "更多影片",
+ "th.wall": "电影墙"
 }

@@ -641,6 +641,8 @@
  "pv.p8b": "A compra do Premium, o teste gratuito e as renovações são processados pela App Store (versão para iOS) ou pelo Google Play (versão para Android). O App apenas consulta neles o status das suas compras e não recebe suas informações de pagamento nem os dados da sua conta; esses dados são tratados de acordo com a política de privacidade da Apple ou do Google.",
  "pv.p8c": "Na versão para iOS, o “Atlas da Memória Espiritual” baixa do Mapas da Apple as imagens do mapa da região de cada fase; o App não obtém nem envia sua localização. Sem internet, usa o mapa offline integrado. A versão para Android usa sempre o mapa offline.",
  "pv.p13b": "Cancelar a assinatura: no iOS, acesse “Ajustes › Conta Apple › Assinaturas”; no Android, acesse “Pagamentos e assinaturas” no Google Play. Apagar o App não cancela a assinatura automaticamente.",
- "th.sideAlt": "Sessão extra",
- "th.sideAltPlay": "Reproduzir o vídeo extra"
+ "th.moreTitle": "A seguir",
+ "th.moreClose": "Fechar",
+ "th.more": "Mais vídeos",
+ "th.wall": "Mural de vídeos"
 }
