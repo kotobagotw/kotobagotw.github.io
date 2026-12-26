@@ -640,5 +640,7 @@
  "pv.li11c": "<strong>Vibration (Android)</strong>: haptic feedback when you answer and tap. You can turn it off in the App's settings.",
  "pv.p8b": "Premium purchases, free trials and renewals are handled by the App Store (iOS) or Google Play (Android). The App only asks them for your purchase status and never receives your payment details or account information, which Apple or Google handle under their own privacy policies.",
  "pv.p8c": "On iOS, Spirit Memory Atlas downloads map images of each stage's region from Apple Maps. The App does not access or send your location, and it uses a built-in offline map when there is no connection. The Android version always uses the offline map.",
- "pv.p13b": "Cancelling a subscription: on iOS, go to Settings › Apple Account › Subscriptions; on Android, open Payments &amp; subscriptions in Google Play. Deleting the App does not cancel a subscription."
+ "pv.p13b": "Cancelling a subscription: on iOS, go to Settings › Apple Account › Subscriptions; on Android, open Payments &amp; subscriptions in Google Play. Deleting the App does not cancel a subscription.",
+ "th.sideAlt": "Bonus feature",
+ "th.sideAltPlay": "Play the bonus video"
 }

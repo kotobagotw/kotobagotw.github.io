@@ -640,5 +640,7 @@
  "pv.li11c": "<strong>Getaran (versi Android)</strong>: umpan balik haptik saat menjawab soal dan mengoperasikan Aplikasi; dapat dinonaktifkan di pengaturan Aplikasi.",
  "pv.p8b": "Pembelian, uji coba gratis, dan perpanjangan Premium diproses oleh App Store (versi iOS) atau Google Play (versi Android). Aplikasi hanya menanyakan status pembelian Anda kepada mereka dan tidak menerima informasi pembayaran atau data akun Anda; data terkait diproses sesuai kebijakan privasi Apple atau Google.",
  "pv.p8c": "\"Atlas Memori Roh\" di versi iOS mengunduh gambar peta wilayah tempat level berada dari Apple Maps; Aplikasi tidak memperoleh atau mengirimkan lokasi Anda. Saat tidak ada internet, Aplikasi menggunakan peta offline bawaan. Versi Android selalu menggunakan peta offline.",
- "pv.p13b": "Membatalkan langganan: untuk versi iOS, buka \"Pengaturan › Akun Apple › Langganan\"; untuk versi Android, buka \"Pembayaran &amp; langganan\" di Google Play. Menghapus Aplikasi tidak otomatis membatalkan langganan."
+ "pv.p13b": "Membatalkan langganan: untuk versi iOS, buka \"Pengaturan › Akun Apple › Langganan\"; untuk versi Android, buka \"Pembayaran &amp; langganan\" di Google Play. Menghapus Aplikasi tidak otomatis membatalkan langganan.",
+ "th.sideAlt": "Tayangan bonus",
+ "th.sideAltPlay": "Putar video bonus"
 }

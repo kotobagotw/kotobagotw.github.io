@@ -211,3 +211,33 @@ body.th{background:#07050c}
 .snd.off .snd-on{display:none}.snd.off .snd-off{display:inline}
 .snd.off{background:rgba(255,45,85,.28);box-shadow:0 0 0 1px rgba(255,45,85,.6);animation:sndPulse 1.6s ease-in-out infinite}
 @keyframes sndPulse{50%{box-shadow:0 0 0 1px rgba(255,45,85,.6),0 0 16px rgba(255,45,85,.7)}}
+
+/* 電影院兩旁的海報（點一下換片） */
+.side{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 10px;
+  border:1px solid rgba(255,214,140,.45);border-radius:12px;background:rgba(10,6,14,.72);color:#fde9c2;cursor:pointer;
+  font:inherit;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.5);transition:transform .2s,box-shadow .2s,border-color .2s;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.side:hover,.side:focus-visible{transform:translateY(-3px) scale(1.03);border-color:#ffd68c;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 26px rgba(255,190,90,.45)}
+.side.on{border-color:#ffd68c;box-shadow:0 0 0 2px #ffd68c,0 0 30px rgba(255,190,90,.5)}
+.side-pic{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:7px;background:#000}
+.side-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.side-tri{position:absolute;left:50%;top:50%;width:0;height:0;transform:translate(-40%,-50%);border-left:16px solid rgba(255,255,255,.92);
+  border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+.side.on .side-tri{display:none}
+.side-tag{font-size:10px;letter-spacing:.18em;color:rgba(255,214,140,.8)}
+.side-t{font-size:15px;letter-spacing:.06em}
+/* 兩旁空白夠寬：直立海報放在左右空白的正中央 */
+.hall.wide-sides .side{top:50%;width:min(240px,calc(var(--gap) - 40px));transform:translateY(-50%)}
+.hall.wide-sides .side:hover,.hall.wide-sides .side:focus-visible{transform:translateY(calc(-50% - 3px)) scale(1.03)}
+.hall.wide-sides .side-l{left:calc(var(--gap) / 2);translate:-50% 0}
+.hall.wide-sides .side-r{right:calc(var(--gap) / 2);translate:50% 0}
+/* 空白不夠（手機、直立平板）：縮成插畫下方左右兩角的小海報 */
+.hall:not(.wide-sides) .side{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px);width:clamp(96px,26vw,150px);padding:5px 5px 6px;gap:3px}
+.hall:not(.wide-sides) .side-l{left:10px}
+.hall:not(.wide-sides) .side-r{right:10px}
+.hall:not(.wide-sides) .side-tag{display:none}
+.hall:not(.wide-sides) .side-t{font-size:12px}
+.cin.mini .side{display:none}
+/* 換成加映影片時，主題曲字幕先藏起來 */
+.cin.alt .sub{display:none}
+@media (prefers-reduced-motion: reduce){.side{transition:none}}

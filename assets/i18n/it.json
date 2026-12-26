@@ -640,5 +640,7 @@
  "pv.li11c": "<strong>Vibrazione (versione Android)</strong>: feedback aptico durante le risposte e l’uso dell’App. Puoi disattivarla nelle impostazioni dell’App.",
  "pv.p8b": "L’acquisto di Premium, la prova gratuita e i rinnovi sono gestiti dall’App Store (versione iOS) o da Google Play (versione Android). L’App chiede loro solo lo stato dei tuoi acquisti e non riceve le tue informazioni di pagamento né i dati del tuo account; tali dati sono trattati secondo l’informativa sulla privacy di Apple o di Google.",
  "pv.p8c": "Nella versione iOS, l’«Atlante della Memoria Spirituale» scarica da Mappe di Apple le immagini della mappa della zona di ciascun livello; l’App non rileva né trasmette la tua posizione. Senza connessione usa la mappa offline integrata. La versione Android usa sempre la mappa offline.",
- "pv.p13b": "Annullare l’abbonamento: su iOS vai in «Impostazioni › Account Apple › Abbonamenti»; su Android vai in «Pagamenti e abbonamenti» di Google Play. Eliminare l’App non annulla automaticamente l’abbonamento."
+ "pv.p13b": "Annullare l’abbonamento: su iOS vai in «Impostazioni › Account Apple › Abbonamenti»; su Android vai in «Pagamenti e abbonamenti» di Google Play. Eliminare l’App non annulla automaticamente l’abbonamento.",
+ "th.sideAlt": "Extra",
+ "th.sideAltPlay": "Riproduci il video extra"
 }

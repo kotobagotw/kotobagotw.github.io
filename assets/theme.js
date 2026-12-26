@@ -92,6 +92,25 @@
     }, 30);
   }
   play.addEventListener("click", start);
+  // —— 兩旁海報：點一下在大螢幕換片（字幕只配主題曲，換成別支影片時先藏起來）——
+  var MAIN = VID;
+  var sides = document.querySelectorAll(".side");
+  function pick(id) {
+    sides.forEach(function (b) { b.classList.toggle("on", b.dataset.vid === id); });
+    cin.classList.toggle("alt", id !== MAIN);
+    if (frame && id !== VID) {
+      VID = id;
+      cmd("loadVideoById", [id]);
+      ytTime = 0; ytAt = performance.now(); playT0 = performance.now(); gotInfo = false;
+      if (muted) { cmd("unMute"); cmd("setVolume", [100]); muted = false; }
+    } else if (!frame) {
+      VID = id;
+      start();
+    }
+    var top = document.getElementById("cin");
+    if (top && top.getBoundingClientRect().top < -40) top.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }
+  sides.forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.vid); }); });
   // 聲音開關：🔊 有聲音／🔇 靜音
   var snd = document.getElementById("snd");
   function sndShow() { if (snd) { snd.classList.toggle("off", muted); snd.setAttribute("aria-pressed", muted ? "true" : "false"); } }
@@ -104,7 +123,16 @@
   setInterval(sndShow, 500);
   // 整個電影院剛好填滿導覽列以下的畫面
   var hdr = document.querySelector(".lk-top");
-  function fit() { document.documentElement.style.setProperty("--hdr", (hdr ? hdr.offsetHeight : 0) + "px"); }
+  var hallEl = document.querySelector(".hall"), theatreEl = document.querySelector(".theatre");
+  function fit() {
+    document.documentElement.style.setProperty("--hdr", (hdr ? hdr.offsetHeight : 0) + "px");
+    // 兩旁空白夠寬（≥150px）時海報放在電影院左右；不夠時縮成插畫下方兩角的小海報
+    if (hallEl && theatreEl) {
+      var gap = (hallEl.clientWidth - theatreEl.offsetWidth) / 2;
+      hallEl.classList.toggle("wide-sides", gap >= 150);
+      hallEl.style.setProperty("--gap", Math.max(0, gap) + "px");
+    }
+  }
   fit();
   addEventListener("resize", fit);
   // 進頁面約一秒後自動拉開布幕、開始播放
