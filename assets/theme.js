@@ -68,7 +68,9 @@
     cin.dataset.starting = "1";
     var f = document.createElement("iframe");
     f.src = YT + "/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
-    f.title = (window.KG && KG.t("th.title")) || "Kotoba Go 主題曲";
+    // 播放器的無障礙名稱＝正在播的影片片名（兩旁海報上的片名）
+    var vt = document.querySelector('.side[data-vid="' + VID + '"] .side-t');
+    f.title = (vt && vt.textContent) || (window.KG && KG.t("th.title")) || "Kotoba Go";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.addEventListener("load", function () {
@@ -101,6 +103,8 @@
     if (frame && id !== VID) {
       VID = id;
       cmd("loadVideoById", [id]);
+      var vt2 = document.querySelector('.side[data-vid="' + id + '"] .side-t');
+      if (vt2) frame.title = vt2.textContent;
       ytTime = 0; ytAt = performance.now(); playT0 = performance.now(); gotInfo = false;
       if (muted) { cmd("unMute"); cmd("setVolume", [100]); muted = false; }
     } else if (!frame) {
