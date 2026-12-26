@@ -1,4 +1,4 @@
-// Kotoba Go 影片書架：讀 assets/ads/videos.json，一支影片排成一本書；點書抽出來，在播放器裡播放。
+// Kotoba GO 影片書架：讀 assets/ads/videos.json，一支影片排成一本書；點書抽出來，在播放器裡播放。
 // 網址加 #v=<id> 可以直接打開某一支影片（方便分享）。
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

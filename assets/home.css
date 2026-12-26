@@ -1,4 +1,4 @@
-/* Kotoba Go 首頁互動版 */
+/* Kotoba GO 首頁互動版 */
 :root { --ivory: #fcfaf5; --red: #b31410; --red-deep: #8f0c0a; --gold2: #d99a1e; --night: #0f1530; }
 html { scroll-behavior: smooth; }
 body.home { overflow-x: hidden; }

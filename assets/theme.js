@@ -86,7 +86,7 @@
     var f = document.createElement("iframe");
     f.src = YT + "/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
     // 播放器的無障礙名稱＝正在播的影片片名（兩旁海報上的片名）
-    f.title = titleOf(VID) || (window.KG && KG.t("th.title")) || "Kotoba Go";
+    f.title = titleOf(VID) || (window.KG && KG.t("th.title")) || "Kotoba GO";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.setAttribute("scrolling", "no");
@@ -112,7 +112,7 @@
     }, 30);
   }
   play.addEventListener("click", start);
-  // —— 電影牆：Kotoba Go 頻道的影片（新的放最上面）——
+  // —— 電影牆：Kotoba GO 頻道的影片（新的放最上面）——
   // 有新影片時，把 [影片 ID, 片名, 中文片名（片名不是中文時才填）] 加在最前面就好；最新一支會掛 NEW。
   // 第 1、3、5… 支放左牆，第 2、4、6… 支放右牆。點一下就在大螢幕播（字幕只配主題曲，換片時先藏起來）。
   var VIDEOS = [

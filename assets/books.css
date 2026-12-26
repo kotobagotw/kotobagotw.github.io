@@ -1,4 +1,4 @@
-/* Kotoba Go 電子書頁 */
+/* Kotoba GO 電子書頁 */
 .books { --wood: #3a2414; --wood2: #5a3a22; --paper: #fbf6ea; --paper2: #efe6d2; --cream: #fff4dc;
   /* 區塊底色（書頁本身一律維持紙色；區塊底色在深色模式改成夜晚書房） */
   --sec: var(--paper); --sec2: var(--paper2); --sec3: #f6ecd8; --wood-ink: var(--wood2); }

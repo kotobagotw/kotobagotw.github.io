@@ -1,4 +1,4 @@
-/* Kotoba Go 網站特效：開場「言」字、神仙全息卡、字靈封印、游標假名 */
+/* Kotoba GO 網站特效：開場「言」字、神仙全息卡、字靈封印、游標假名 */
 
 /* ---------- 1. 開場 ---------- */
 html.fx-pre body::before { content: ""; position: fixed; inset: 0; z-index: 9999; background: radial-gradient(70% 60% at 50% 45%, #5a0f12, #1a0406 75%); }

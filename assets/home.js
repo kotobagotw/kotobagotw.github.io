@@ -1,4 +1,4 @@
-// Kotoba Go 首頁互動：進場動畫、漢字飄落、數字跳動、輪播字、影片聲音、試玩題、日檢進度條、傾斜與視差、跑馬燈
+// Kotoba GO 首頁互動：進場動畫、漢字飄落、數字跳動、輪播字、影片聲音、試玩題、日檢進度條、傾斜與視差、跑馬燈
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var T = function (k) { return window.KG ? window.KG.t(k) : ""; };

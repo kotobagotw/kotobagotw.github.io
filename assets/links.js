@@ -1,4 +1,4 @@
-// Kotoba Go 官方連結頁：飄浮的金色假名、卡片全息傾斜、點擊漣漪、複製連結
+// Kotoba GO 官方連結頁：飄浮的金色假名、卡片全息傾斜、點擊漣漪、複製連結
 (function () {
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -102,7 +102,7 @@
       setTimeout(function () { btn.textContent = (window.KG && KG.t("lk.copy")) || old; }, 1600);
     };
     if (navigator.share && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) {
-      navigator.share({ title: "Kotoba Go", url: url }).catch(function () {});
+      navigator.share({ title: "Kotoba GO", url: url }).catch(function () {});
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(done, done);
     }

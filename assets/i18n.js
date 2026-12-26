@@ -1,4 +1,4 @@
-// Kotoba Go 官網多語系：15 種語言（與 App 相同）。
+// Kotoba GO 官網多語系：15 種語言（與 App 相同）。
 // 頁面本身寫的是繁體中文；其他語言從 assets/i18n/<code>.json 載入，選擇記在瀏覽器本機，不傳送到任何地方。
 (function () {
   var LANGS = [

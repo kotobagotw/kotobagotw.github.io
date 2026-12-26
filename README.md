@@ -1,4 +1,4 @@
-# Kotoba Go 官方網站
+# Kotoba GO 官方網站
 
 純靜態網站，不使用 cookie、分析工具或外部字型，中英雙語（右上角切換）。
 
@@ -46,7 +46,7 @@ Google Sites 不能放自訂 HTML 檔案，建議用 GitHub Pages：
 
 ## 卡牌對決連結（Universal Link）：kotobagotw.github.io
 
-App 傳出的對決訊息裡有 `https://kotobagotw.github.io/d/#KGO1.…` 連結。好友在 LINE 點了，iPhone 會直接打開 Kotoba Go；沒裝 App 時會打開 `d/index.html`（有「用 Kotoba Go 打開」、「複製對決碼」和下載說明）。對決碼在 `#` 後面，不會送到伺服器。
+App 傳出的對決訊息裡有 `https://kotobagotw.github.io/d/#KGO1.…` 連結。好友在 LINE 點了，iPhone 會直接打開 Kotoba GO；沒裝 App 時會打開 `d/index.html`（有「用 Kotoba GO 打開」、「複製對決碼」和下載說明）。對決碼在 `#` 後面，不會送到伺服器。
 
 Apple 規定驗證檔 `apple-app-site-association` 必須放在**網域根目錄**的 `/.well-known/`，所以這個網站要用「使用者／組織站」（`名稱.github.io`），不能用 `帳號.github.io/kotobago/` 這種專案頁面。
 

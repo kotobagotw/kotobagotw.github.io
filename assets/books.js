@@ -1,4 +1,4 @@
-// Kotoba Go 電子書頁：翻頁書（點、拖、鍵盤、翻書聲）、試寫區、三種書分頁、桌燈灰塵
+// Kotoba GO 電子書頁：翻頁書（點、拖、鍵盤、翻書聲）、試寫區、三種書分頁、桌燈灰塵
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var T = function (k) { return window.KG ? window.KG.t(k) : ""; };

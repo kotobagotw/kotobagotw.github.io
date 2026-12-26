@@ -1,4 +1,4 @@
-# App Store Connect 上架填寫指南：Kotoba Go
+# App Store Connect 上架填寫指南：Kotoba GO
 
 這份文件整理上架時 App Store Connect 每個欄位要填什麼。內容依照 App 目前的實際功能撰寫，送審前請再核對一次。
 
@@ -21,7 +21,7 @@
 
 | 欄位 | 填入 |
 |---|---|
-| 名稱（30 字內） | Kotoba Go |
+| 名稱（30 字內） | Kotoba GO |
 | 主要類別 | 教育 Education |
 | 次要類別 | 遊戲 › 教育 Games › Educational（選填） |
 | 內容版權 | 選「是，包含第三方內容，且我擁有使用權」。App 使用 JMdict、KANJIDIC2、KanjiVG 等開放授權資料，授權標示在 App 內「資料來源與授權」 |
@@ -52,7 +52,7 @@
 ```
 輕鬆玩遊戲，輕鬆過日檢。
 
-Kotoba Go 由大學日本語教育教授設計，把單字、文法、漢字、閱讀、聽力和模擬考全部藏在遊戲裡。答對題目才能攻擊，答錯的字會變成怪獸等你回來討伐，每一場遊戲都是複習。從 N5 一路玩到 N1，不用換教材，也不用換 App。
+Kotoba GO 由大學日本語教育教授設計，把單字、文法、漢字、閱讀、聽力和模擬考全部藏在遊戲裡。答對題目才能攻擊，答錯的字會變成怪獸等你回來討伐，每一場遊戲都是複習。從 N5 一路玩到 N1，不用換教材，也不用換 App。
 
 【紮實的學習內容】
 ・翻頁單字書：14,000 個以上的單字，N5～N1 每個字都有生活例句、讀音與東京式重音標示，像紙本書一樣翻頁
@@ -108,7 +108,7 @@ japanese,jlpt,n5,n4,n3,n2,n1,kanji,vocabulary,grammar,flashcards,study,exam,quiz
 ```
 Play games. Pass the JLPT.
 
-Kotoba Go was designed by a university professor of Japanese language education. Vocabulary, grammar, kanji, reading, listening and practice exams are all built into games. You only hit when you answer right, and every word you miss turns into a monster waiting for a rematch, so every game is a review session. Go from N5 all the way to N1 without switching textbooks or apps.
+Kotoba GO was designed by a university professor of Japanese language education. Vocabulary, grammar, kanji, reading, listening and practice exams are all built into games. You only hit when you answer right, and every word you miss turns into a monster waiting for a rematch, so every game is a review session. Go from N5 all the way to N1 without switching textbooks or apps.
 
 SOLID LEARNING CONTENT
 - Page-turning word books: over 14,000 words. Every N5 to N1 word has an everyday example, its reading and a Tokyo pitch accent mark
@@ -205,7 +205,7 @@ Info.plist 已設定 `ITSAppUsesNonExemptEncryption = NO`，上傳後不會再�
 
 **審查附註（英文）**
 ```
-Thank you for reviewing Kotoba Go, a Japanese study app for JLPT learners.
+Thank you for reviewing Kotoba GO, a Japanese study app for JLPT learners.
 
 - No account or sign-in is required. All content is built in and works offline.
 - The app collects no data. Everything is stored on device only (see PrivacyInfo.xcprivacy).

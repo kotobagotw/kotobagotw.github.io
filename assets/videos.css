@@ -1,4 +1,4 @@
-/* Kotoba Go 影片書架：一支影片一本書，點了抽出來播放 */
+/* Kotoba GO 影片書架：一支影片一本書，點了抽出來播放 */
 .videos { --wood: #3a2414; --wood2: #5a3a22; --cream: #fff4dc; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
