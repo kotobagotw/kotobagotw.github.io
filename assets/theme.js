@@ -72,6 +72,7 @@
     f.title = titleOf(VID) || (window.KG && KG.t("th.title")) || "Kotoba Go";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
+    f.setAttribute("scrolling", "no");
     f.addEventListener("load", function () {
       // 請 YouTube 回報播放時間與狀態
       var n = 0, iv = setInterval(function () {
