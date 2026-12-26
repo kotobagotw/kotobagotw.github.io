@@ -372,3 +372,4 @@ section .sub { font-size: 18px; max-width: 40em; }
 .soc-fb:hover { box-shadow: 0 16px 34px rgba(0,0,0,.4), 0 0 26px rgba(45,124,255,.55); }
 .soc-all { display: inline-block; margin-top: 22px; color: #f5d27a; font-weight: 700; text-decoration: none; border-bottom: 1px dashed rgba(245,210,122,.6); }
 .soc-all:hover { color: #fff; }
+.dl-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 10px; }
