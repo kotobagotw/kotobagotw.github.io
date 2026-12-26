@@ -63,6 +63,23 @@
     }
     ["pointerdown", "keydown", "touchend"].forEach(function (t) { addEventListener(t, go, true); });
   }
+  // 播放器自己算成剛好 16:9 的像素大小、放在螢幕框正中央。
+  // iPhone 轉向後，iframe 裡的 YouTube 常常不重算版面（影片偏一邊、被切掉），
+  // 所以每次轉向或改變視窗大小都重新設定尺寸，逼它重排。
+  function fitFrame(f) {
+    f = f || document.querySelector(".screen iframe");
+    var box = document.querySelector(".screen");
+    if (!f || !box) return;
+    var W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
+    f.style.width = Math.round(w) + "px"; f.style.height = Math.round(h) + "px";
+    f.style.left = Math.round((W - w) / 2) + "px"; f.style.top = Math.round((H - h) / 2) + "px";
+  }
+  function refit() { [0, 150, 500, 1200].forEach(function (d) { setTimeout(function () { fitFrame(); }, d); }); }
+  window.addEventListener("resize", refit);
+  window.addEventListener("orientationchange", refit);
+  if (window.screen && screen.orientation) screen.orientation.addEventListener("change", refit);
   function start() {
     if (cin.classList.contains("playing") || cin.dataset.starting) return;
     cin.dataset.starting = "1";
@@ -73,6 +90,7 @@
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.setAttribute("scrolling", "no");
+    fitFrame(f);
     f.addEventListener("load", function () {
       // 請 YouTube 回報播放時間與狀態
       var n = 0, iv = setInterval(function () {
