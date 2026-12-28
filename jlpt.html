@@ -124,7 +124,7 @@
     var c='JLPT2027',old=b.textContent;
     (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.textContent='✓';setTimeout(function(){b.textContent=old},1500);},function(){});
   });
-  function poster(l){var img=document.querySelector('.jp-poster'),s=document.querySelector('[data-jp-poster]');var f=(l==='zh-Hant'||l==='zh-Hans')?'zh-Hant':'en';s.srcset=img.src='assets/jlpt/poster-'+f+'.webp';}
+  function poster(l){var img=document.querySelector('.jp-poster'),s=document.querySelector('[data-jp-poster]');var f=['zh-Hant','zh-Hans','ja','en','ko','ar','de','fr','es','pt','it','ru','id','vi','th'].indexOf(l)>=0?l:'en';s.srcset=img.src='assets/jlpt/poster-'+f+'.webp';}
   if(window.KG&&KG.onChange){KG.onChange(poster);if(KG.lang)poster(typeof KG.lang==="function"?KG.lang():KG.lang);}
 })();
 </script>
