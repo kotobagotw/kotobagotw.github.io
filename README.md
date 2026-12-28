@@ -9,6 +9,7 @@
 | `privacy.html` | 隱私權政策 | 隱私權政策網址（必填） |
 | `support.html` | 支援與常見問題 | 支援網址（必填） |
 | `terms.html` | 使用條款 | 不必填，商店使用 Apple 標準 EULA |
+| `jlpt.html` | JLPT 應援計劃：終身版五折優惠碼 JLPT2027 的兌換說明（繁中、簡中、日文、英文；其他語言顯示英文） | 不必填 |
 | `APP-STORE-CONNECT.md` | 上架欄位填寫指南（不必上傳到網站） | |
 
 ## 多語系（15 種語言，與 App 相同）
