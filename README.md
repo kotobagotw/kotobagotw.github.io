@@ -10,6 +10,7 @@
 | `support.html` | 支援與常見問題 | 支援網址（必填） |
 | `terms.html` | 使用條款 | 不必填，商店使用 Apple 標準 EULA |
 | `jlpt.html` | JLPT 應援計劃：終身版五折優惠碼 JLPT2027 的兌換說明（繁中、簡中、日文、英文；其他語言顯示英文） | 不必填 |
+| `creators.html` | 創作者招募「日語武林大會・英雄帖」：邀請影音創作者、粉專與社團版主試玩，完成合作贈終身頂級版。報名表只會在使用者裝置上開啟寫好的 Email（寄到 kotobago.tw@gmail.com），網頁不儲存、不傳送資料。15 種語言；圖檔在 `assets/creators/` | 不必填 |
 | `APP-STORE-CONNECT.md` | 上架欄位填寫指南（不必上傳到網站） | |
 
 ## 多語系（15 種語言，與 App 相同）

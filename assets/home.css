@@ -372,3 +372,15 @@ section .sub { font-size: 18px; max-width: 40em; }
 .soc-fb:hover { box-shadow: 0 16px 34px rgba(0,0,0,.4), 0 0 26px rgba(45,124,255,.55); }
 .soc-all { display: inline-block; margin-top: 22px; color: #f5d27a; font-weight: 700; text-decoration: none; border-bottom: 1px dashed rgba(245,210,122,.6); }
 .soc-all:hover { color: #fff; }
+
+/* 合作洽談：創作者招募（英雄帖）入口 */
+.partner-creator { display: flex; align-items: center; gap: 16px; margin: 26px auto 0; max-width: 680px; padding: 16px 20px; border-radius: 16px; text-align: start; text-decoration: none;
+  color: #fff3dc; background: radial-gradient(120% 140% at 0% 0%, #c9342a 0%, #7e1b16 60%, #4a0f0c 100%); box-shadow: 0 12px 28px rgba(126,27,22,.3); transition: transform .2s, box-shadow .2s; }
+.partner-creator:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(126,27,22,.4); }
+.pc-seal { flex: none; font-family: "Noto Serif TC", "Songti TC", "Hiragino Mincho ProN", serif; font-weight: 900; font-size: 20px; letter-spacing: 0; width: 1em; text-align: center; word-break: break-all;
+  padding: 10px 7px; line-height: 1.15; box-sizing: content-box; border: 2px solid #f3cf86; border-radius: 6px; color: #f3cf86; }
+.pc-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.pc-txt b { font-size: 17px; color: #fff; }
+.pc-txt small { font-size: 14px; color: #f4dcc0; line-height: 1.6; }
+.pc-go { flex: none; font-weight: 800; font-size: 15px; background: #f3cf86; color: #5a130f; padding: 8px 14px; border-radius: 999px; }
+@media (max-width: 560px) { .partner-creator { flex-wrap: wrap; } .pc-go { width: 100%; text-align: center; } }
