@@ -125,9 +125,6 @@
     ["hW9Sx47niRg", "月下老人の赤い糸（月老的紅線 The Red Thread Of Fate）", "月下老人的紅線"],
     ["13udmhF42bA", "一個一個抓到手"]
   ];
-  // 有卡拉 OK 字幕的那支（主題曲）；播別支時藏起字幕
-  var MAIN = "8yCvWfNsJt4";
-  cin.classList.toggle("alt", VID !== MAIN);
   function titleOf(id) { var t = VIDEOS.filter(function (v) { return v[0] === id; })[0]; return t ? t[1] : ""; }
   function thumb(id, cls) {
     return '<span class="' + cls + '"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + id +
@@ -153,7 +150,7 @@
   function pick(id) {
     hideMore();
     markOn(id);
-    cin.classList.toggle("alt", id !== MAIN);
+    setSong(id);
     if (frame && id !== VID) {
       VID = id;
       cmd("loadVideoById", [id]);
@@ -236,17 +233,23 @@
   function ruby(t) {
     return esc(t).replace(/\[([^|\]]+)\|([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>");
   }
-  var LY = window.TH_LYRICS || [], flat = [];
-  var body = document.getElementById("lyr-body");
-  if (body) {
+  // 每支影片各自的歌詞：主題曲在 theme-lyrics.js，其他在 TH_SONGS（例如 theme-lyrics-tanaka.js）。沒有歌詞的影片藏起字幕和歌詞區。
+  var SONGS = window.TH_SONGS || {};
+  if (window.TH_LYRICS) SONGS["8yCvWfNsJt4"] = { lead: "th.lyrSub", times: window.TH_TIMES, lyrics: window.TH_LYRICS };
+  var LY = [], flat = [], T = null, cur = -1, songID = null;
+  var body = document.getElementById("lyr-body"), lyrSec = document.getElementById("lyr");
+  var lead = lyrSec && lyrSec.querySelector(".lyr-lead");
+  function renderLyrics() {
+    if (!body) return;
     var html = "";
     LY.forEach(function (sec, si) {
       html += '<div class="ls' + (sec.inst ? " inst" : "") + '"><p class="ls-h"><b>' + esc(sec.sec) + "</b>" + (sec.lang ? "<span>" + esc(sec.lang) + "</span>" : "") + '</p><ol class="ls-l">';
       sec.lines.forEach(function (ln) {
         var i = flat.length; flat.push(ln);
         var o = ln.o ? '<span class="lo"' + (sec.rtl ? ' dir="rtl"' : "") + ">" + esc(ln.o) + "</span>" : "";
+        var z = ln.z ? '<span class="lz" lang="zh-Hant">' + esc(ln.z) + "</span>" : "";
         var cls = ln.brand ? "ll brand" : "ll" + (ln.j && !ln.o ? " jp" : "");
-        html += '<li class="' + cls + '" data-n="' + i + '">' + (ln.brand ? '<span class="lb">' + esc(ln.o) + "</span>" : o + '<span class="lj" lang="ja">' + ruby(ln.j) + "</span>") + "</li>";
+        html += '<li class="' + cls + '" data-n="' + i + '">' + (ln.brand ? '<span class="lb">' + esc(ln.o) + "</span>" : o + '<span class="lj" lang="ja">' + ruby(ln.j) + "</span>" + z) + "</li>";
       });
       html += "</ol></div>";
     });
@@ -260,8 +263,26 @@
       secs.forEach(function (x) { io.observe(x); });
     } else secs.forEach(function (x) { x.classList.add("in"); });
   }
+  function setSong(id) {
+    if (id === songID) return;
+    songID = id;
+    var sg = SONGS[id];
+    LY = sg ? sg.lyrics : []; T = sg ? sg.times : null; flat = []; cur = -1;
+    cin.classList.toggle("alt", !sg);
+    if (lyrSec) lyrSec.hidden = !sg;
+    if (lead && sg && sg.lead) {
+      lead.setAttribute("data-i", sg.lead);
+      var t = window.KG && KG.t(sg.lead);
+      if (t && t !== sg.lead) lead.textContent = t;
+    }
+    var subEl = document.getElementById("sub");
+    if (subEl) { subEl.classList.remove("show"); subEl.innerHTML = ""; }
+    renderLyrics();
+    if (window.thSyncReset) thSyncReset();
+  }
   // 卡拉 OK：有 TH_TIMES 才會跟著亮；字幕顯示在大螢幕下方，一次一行（只放日文翻譯和假名）
-  var T = window.TH_TIMES, sub = document.getElementById("sub"), cur = -1;
+  var sub = document.getElementById("sub");
+  setSong(VID);
   function lineHtml(ln) {
     if (ln.brand) return '<span class="sb">' + esc(ln.o) + "</span>";
     return '<span class="sj" lang="ja">' + ruby(ln.j) + "</span>";
@@ -294,13 +315,14 @@
     function upd() {
       var ln = flat[rec.length];
       nx.innerHTML = ln ? (rec.length + 1) + "/" + flat.length + "　" + esc(ln.o || "") + "　" + esc((ln.j || "").replace(/\[([^|\]]+)\|[^\]]+\]/g, "$1")) : "完成！把下面的內容複製給我";
-      ta.value = "window.TH_TIMES = [" + rec.join(",") + "];";
+      ta.value = songID + " times: [" + rec.join(",") + "]";
     }
     function mark() { if (rec.length < flat.length) { rec.push(thNow().toFixed(2)); upd(); } }
     box.querySelector(".sy-go").addEventListener("click", function (e) { e.stopPropagation(); mark(); });
     box.querySelector(".sy-undo").addEventListener("click", function (e) { e.stopPropagation(); rec.pop(); upd(); });
     box.querySelector(".sy-copy").addEventListener("click", function () { ta.select(); try { navigator.clipboard.writeText(ta.value); } catch (x) { document.execCommand("copy"); } });
     addEventListener("keydown", function (e) { if (e.code === "Space") { e.preventDefault(); mark(); } });
+    window.thSyncReset = function () { rec = []; upd(); };
     upd();
   }
 
