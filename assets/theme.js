@@ -1,6 +1,7 @@
 // 主題曲：電影院插畫，開演（燈暗＋布幕拉開＋載入 YouTube）
 (function () {
-  var VID = "8yCvWfNsJt4";
+  // 大螢幕預設播的影片（主題曲 8yCvWfNsJt4 改放電影牆；卡拉 OK 字幕只配主題曲，見 MAIN）
+  var VID = "LZ8d_vqheFg";
   var cin = document.getElementById("cin");
   var screen = document.getElementById("screen");
   var play = document.getElementById("play");
@@ -116,6 +117,7 @@
   // 有新影片時，把 [影片 ID, 片名, 中文片名（片名不是中文時才填）] 加在最前面就好；最新一支會掛 NEW。
   // 第 1、3、5… 支放左牆，第 2、4、6… 支放右牆。點一下就在大螢幕播（字幕只配主題曲，換片時先藏起來）。
   var VIDEOS = [
+    ["LZ8d_vqheFg", "《たなかさん！ちょっと待って！》｜從 N5 考到 N1，田中都升部長了，結果今天請有給！？【JLPT 聽解神曲】"],
     ["StqDy-cch04", "神仙弁財天大戰VS漢字靈 日語檢定 JLPT學習遊戲"],
     ["8yCvWfNsJt4", "紅線牽心 月老連連看 15 語文主題曲"],
     ["3gIKcX1tO48", "KotobaGO Kagura Motion PCM", "KotobaGO 神樂劇曲宣傳片"],
@@ -123,7 +125,9 @@
     ["hW9Sx47niRg", "月下老人の赤い糸（月老的紅線 The Red Thread Of Fate）", "月下老人的紅線"],
     ["13udmhF42bA", "一個一個抓到手"]
   ];
-  var MAIN = VID;
+  // 有卡拉 OK 字幕的那支（主題曲）；播別支時藏起字幕
+  var MAIN = "8yCvWfNsJt4";
+  cin.classList.toggle("alt", VID !== MAIN);
   function titleOf(id) { var t = VIDEOS.filter(function (v) { return v[0] === id; })[0]; return t ? t[1] : ""; }
   function thumb(id, cls) {
     return '<span class="' + cls + '"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + id +
