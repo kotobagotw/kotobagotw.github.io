@@ -56,14 +56,6 @@
     if (gotInfo) return ytTime + (ytState === 1 ? (performance.now() - ytAt) / 1000 : 0);
     return playT0 ? (performance.now() - playT0) / 1000 : 0;
   };
-  function unmuteOnTap() {
-    function go(e) {
-      if (e && e.target && e.target.closest && e.target.closest("#snd")) return; // 聲音開關自己處理
-      cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); muted = false;
-      ["pointerdown", "keydown", "touchend"].forEach(function (t) { removeEventListener(t, go, true); });
-    }
-    ["pointerdown", "keydown", "touchend"].forEach(function (t) { addEventListener(t, go, true); });
-  }
   // 播放器自己算成剛好 16:9 的像素大小、放在螢幕框正中央。
   // iPhone 轉向後，iframe 裡的 YouTube 常常不重算版面（影片偏一邊、被切掉），
   // 所以每次轉向或改變視窗大小都重新設定尺寸，逼它重排。
@@ -81,11 +73,14 @@
   window.addEventListener("resize", refit);
   window.addEventListener("orientationchange", refit);
   if (window.screen && screen.orientation) screen.orientation.addEventListener("change", refit);
-  function start() {
+  // 進頁面自動播放時一律靜音，畫面上有「點一下開聲音」讓觀眾自己開；自己按「開演」才直接有聲音
+  function start(e) {
     if (cin.classList.contains("playing") || cin.dataset.starting) return;
     cin.dataset.starting = "1";
+    var byTap = !!(e && e.type === "click");
+    muted = !byTap;
     var f = document.createElement("iframe");
-    f.src = YT + "/embed/" + VID + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    f.src = YT + "/embed/" + VID + "?autoplay=1" + (byTap ? "" : "&mute=1") + "&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
     // 播放器的無障礙名稱＝正在播的影片片名（兩旁海報上的片名）
     f.title = titleOf(VID) || (window.KG && KG.t("th.title")) || "Kotoba GO";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
@@ -98,9 +93,9 @@
         if (gotInfo || ++n > 20) return clearInterval(iv);
         f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "th", channel: "widget" }), YT);
       }, 250);
-      // 2.5 秒後還沒在播放 → 有聲自動播放被擋下：靜音播放，點一下開聲音
+      // 2.5 秒後還沒在播放 → 被瀏覽器擋下：改成靜音播放，等觀眾自己開聲音
       setTimeout(function () {
-        if (ytState !== 1) { cmd("mute"); cmd("playVideo"); muted = true; unmuteOnTap(); }
+        if (ytState !== 1) { cmd("mute"); cmd("playVideo"); muted = true; }
       }, 2500);
     });
     frame = f;
@@ -193,7 +188,14 @@
   }, 400);
   // 聲音開關：🔊 有聲音／🔇 靜音
   var snd = document.getElementById("snd");
-  function sndShow() { if (snd) { snd.classList.toggle("off", muted); snd.setAttribute("aria-pressed", muted ? "true" : "false"); } }
+  var tapSnd = document.getElementById("tap-snd");
+  function sndShow() {
+    if (snd) { snd.classList.toggle("off", muted); snd.setAttribute("aria-pressed", muted ? "true" : "false"); }
+    if (tapSnd) tapSnd.hidden = !(muted && cin.classList.contains("playing") && frame);
+  }
+  if (tapSnd) tapSnd.addEventListener("click", function () {
+    cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); muted = false; sndShow();
+  });
   if (snd) snd.addEventListener("click", function () {
     if (!frame) { start(); return; }
     if (muted) { cmd("unMute"); cmd("setVolume", [100]); cmd("playVideo"); muted = false; }

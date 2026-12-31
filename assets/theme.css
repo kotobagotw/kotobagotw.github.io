@@ -100,8 +100,8 @@ body.th{background:#07050c}
 /* —— 字幕（有歌詞時間時，出現在大螢幕下方） —— */
 .sub{position:absolute;left:5%;right:5%;top:58%;z-index:7;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
 .sub.show{opacity:1}
-.dm{position:absolute;left:0;right:0;top:57%;height:24%;z-index:7;pointer-events:none;overflow:hidden}
-.dm span{position:absolute;left:100%;white-space:nowrap;font-weight:800;font-size:clamp(13px,1.7vw,20px);color:#fff;
+.dm{position:absolute;left:0;right:0;top:54%;height:30%;z-index:7;pointer-events:none;overflow:hidden}
+.dm span{position:absolute;left:100%;white-space:nowrap;font-weight:800;font-size:clamp(17px,2.2vw,26px);color:#fff;
   text-shadow:0 0 3px #000,0 0 3px #000,0 2px 5px rgba(0,0,0,.8);will-change:transform}
 .dm span.pk{color:#ffb3c7}
 .dm span.yl{color:#ffe58a}
@@ -288,3 +288,13 @@ body.th{background:#07050c}
 .side-new{font-size:8.5px;padding:1px 5px}
 /* 手機橫向這種很矮的畫面：再小一點 */
 @media (max-height:500px){.hall.wide-sides .wall{width:min(110px,calc(var(--gap) - 40px));padding:10px 8px}.side-t{font-size:9px;-webkit-line-clamp:1}.side-zh{display:none}}
+/* 自動播放是靜音的：畫面上請觀眾自己點一下開聲音 */
+.tap-snd{position:absolute;left:50%;top:44%;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(20,8,16,.72);color:#fff;
+  font:inherit;font-size:clamp(13px,1.6vw,17px);font-weight:800;cursor:pointer;backdrop-filter:blur(4px);
+  box-shadow:0 6px 20px rgba(0,0,0,.5);animation:tapSnd 1.8s ease-in-out infinite}
+.tap-snd[hidden]{display:none}
+.tap-snd:hover{background:rgba(255,45,85,.85)}
+@keyframes tapSnd{50%{box-shadow:0 6px 20px rgba(0,0,0,.5),0 0 0 8px rgba(255,45,85,.25)}}
+.cin.mini .tap-snd{display:none}
+@media (prefers-reduced-motion:reduce){.tap-snd{animation:none}}
