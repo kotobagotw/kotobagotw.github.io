@@ -100,6 +100,14 @@ body.th{background:#07050c}
 /* —— 字幕（有歌詞時間時，出現在大螢幕下方） —— */
 .sub{position:absolute;left:5%;right:5%;top:58%;z-index:7;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
 .sub.show{opacity:1}
+.dm{position:absolute;left:0;right:0;top:57%;height:24%;z-index:7;pointer-events:none;overflow:hidden}
+.dm span{position:absolute;left:100%;white-space:nowrap;font-weight:800;font-size:clamp(13px,1.7vw,20px);color:#fff;
+  text-shadow:0 0 3px #000,0 0 3px #000,0 2px 5px rgba(0,0,0,.8);will-change:transform}
+.dm span.pk{color:#ffb3c7}
+.dm span.yl{color:#ffe58a}
+.dm span.go{animation:dmGo var(--d,9s) linear forwards}
+@keyframes dmGo{to{transform:translateX(calc(-1 * var(--w,120vw)))}}
+.cin.mini .dm{display:none}
 .sl{display:inline-flex;flex-direction:column;gap:2px;padding:6px 16px;border-radius:12px;background:rgba(0,0,0,.45);animation:slIn .45s ease-out}
 @keyframes slIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .so{font-size:clamp(11px,1.2vw,14px);color:rgba(255,235,240,.75)}

@@ -237,6 +237,12 @@
   var SONGS = window.TH_SONGS || {};
   if (window.TH_LYRICS) SONGS["8yCvWfNsJt4"] = { lead: "th.lyrSub", times: window.TH_TIMES, lyrics: window.TH_LYRICS };
   var LY = [], flat = [], T = null, cur = -1, songID = null;
+  // 彈幕：觀眾吐槽從右往左飄過螢幕下方（每首歌自己的 danmaku 清單）
+  var DM = [], dmI = 0, dmLast = -1, noSub = false, dmLane = [0, 0, 0, 0];
+  var dmBox = document.createElement("div");
+  dmBox.className = "dm"; dmBox.setAttribute("aria-hidden", "true");
+  var flyEl = document.getElementById("fly");
+  if (flyEl) flyEl.parentNode.insertBefore(dmBox, flyEl);
   var body = document.getElementById("lyr-body"), lyrSec = document.getElementById("lyr");
   var lead = lyrSec && lyrSec.querySelector(".lyr-lead");
   function renderLyrics() {
@@ -268,6 +274,8 @@
     songID = id;
     var sg = SONGS[id];
     LY = sg ? sg.lyrics : []; T = sg ? sg.times : null; flat = []; cur = -1;
+    DM = (sg && sg.danmaku) || []; dmI = 0; dmLast = -1; noSub = !!(sg && sg.noSub);
+    if (dmBox) dmBox.innerHTML = "";
     cin.classList.toggle("alt", !sg);
     if (lyrSec) lyrSec.hidden = !sg;
     if (lead && sg && sg.lead) {
@@ -287,7 +295,33 @@
     if (ln.brand) return '<span class="sb">' + esc(ln.o) + "</span>";
     return '<span class="sj" lang="ja">' + ruby(ln.j) + "</span>";
   }
+  function dmShoot(text) {
+    var now = Date.now(), lane = 0;
+    for (var i = 1; i < dmLane.length; i++) if (dmLane[i] < dmLane[lane]) lane = i;
+    dmLane[lane] = now;
+    var el = document.createElement("span");
+    el.textContent = text;
+    var r = Math.random();
+    if (r < 0.18) el.className = "pk"; else if (r < 0.3) el.className = "yl";
+    el.style.top = (lane * 25 + 2) + "%";
+    dmBox.appendChild(el);
+    el.style.setProperty("--w", (dmBox.clientWidth + el.offsetWidth + 20) + "px");
+    el.style.setProperty("--d", (reduce ? 12 : 8 + Math.random() * 2).toFixed(2) + "s");
+    el.classList.add("go");
+    el.addEventListener("animationend", function () { el.remove(); });
+  }
+  function dmTick(t) {
+    if (!DM.length) return;
+    // 拖動進度或重播時不補發，直接跳到目前時間
+    if (dmLast < 0 || t < dmLast - 0.5 || t > dmLast + 2) {
+      dmI = 0; while (dmI < DM.length && DM[dmI][0] <= t) dmI++;
+    } else {
+      while (dmI < DM.length && DM[dmI][0] <= t) { dmShoot(DM[dmI][1]); dmI++; }
+    }
+    dmLast = t;
+  }
   function tick() {
+    if (DM.length && cin.classList.contains("playing") && !cin.classList.contains("mini")) dmTick(thNow());
     if (T && T.length && cin.classList.contains("playing")) {
       var t = thNow(), n = -1;
       for (var i = 0; i < T.length && i < flat.length; i++) if (T[i] != null && T[i] <= t) n = i;
@@ -296,8 +330,10 @@
         cur = n;
         if (n >= 0) {
           var el = body && body.querySelector('.ll[data-n="' + n + '"]'); if (el) el.classList.add("on");
-          sub.innerHTML = '<div class="sl">' + lineHtml(flat[n]) + "</div>";
-          sub.classList.add("show");
+          if (!noSub) {
+            sub.innerHTML = '<div class="sl">' + lineHtml(flat[n]) + "</div>";
+            sub.classList.add("show");
+          }
         } else sub.classList.remove("show");
       }
     }
