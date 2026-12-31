@@ -297,12 +297,19 @@
     if (ln.brand) return '<span class="sb">' + esc(ln.o) + "</span>";
     return '<span class="sj" lang="ja">' + ruby(ln.j) + "</span>";
   }
+  // 彈幕跟著網站語言換：danmakuText[語言][第幾則]；沒有該語言就用原本的繁體中文
+  function dmText(i) {
+    var sg = SONGS[songID], lg = window.KG ? KG.lang() : "zh-Hant";
+    var tr = sg && sg.danmakuText && sg.danmakuText[lg];
+    return (tr && tr[i]) || DM[i][1];
+  }
   function dmShoot(text) {
     var now = Date.now(), lane = 0;
     for (var i = 1; i < dmLane.length; i++) if (dmLane[i] < dmLane[lane]) lane = i;
     dmLane[lane] = now;
     var el = document.createElement("span");
     el.textContent = text;
+    el.dir = "auto";
     var r = Math.random();
     if (r < 0.18) el.className = "pk"; else if (r < 0.3) el.className = "yl";
     el.style.top = (lane * 25 + 2) + "%";
@@ -318,7 +325,7 @@
     if (dmLast < 0 || t < dmLast - 0.5 || t > dmLast + 2) {
       dmI = 0; while (dmI < DM.length && DM[dmI][0] <= t) dmI++;
     } else {
-      while (dmI < DM.length && DM[dmI][0] <= t) { dmShoot(DM[dmI][1]); dmI++; }
+      while (dmI < DM.length && DM[dmI][0] <= t) { dmShoot(dmText(dmI)); dmI++; }
     }
     dmLast = t;
   }
