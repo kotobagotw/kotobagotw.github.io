@@ -303,6 +303,7 @@
     var tr = sg && sg.danmakuText && sg.danmakuText[lg];
     return (tr && tr[i]) || DM[i][1];
   }
+  if (window.KG) KG.onChange(function () { dmBox.innerHTML = ""; });
   function dmShoot(text) {
     var now = Date.now(), lane = 0;
     for (var i = 1; i < dmLane.length; i++) if (dmLane[i] < dmLane[lane]) lane = i;
